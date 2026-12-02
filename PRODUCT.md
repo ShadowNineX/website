@@ -14,7 +14,7 @@ ShadowNine's personal website holds developer projects, game tooling, notes, soc
 
 The site uses Astro, Tailwind CSS, TypeScript, and Bun. Shared navigation connects Home, Notes, and Explore; privacy, individual articles, a 404 page, and a standalone Yi tribute also exist.
 
-Visitors can choose between the preserved Tails appearance and a GTA6 theme. The user confirmed GTA6 as the first-visit November appearance; a visitor's explicit choice should persist across visits and navigation. No automatic seasonal schedule was requested.
+Christmas is the first-visit default. Visitors can still pick Tails or GTA6, and a visitor's explicit choice persists across visits and navigation. There is no automatic seasonal schedule.
 
 ## Brand Commitments
 

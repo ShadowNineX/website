@@ -5,10 +5,11 @@ export type ThemeConfig = {
 };
 
 export const themeConfig = {
-  defaultTheme: "gta6",
+  defaultTheme: "christmas",
   storageKey: "shadownine-theme",
   themes: {
     tails: { label: "Tails", color: "#171936" },
     gta6: { label: "GTA6", color: "#24112e" },
+    christmas: { label: "Christmas", color: "#102720" },
   },
 } as const satisfies ThemeConfig;

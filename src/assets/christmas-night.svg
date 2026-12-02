@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" fill="none">
+  <defs>
+    <linearGradient id="forest" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#48785f" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#102720" stop-opacity="0"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 23 43h-10l26 38H24l28 39H5v22H-5v-22h-47l28-39h-15l26-38h-10Z"/>
+  </defs>
+  <g fill="#e1f3e7" opacity=".34">
+    <circle cx="64" cy="175" r="2"/><circle cx="183" cy="245" r="1.5"/><circle cx="241" cy="137" r="2.5"/>
+    <circle cx="391" cy="218" r="1.5"/><circle cx="525" cy="145" r="2"/><circle cx="670" cy="206" r="1.5"/>
+    <circle cx="772" cy="154" r="2"/><circle cx="942" cy="226" r="2"/><circle cx="1070" cy="143" r="1.5"/>
+    <circle cx="1165" cy="235" r="2.5"/><circle cx="1274" cy="175" r="1.5"/><circle cx="1391" cy="265" r="2"/>
+    <circle cx="91" cy="406" r="1.5"/><circle cx="315" cy="350" r="2"/><circle cx="599" cy="332" r="1.5"/>
+    <circle cx="804" cy="385" r="2"/><circle cx="1124" cy="368" r="1.5"/><circle cx="1326" cy="365" r="2"/>
+    <circle cx="116" cy="565" r="2"/><circle cx="1412" cy="531" r="2.5"/>
+  </g>
+  <path d="M-20 85Q150 139 310 104T625 100Q730 125 824 102T1165 104Q1325 139 1460 84" stroke="#91b299" stroke-opacity=".52"/>
+  <g stroke="#ffda92" stroke-opacity=".17" stroke-width="8" fill="#ffda92">
+    <circle cx="47" cy="103" r="3"/><circle cx="176" cy="120" r="3"/><circle cx="301" cy="107" r="3"/>
+    <circle cx="429" cy="89" r="3"/><circle cx="558" cy="92" r="3"/><circle cx="682" cy="112" r="3"/>
+    <circle cx="809" cy="106" r="3"/><circle cx="937" cy="88" r="3"/><circle cx="1065" cy="91" r="3"/>
+    <circle cx="1195" cy="112" r="3"/><circle cx="1323" cy="118" r="3"/><circle cx="1414" cy="101" r="3"/>
+  </g>
+  <g stroke="#ffaab2" stroke-opacity=".19" stroke-width="8" fill="#ffaab2">
+    <circle cx="112" cy="116" r="3"/><circle cx="240" cy="117" r="3"/><circle cx="365" cy="96" r="3"/>
+    <circle cx="494" cy="87" r="3"/><circle cx="621" cy="102" r="3"/><circle cx="746" cy="115" r="3"/>
+    <circle cx="874" cy="95" r="3"/><circle cx="1001" cy="86" r="3"/><circle cx="1129" cy="100" r="3"/>
+    <circle cx="1258" cy="120" r="3"/><circle cx="1372" cy="112" r="3"/>
+  </g>
+  <g fill="url(#forest)">
+    <use href="#pine" transform="translate(24 540) scale(2.5)"/>
+    <use href="#pine" transform="translate(147 674) scale(1.55)"/>
+    <use href="#pine" transform="translate(267 747) scale(1.15)"/>
+    <use href="#pine" transform="translate(1152 764) scale(1.05)"/>
+    <use href="#pine" transform="translate(1280 663) scale(1.67)"/>
+    <use href="#pine" transform="translate(1412 525) scale(2.65)"/>
+  </g>
+</svg>

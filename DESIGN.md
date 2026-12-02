@@ -1,6 +1,6 @@
 ---
 name: ShadowNine
-description: A cozy developer workshop with a preserved Tails baseline and an Afterglow Miami-dusk theme.
+description: A cozy developer workshop with a preserved Tails baseline, GTA6 Afterglow, and a Christmas default.
 colors:
   tails-night: "#101127"
   tails-night-deep: "#0b1022"
@@ -63,18 +63,18 @@ components:
 
 ## Overview
 
-The visual system is one cozy workshop in Miami at dusk. Tails is the preserved baseline: deep indigo space, luminous cyan/coral/solar accents, soft panels, Fraunces display type, and readable Space Grotesk body copy. GTA6, named `gta6` and selected by default, keeps the same semantic tokens but retunes them to warm plum, pink, apricot, and teal Afterglow.
+The visual system is a cozy workshop with three appearances. Tails is the preserved baseline: deep indigo space, luminous cyan/coral/solar accents, soft panels, Fraunces display type, and readable Space Grotesk body copy. GTA6, named `gta6`, retunes the semantic tokens to warm plum, pink, apricot, and teal Afterglow. Christmas is the first-visit default: evergreen night, warm gold lights, muted cranberry, and a still winter backdrop.
 
 Themes are keyed by `html[data-theme]`; shared components consume the same variables. The visitor-facing selector uses native labels and keyboard behavior, persists only an explicit choice under `shadownine-theme`, and has no seasonal date schedule. Yi is unmanaged and keeps its authored identity.
 
 **Key Characteristics:**
 - Cozy workshop / warm Miami-dusk Afterglow
-- Shared semantic tokens, two palettes
+- Shared semantic tokens, three palettes
 - Plain readable body text; bold display contrast per theme
 
 ## Colors
 
-Tails values live in `src/styles/global.css`; GTA6 overrides the same variables in `src/styles/themes.css`. Use semantic variables rather than duplicating palette literals.
+Tails values live in `src/styles/global.css`; GTA6 and Christmas override the same variables in `src/styles/themes.css`. Use semantic variables rather than duplicating palette literals.
 
 ### Primary
 - **Tails Cyan** (`#71e7ec`) / **Afterglow Teal** (`#9de6e2`): links, primary emphasis, and control states.
@@ -92,7 +92,7 @@ Tails values live in `src/styles/global.css`; GTA6 overrides the same variables 
 
 ## Typography
 
-**Body Font:** Space Grotesk (with ui-sans-serif/system fallbacks) in both themes. **Tails Display:** Fraunces (with Georgia). **GTA6 Display:** local Barlow Condensed ExtraBold, falling back to Space Grotesk/sans-serif; the font file is OFL-licensed. **Mono:** JetBrains Mono.
+**Body Font:** Space Grotesk (with ui-sans-serif/system fallbacks) in all themes. **Tails and Christmas Display:** Fraunces (with Georgia). **GTA6 Display:** local Barlow Condensed ExtraBold, falling back to Space Grotesk/sans-serif; the font file is OFL-licensed. **Mono:** JetBrains Mono.
 
 ### Hierarchy
 - **Display:** Tails Fraunces, 650, `clamp(3.3rem, 8vw, 7.6rem)`; GTA6 Barlow Condensed 800, `clamp(3.4rem, 6.7vw, 6rem)`.
@@ -138,7 +138,7 @@ Controls use rounded rectangles (`0.85rem` buttons/nav, `0.75rem` selector). Tai
 
 ### Explore Directory
 - **Style:** Explore uses a full-width theme-specific hero, followed by desktop intro/directory columns. Destination rows remain open, real anchors with thin rules and responsive `minmax(0, 1fr)` columns; no generic card shell.
-- **Media:** the profile identity feature and live third-party music widgets are retained as real source content. Both themes use their own Tornado hero scene—Miami dusk for GTA6 and a cozy hangar for Tails—while both retain the original shared flying banner. Reduced motion uses the static first frame.
+- **Media:** the profile identity feature and live third-party music widgets are retained as real source content. GTA6 uses a Miami dusk Tornado hero scene; Tails and Christmas use the cozy hangar scene. All themes retain the original shared flying banner. Reduced motion uses the static first frame.
 
 ## Do's and Don'ts
 

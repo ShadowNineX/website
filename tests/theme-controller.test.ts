@@ -65,8 +65,8 @@ function boot(options: ConstructorParameters<typeof FakeDocument>[0] = {}, stora
 
 test("serialized bootstrap uses the default without writing on a first visit", () => {
   const app = boot();
-  expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
-  expect(app.document.meta.getAttribute("content")).toBe("#24112e");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("christmas");
+  expect(app.document.meta.getAttribute("content")).toBe("#102720");
   expect(app.calls.set).toBe(0);
 });
 
@@ -86,19 +86,27 @@ test("serialized bootstrap persists registered choices and rejects an invalid ch
   expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
 });
 
+test("a visitor's saved GTA6 choice overrides the Christmas default", () => {
+  const app = boot({}, { [config.storageKey]: "gta6" });
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
+  expect(app.document.meta.getAttribute("content")).toBe("#24112e");
+  expect(app.document.selects[0].value).toBe("gta6");
+  expect(app.calls.set).toBe(0);
+});
+
 test("prototype property names are rejected from storage, controls, and storage events", () => {
   const app = boot({}, { [config.storageKey]: "__proto__" });
   const select = app.document.selects[0];
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("gta6");
-  expect(app.document.meta.getAttribute("content")).toBe("#24112e");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
+  expect(app.document.meta.getAttribute("content")).toBe("#102720");
 
   select.value = "constructor";
   app.document.emit("change", { target: select });
   app.emitStorage({ key: config.storageKey, newValue: "toString", storageArea: app.window.localStorage });
 
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("gta6");
-  expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
-  expect(app.document.meta.getAttribute("content")).toBe("#24112e");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("christmas");
+  expect(app.document.meta.getAttribute("content")).toBe("#102720");
   expect(app.calls.set).toBe(0);
 });
 
@@ -108,29 +116,29 @@ test("repeated serialized execution remains singleton and synchronizes transitio
   expect(app.document.listeners.get("change")).toHaveLength(1);
   const incoming = new FakeDocument({ selects: 2 });
   app.document.emit("astro:before-swap", { newDocument: incoming });
-  expect(incoming.documentElement.getAttribute("data-theme")).toBe("gta6");
-  expect(incoming.selects[0].value).toBe("gta6");
+  expect(incoming.documentElement.getAttribute("data-theme")).toBe("christmas");
+  expect(incoming.selects[0].value).toBe("christmas");
   expect(incoming.selects[0].disabled).toBe(false);
   (app.context as any).document = incoming;
   app.document.emit("astro:page-load");
-  expect(incoming.selects.every((select) => select.value === "gta6" && !select.disabled)).toBe(true);
+  expect(incoming.selects.every((select) => select.value === "christmas" && !select.disabled)).toBe(true);
 });
 
 test("storage failures, cross-tab removal, and Yi's unmanaged document preserve the right boundaries", () => {
   const app = boot();
   app.emitStorage({ key: config.storageKey, newValue: "tails", storageArea: {} });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("gta6");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
   app.window.localStorage.setItem = () => { throw new Error("blocked"); };
   const select = app.document.selects[0];
   select.value = "tails";
   app.document.emit("change", { target: select });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("tails");
   app.emitStorage({ key: config.storageKey, newValue: null, storageArea: app.window.localStorage });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("gta6");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
   app.emitStorage({ key: config.storageKey, newValue: "tails", storageArea: app.window.localStorage });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("tails");
   app.emitStorage({ key: null, newValue: null, storageArea: app.window.localStorage });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("gta6");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
   const yi = new FakeDocument({ managed: false });
   app.document.emit("astro:before-swap", { newDocument: yi });
   expect(yi.documentElement.getAttribute("data-theme")).toBe("tails");
