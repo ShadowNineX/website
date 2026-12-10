@@ -8,7 +8,7 @@ const groups = ["Year-round", "Seasons", "Holidays"] as const;
 <label class="theme-switcher">
   <span>Theme</span>
   <select class="theme-select" data-theme-select disabled>
-    <option value={themeConfig.defaultTheme} selected>Auto</option>
+    <option value={themeConfig.defaultTheme} data-theme-auto-label selected>Auto</option>
     {
       groups.map((group) => (
         <optgroup label={group}>
@@ -20,5 +20,6 @@ const groups = ["Year-round", "Seasons", "Holidays"] as const;
     }
   </select>
 </label>
+<span class="sr-only" data-theme-auto-status role="status" aria-atomic="true"></span>
 
 <noscript><span class="theme-switcher__noscript">Automatic and manual theme selection need JavaScript.</span></noscript>

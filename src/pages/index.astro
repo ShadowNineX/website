@@ -1,17 +1,12 @@
 ---
-import { Image, getImage } from "astro:assets";
-import gta6Sunset from "@/assets/themes/gta6-afterglow.png";
-import tailsWorkshop from "@/content/blog/tails-trust-tools-home.png";
-import { Icon } from "astro-iconify";
-import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import WorldPlate from "@/components/WorldPlate.astro";
+import { editionEntries } from "@/config/editions";
 import "@/styles/home-workshop.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const [gta6Hero, tailsPlate] = await Promise.all([
-  getImage({ src: gta6Sunset, width: 1680, format: "webp", quality: 86 }),
-  getImage({ src: tailsWorkshop, width: 1600, format: "webp", quality: 85 }),
-]);
 const githubUsername = "ShadowNineX";
 const githubProfileUrl = `https://github.com/${githubUsername}`;
 const githubAvatarUrl = `${githubProfileUrl}.png?size=512`;
@@ -71,7 +66,6 @@ const [githubUserData, githubRepoData] = await Promise.all([
   fetchGitHubJson<GitHubRepo[]>(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=100`),
 ]);
 const githubRepos: GitHubRepo[] = githubRepoData ?? [];
-const displayName = githubUserData?.name ?? githubUsername;
 const profileBio = githubUserData?.bio ?? "Developer, builder, tinkerer.";
 const totalStars = githubRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 const formatMonthYear = (date: string) =>
@@ -111,16 +105,6 @@ const tailsCompanionNotes = [
     description: "Bright flights, mint candy, game nights, and building beside Alex are better together.",
   },
 ];
-const projectIcons: Record<string, string> = {
-  "ce-mcp": "lucide:cpu",
-  CESDK: "lucide:plug",
-  headbreaker: "lucide:puzzle",
-  "vscode-eta": "lucide:braces",
-  "p2ce-hono-web-server": "lucide:server",
-  "wallpaper-engine": "lucide:monitor-play",
-  "MCP-UAsset-Toolkit": "lucide:wrench",
-  ToSteamArtwork: "lucide:image",
-};
 const projectMeta: Record<string, string> = {
   "p2ce-hono-web-server": "Portal 2 CE",
   "wallpaper-engine": "npm package",
@@ -142,186 +126,122 @@ const projects = githubRepos
     href: repo.html_url,
     language: repo.language ?? "Code",
     meta: projectMeta[repo.name] ?? `${repo.stargazers_count} ${repo.stargazers_count === 1 ? "star" : "stars"}`,
-    icon: projectIcons[repo.name] ?? "lucide:folder-git-2",
   }));
 const stackGroups = [
-  {
-    title: "Languages",
-    items: [
-      ["TypeScript", "simple-icons:typescript", "#4598e6"], ["C#", "simple-icons:csharp", "#bd8cf4"], ["C++", "simple-icons:cplusplus", "#67a9df"],
-      ["Kotlin", "simple-icons:kotlin", "#ad80ff"], ["Go", "simple-icons:go", "#00c5e5"], ["Lua", "simple-icons:lua", "#96aaff"], ["Python", "simple-icons:python", "#f4cf67"],
-    ],
-  },
-  {
-    title: "Frontend",
-    items: [
-      ["Astro", "simple-icons:astro", "#ff825c"], ["Vue", "simple-icons:vuedotjs", "#42c995"], ["Tailwind CSS", "simple-icons:tailwindcss", "#38bdf8"],
-      ["shadcn-vue", "lucide:layers-3", "#eeaacb"], ["Vite", "simple-icons:vite", "#ba94ff"],
-    ],
-  },
-  {
-    title: "Tools",
-    items: [
-      ["Bun", "simple-icons:bun", "#f3d1a8"], [".NET", "simple-icons:dotnet", "#b49aff"], ["CMake", "simple-icons:cmake", "#78d39b"],
-      ["Unreal Engine", "simple-icons:unrealengine", "#a3baff"], ["MCP", "lucide:bot", "#71e7dc"],
-    ],
-  },
+  { title: "Languages", items: ["TypeScript", "C#", "C++", "Kotlin", "Go", "Lua", "Python"] },
+  { title: "Frontend", items: ["Astro", "Vue", "Tailwind CSS", "shadcn-vue", "Vite"] },
+  { title: "Tools", items: ["Bun", ".NET", "CMake", "Unreal Engine", "MCP"] },
 ];
 ---
 
 <Layout
-  title={displayName}
-  description={`${displayName}'s luminous workshop for projects, game tooling, music, and small notes.`}
+  title="ShadowNine"
+  description="ShadowNine's workshop for projects, game tooling, music, and small notes."
 >
-  <div class="home-journal wrap">
-    <header class="journal-masthead">
-      <div>
-        <h1 class="journal-title">A home for bright ideas and <em>useful sparks.</em></h1>
-        <p class="journal-lede">
-          I'm {displayName}, a developer building tools, modding experiments, cozy web pages, and odd ideas that need somewhere warm to land. Come in: the music is nearby and the workbench is open.
-        </p>
-        <div class="journal-actions">
-          <a class="journal-primary" href="#builds">Browse the builds</a>
-          <a class="journal-link" href={`${base}/blog`}>Read the notes <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a>
-        </div>
-      </div>
-      <aside class="journal-profile" aria-label="ShadowNine profile">
-        <a class="journal-profile-link" href={githubProfileUrl}>
-          <span class="journal-avatar" aria-hidden="true" style={{ "--journal-avatar": `url("${githubAvatarUrl}")` }}>SN</span>
-          <span><strong>{displayName}</strong><small>@{githubUsername}</small></span>
-          <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" />
-        </a>
-        <p>{profileBio}</p>
-        {profileStats.length > 0 && (
-          <dl class="journal-stats">
-            {profileStats.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
-        )}
-      </aside>
-    </header>
-
-    <div
-      class="journal-plate"
-      aria-hidden="true"
-      style={{
-        "--journal-tails-plate": `url("${tailsPlate.src}")`,
-        "--journal-gta6-plate": `url("${gta6Hero.src}")`,
-      }}
-    ></div>
-
-    <div class="journal-spread">
-      <aside class="journal-margin" aria-label="Journal index">
-        <nav class="journal-index" aria-label="On this page">
-          <strong>On this page</strong>
-          <ul>
-            <li><a href="#bench-log">Bench log</a></li>
-            <li><a href="#builds">Built things</a></li>
-            {latestBlogPost && <li><a href="#field-notes">Field notes</a></li>}
-            <li><a href="#at-the-bench">At the bench</a></li>
-          </ul>
+  <div class="edition-home">
+    <div class="edition-hero">
+      <header class="edition-intro">
+        <h1>{editionEntries.map(([id, art]) => <span class="edition-title" data-edition={id}>{art.title}</span>)}</h1>
+        <p>I'm ShadowNine, a developer making tools, modding games and building little corners of the web.</p>
+        <nav class="edition-actions" aria-label="Start exploring">
+          <a href="#builds">Browse the builds</a>
+          <a href={`${base}/blog`}>Read the notes</a>
         </nav>
-        <a class="journal-margin-link journal-link" href={`${base}/linktree`}>Find me elsewhere <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a>
-      </aside>
+      </header>
+      <WorldPlate class="edition-hero-plate" surface="home" />
+      {latestBlogPost && (
+        <a class="edition-front-note" href={`${base}/blog/${latestBlogPost.id}`}>
+          <span>Latest note</span>
+          <strong>{latestBlogPost.data.title}</strong>
+          <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
+        </a>
+      )}
+    </div>
 
-      <div class="journal-entries">
-        <section id="bench-log" class="journal-entry" aria-labelledby="bench-log-title">
-          <h2 id="bench-log-title">Bench log</h2>
-          <p>Tools, playable ideas, and web experiments with a reason to exist.</p>
-          <ul class="journal-focus">
-            {focusAreas.map(({ title, description }) => (
-              <li><strong>{title}</strong><p>{description}</p></li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="builds" class="journal-entry" aria-labelledby="builds-title">
-          <div class="journal-section-head">
+    <div class="edition-content">
+      <div class="edition-work">
+        <section id="builds" aria-labelledby="builds-title">
+          <div class="edition-section-heading">
             <h2 id="builds-title">Built things</h2>
-            <a class="journal-link" href={`${githubProfileUrl}?tab=repositories`}>All repositories <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a>
+            <a href={`${githubProfileUrl}?tab=repositories`}>All repositories</a>
           </div>
           {projects.length ? (
-            <ul class="journal-projects">
-              {projects.map((project) => (
-                <li>
-                  <a class="journal-project" href={project.href} target="_blank" rel="noopener noreferrer">
-                    <span class="journal-project-meta">{project.language}<small>{project.meta}</small></span>
-                    <span class="journal-project-copy"><strong>{project.name}</strong><small>{project.description}</small></span>
-                    <Icon name={project.icon} width="20" height="20" aria-hidden="true" />
-                  </a>
-                </li>
+            <ul class="edition-projects">
+              {projects.map(({ name, description, href, language, meta }) => (
+                <li><a href={href} target="_blank" rel="noopener noreferrer">
+                  <div><strong>{name}</strong><p>{description}</p></div>
+                  <span>{language}<small>{meta}</small></span>
+                </a></li>
               ))}
             </ul>
-          ) : (
-            <p>The project list is unavailable here right now. <a class="journal-link" href={`${githubProfileUrl}?tab=repositories`}>Browse the builds on GitHub.</a></p>
-          )}
+          ) : <p>The live project index is unavailable here. <a href={`${githubProfileUrl}?tab=repositories`}>Browse the repositories on GitHub.</a></p>}
         </section>
 
         {latestBlogPost && (
-          <section id="field-notes" class="journal-entry" aria-labelledby="field-notes-title">
-            <div class="journal-section-head">
+          <section id="field-notes" aria-labelledby="field-notes-title">
+            <div class="edition-section-heading">
               <h2 id="field-notes-title">Field notes</h2>
-              <a class="journal-link" href={`${base}/blog`}>Open the full notebook <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a>
+              <a href={`${base}/blog`}>Full archive</a>
             </div>
-            <a class:list={["journal-feature", { "journal-feature--text": !latestBlogPost.data.image }]} href={`${base}/blog/${latestBlogPost.id}`}>
+            <article class="edition-feature">
               {latestBlogPost.data.image && (
-                <Image
-                  src={latestBlogPost.data.image}
-                  alt={latestBlogPost.data.imageAlt ?? ""}
-                  widths={[360, 560, 800]}
-                  sizes="(max-width: 600px) calc(100vw - 2rem), 320px"
-                  loading="lazy"
-                  transition:name={`blog-image-${latestBlogPost.id}`}
-                  transition:animate="initial"
-                />
+                <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""} widths={[360, 640, 960]} sizes="(max-width: 700px) 90vw, 360px" loading="lazy"
+                  transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
               )}
               <div>
-                <div class="journal-note-meta">
-                  <time datetime={latestBlogPost.data.date.toISOString()} transition:name={`blog-date-${latestBlogPost.id}`} transition:animate="initial">{formatBlogDate(latestBlogPost.data.date)}</time>
-                  <span>@{latestBlogPost.data.author}</span>
-                </div>
-                <h3 transition:name={`blog-title-${latestBlogPost.id}`} transition:animate="initial">{latestBlogPost.data.title}</h3>
-                <p transition:name={`blog-description-${latestBlogPost.id}`} transition:animate="initial">{latestBlogPost.data.description}</p>
-                <span class="journal-link">Read the note <Icon name="lucide:arrow-right" width="16" height="16" aria-hidden="true" /></span>
+                <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
+                <h3><a href={`${base}/blog/${latestBlogPost.id}`}>{latestBlogPost.data.title}</a></h3>
+                <p>{latestBlogPost.data.description}</p>
               </div>
-            </a>
+            </article>
             {recentPosts.length > 0 && (
-              <ul class="journal-recent">
+              <ul class="edition-recent">
                 {recentPosts.map(({ id, data }) => (
-                  <li><a href={`${base}/blog/${id}`}><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time><Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a></li>
+                  <li><a href={`${base}/blog/${id}`}><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time></a></li>
                 ))}
               </ul>
             )}
           </section>
         )}
 
-        <section id="at-the-bench" class="journal-entry journal-bench" aria-labelledby="bench-title">
-          <h2 id="bench-title">I'm here. Let's figure it out <em>together.</em></h2>
-          <p>Two warm lights from one shared room: the notebook is open, careful work is welcome, and there is space at the bench for the next idea.</p>
-          <ul class="journal-focus">
-            {tailsCompanionNotes.map(({ title, description }) => <li><strong>{title}</strong><p>{description}</p></li>)}
-          </ul>
-          <a class="journal-link journal-bench-link" href={`${base}/blog/tails-trust-tools-home`}>Read Tails's note <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></a>
-        </section>
-
-        <section class="journal-entry journal-toolbox" aria-labelledby="tools-title">
-          <h2 id="tools-title">Follow the idea. Make it useful.</h2>
-          <p>Recent work crosses AI bots, VS Code language tooling, web wallpaper infrastructure, MCP automation, and game modding. The common thread is keeping the parts worth returning to.</p>
-          <div class="journal-stack">
-            {stackGroups.map(({ title, items }) => (
-              <section>
-                <h3>{title}</h3>
-                <ul>
-                  {items.map(([label, icon, color]) => <li><Icon name={icon} width="17" height="17" style={`color: ${color}`} aria-hidden="true" /> {label}</li>)}
-                </ul>
-              </section>
-            ))}
-          </div>
+        <section id="bench-log" aria-labelledby="bench-log-title">
+          <div class="edition-section-heading"><h2 id="bench-log-title">Bench log</h2></div>
+          <dl class="edition-focus">
+            {focusAreas.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}
+          </dl>
         </section>
       </div>
+
+      <aside class="edition-margin" aria-label="About this workshop">
+        <section class="edition-about" aria-labelledby="edition-about-title">
+          <h2 id="edition-about-title">ShadowNine</h2>
+          <a class="edition-avatar" href={githubProfileUrl} aria-label="ShadowNine on GitHub" style={{ "--edition-avatar": `url("${githubAvatarUrl}")` }}><span aria-hidden="true">SN</span></a>
+          <p>{profileBio}</p>
+          {profileStats.length > 0 && <dl class="edition-statistics">
+            {profileStats.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+        </section>
+        <section class="edition-companion" aria-labelledby="edition-companion-title">
+          <h2 id="edition-companion-title">A note from Tails</h2>
+          <p>Two warm lights from one shared room: the notebook is open, careful work is welcome, and there is space at the bench for the next idea.</p>
+          <a href={`${base}/blog/tails-trust-tools-home`}>Read Tails's note</a>
+          <dl>{tailsCompanionNotes.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+        </section>
+        <details class="edition-toolbox">
+          <summary>What’s on the bench</summary>
+          {stackGroups.map(({ title, items }) => <section><h3>{title}</h3><ul>{items.map((name) => <li>{name}</li>)}</ul></section>)}
+        </details>
+      </aside>
     </div>
-    <div class="journal-close">
-      <p>There’s music and more just down the hall.</p>
-      <a class="journal-link" href={`${base}/linktree`}>Explore my links <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" /></a>
-    </div>
+    <footer class="edition-elsewhere">
+      <h2>Elsewhere</h2>
+      <nav aria-label="Find ShadowNine elsewhere">
+        <a href={githubProfileUrl}>GitHub</a>
+        <a href="https://friendrewind.com/shadownine">Friend Rewind</a>
+        <a href="https://www.last.fm/user/ShadowNineX">Last.fm</a>
+        <a href="https://open.spotify.com/user/31wl2m3aqxcky555yhqi7epzau7u">Spotify</a>
+        <a href={`${base}/linktree`}>Explore all links</a>
+      </nav>
+    </footer>
   </div>
 </Layout>

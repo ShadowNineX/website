@@ -17,7 +17,7 @@ export function installThemeController(
   type ThemeWindow = Window & { __shadowNineThemeController?: Controller };
   const themeWindow = window as ThemeWindow;
   const existing = themeWindow.__shadowNineThemeController;
-  if (existing && existing.storageKey === storageKey) {
+  if (existing?.storageKey === storageKey) {
     existing.syncDocument(document);
     return;
   }
@@ -66,12 +66,21 @@ export function installThemeController(
     selectedTheme: readStoredTheme(),
     syncDocument(targetDocument) {
       const root = targetDocument?.documentElement;
-      if (!root || root.getAttribute("data-theme-managed") !== "true") return;
-      const effectiveTheme = this.selectedTheme === defaultTheme ? getAutoTheme(new Date()) : this.selectedTheme;
-      root.setAttribute("data-theme", effectiveTheme);
-      root.setAttribute("data-theme-preference", this.selectedTheme);
+      if (root?.dataset.themeManaged !== "true") return;
+      const isAuto = this.selectedTheme === defaultTheme;
+      const effectiveTheme = isAuto ? getAutoTheme(new Date()) : this.selectedTheme;
+      root.dataset.theme = effectiveTheme;
+      root.dataset.themePreference = this.selectedTheme;
       const themeColor = targetDocument.querySelector("meta[data-site-theme-color]");
       if (themeColor) themeColor.setAttribute("content", themes[effectiveTheme].color);
+      for (const option of targetDocument.querySelectorAll<HTMLOptionElement>("option[data-theme-auto-label]")) {
+        const label = isAuto ? `Auto · ${themes[effectiveTheme].label}` : "Auto";
+        if (option.textContent !== label) option.textContent = label;
+      }
+      for (const status of targetDocument.querySelectorAll<HTMLElement>("[data-theme-auto-status]")) {
+        const announcement = isAuto ? `Automatic theme: ${themes[effectiveTheme].label}.` : "";
+        if (status.textContent !== announcement) status.textContent = announcement;
+      }
       for (const select of targetDocument.querySelectorAll<HTMLSelectElement>("select[data-theme-select]")) {
         select.value = this.selectedTheme;
         select.disabled = false;

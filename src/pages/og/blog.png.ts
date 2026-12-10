@@ -34,21 +34,41 @@ const markdownPathForPost = async (id: string) => {
   return undefined;
 };
 
+const imageValueFromMarkdown = (markdown: string) => {
+  const lines = markdown.split(/\r\n|[\r\n\u2028\u2029]/);
+  const imageField = "image:";
+  const index = lines.findIndex((line) => line.startsWith(imageField));
+  if (index < 0) return undefined;
+
+  const inlineValue = lines[index].slice(imageField.length);
+  if (inlineValue.trimStart()) return inlineValue;
+
+  // Allow the field's whitespace and value to span lines, as before.
+  for (let nextIndex = index + 1; nextIndex < lines.length; nextIndex++) {
+    if (lines[nextIndex].trimStart()) return lines[nextIndex];
+  }
+
+  return undefined;
+};
+
 const imagePathForPost = async (id: string) => {
   const markdownPath = await markdownPathForPost(id);
   if (!markdownPath) return undefined;
 
   const markdown = await readFile(markdownPath, "utf8");
-  const imageMatch = new RegExp(/^image:\s*(.+)$/m).exec(markdown);
-  if (!imageMatch) return undefined;
+  const imageValue = imageValueFromMarkdown(markdown);
+  if (!imageValue) return undefined;
 
-  const imagePath = unquote(imageMatch[1]);
-  if (/^https?:\/\//i.test(imagePath)) return undefined;
+  const imagePath = unquote(imageValue);
+  const lowerPath = imagePath.toLowerCase();
+  if (lowerPath.startsWith("http://") || lowerPath.startsWith("https://")) {
+    return undefined;
+  }
 
   return path.resolve(path.dirname(markdownPath), imagePath);
 };
 
-const fallbackImage = async () =>
+const fallbackImage = () =>
   sharp({
     create: {
       width,

@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("../assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Shared appearance control; original Tails colors stay in global.css. */
 .site-nav {
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -139,7 +131,6 @@
   --coral: #ffad91;
   --green: #99e1b7;
   --shadow: 0 20px 60px rgb(17 6 25 / 0.22);
-  --font-display: "Barlow Condensed", "Space Grotesk", sans-serif;
   scrollbar-color: var(--magenta) var(--night-deep);
   caret-color: var(--solar);
 }

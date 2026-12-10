@@ -1,0 +1,56 @@
+/* Latin variable WOFF2 subsets from Fontsource; original OFL files ship in public/licenses. */
+@font-face {
+  font-family: "Source Sans 3 Local";
+  src: url("../assets/fonts/source-sans-3-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Local";
+  src: url("../assets/fonts/source-sans-3-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces Local";
+  src: url("../assets/fonts/fraunces-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces Local";
+  src: url("../assets/fonts/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda Local";
+  src: url("../assets/fonts/bodoni-moda-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+.editorial-site {
+  --font-sans: "Source Sans 3 Local", "Segoe UI", system-ui, sans-serif;
+  --font-book: "Fraunces Local", Georgia, serif;
+  --font-display: var(--font-book);
+  --font-mono: ui-monospace, monospace;
+  font-optical-sizing: auto;
+}
+
+.editorial-site[data-theme="gta6"] {
+  --font-display: "Bodoni Moda Local", Georgia, serif;
+}
+
+.editorial-site .reading-prose {
+  font-family: var(--font-sans);
+}
