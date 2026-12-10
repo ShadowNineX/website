@@ -1,6 +1,6 @@
 ---
 name: ShadowNine
-description: A cozy developer workshop with a preserved Tails baseline, GTA6 Afterglow, and a Christmas default.
+description: A warm developer field journal with Tails, GTA6 Afterglow, and automatic seasons.
 colors:
   tails-night: "#101127"
   tails-night-deep: "#0b1022"
@@ -63,9 +63,11 @@ components:
 
 ## Overview
 
-The visual system is a cozy workshop with three appearances. Tails is the preserved baseline: deep indigo space, luminous cyan/coral/solar accents, soft panels, Fraunces display type, and readable Space Grotesk body copy. GTA6, named `gta6`, retunes the semantic tokens to warm plum, pink, apricot, and teal Afterglow. Christmas is the first-visit default: evergreen night, warm gold lights, muted cranberry, and a still winter backdrop.
+The shared design is a warm developer field journal. The homepage uses a short masthead, a theme artwork plate, one reading column, and a margin index. Explore pairs a compact identity and theme illustration with open destination rows grouped by intent. Notes, articles, and the standalone Yi tribute keep their established compositions.
 
-Themes are keyed by `html[data-theme]`; shared components consume the same variables. The visitor-facing selector uses native labels and keyboard behavior, persists only an explicit choice under `shadownine-theme`, and has no seasonal date schedule. Yi is unmanaged and keeps its authored identity.
+Tails retains indigo and warm amber marks, with the original workshop art on Home and the Tornado cockpit on Explore. GTA6 keeps its plum, apricot, pink and teal Afterglow, flat edges and condensed type. Christmas retains evergreen, candlelight and the winter-night plate. Calendar palettes add distinct artwork and tune the same semantic tokens; they never change layout, route state, or meaning.
+
+The native selector stores the visitor's choice under `shadownine-theme`. Auto is the default and resolves the effective theme from the visitor's local date before paint. All presets remain manually selectable, and Yi remains unmanaged.
 
 **Key Characteristics:**
 - Cozy workshop / warm Miami-dusk Afterglow
@@ -74,7 +76,7 @@ Themes are keyed by `html[data-theme]`; shared components consume the same varia
 
 ## Colors
 
-Tails values live in `src/styles/global.css`; GTA6 and Christmas override the same variables in `src/styles/themes.css`. Use semantic variables rather than duplicating palette literals.
+Tails values live in `src/styles/global.css`; GTA6 and Christmas override the same roles in `src/styles/themes.css`. `src/styles/seasons.css` owns the rest of the seasonal palettes and the shared `--season-plate` artwork token. Controls use semantic colors, not case-specific paint.
 
 ### Primary
 - **Tails Cyan** (`#71e7ec`) / **Afterglow Teal** (`#9de6e2`): links, primary emphasis, and control states.
@@ -102,15 +104,17 @@ Tails values live in `src/styles/global.css`; GTA6 and Christmas override the sa
 
 ## Layout
 
-The shared site shell uses the existing header, hero, content grid, and open content rows. GTA6’s desktop hero is `width: min(100% - 4rem, 86rem)`, two columns at `1.35fr 0.85fr`, with a `4rem` gap and `4rem` block padding. Its heading uses two block lines on wide desktop and the hero artwork is brightened by the existing gradient treatment. Responsive rules are defined at `900px`, `680px`, `480px`, and `360px`; the mobile layout stacks the same content and keeps the native theme selector usable, including the narrow-screen selector gutter. GTA6 grid children and link-group columns use `min-width: 0`, and link-group headers wrap to prevent clipping. Preserve existing content and links. The GTA6 hero uses the supplied `gta6-afterglow.png` artwork as a built-to-WebP source; no HUD, wanted-star, or grit treatment is part of the system.
+The shared site shell uses the existing navigation and footer. Home uses a 77rem maximum, a broad journal column and a 12–15.5rem margin rail. Under 810px the rail becomes an inline page index; below 520px the note, build and metadata layouts reflow rather than truncating. The theme plate is decorative and uses distinct existing or vector artwork for each preset. Keep reading text out of the picture.
+
+Explore is a two-column journal spread on desktop, with the identity/art at left and Build, Find me, and Listen destinations in open rows at right. On mobile identity and artwork stack ahead of real links. The listening shelf opens inline with a native disclosure; the original GIF sign-off uses a still image when reduced motion is requested.
 
 ## Elevation & Depth
 
-Tails uses layered translucent panels and deep ambient shadows (`0 24px 80px rgb(4 5 20 / 0.34)`), with occasional accent glow. GTA6 is intentionally flat for projects, notes, links, privacy content, and article prose: those surfaces have no fill, border, radius, or shadow. The deliberate exception is the profile image feature, whose `0 20px 44px rgb(17 6 25 / 0.25)` shadow supports the full-bleed image and lower fade.
+Tails uses layered translucent panels and deep ambient shadows (`0 24px 80px rgb(4 5 20 / 0.34)`), with occasional accent glow. GTA6 is intentionally flat for projects, notes, links, privacy content, and article prose: those surfaces have no fill, border, radius, or shadow. The masthead now uses a compact profile with rules and a real avatar, without an image overlay.
 
 ## Shapes
 
-Controls use rounded rectangles (`0.85rem` buttons/nav, `0.75rem` selector). Tails panels are generously rounded (`1.5rem`). GTA6 content rows are open and unrounded; the profile feature alone uses a `0.25rem` image-card radius. Pills remain fully rounded (`999px`). Borders use the theme’s `--line`/`--line-bright` tokens.
+Controls use rounded rectangles (`0.85rem` buttons/nav, `0.75rem` selector). Tails panels are generously rounded (`1.5rem`). GTA6 content rows remain open and unrounded; its artwork plate uses a small corner radius. Pills remain fully rounded (`999px`). Borders use the theme’s `--line`/`--line-bright` tokens.
 
 ## Components
 
@@ -130,14 +134,15 @@ Controls use rounded rectangles (`0.85rem` buttons/nav, `0.75rem` selector). Tai
 ### Open Content Rows
 - **Style:** GTA6 projects, notes, links, privacy items, and article prose are transparent, borderless shells with top/bottom rules where already present; projects use open rows with a `1.5rem` icon/title-to-copy grid gap.
 
-### Profile Image Feature
-- **Style:** one deliberate full-bleed `4 / 5` image feature with the real image edge-to-edge, black lower fade, and overlaid real name, bio, and flat stats. No nested stat cards. At `360px`, the profile overlay uses `1.15rem` padding and a `1.8rem` name so the identity remains legible without clipping; the homepage featured-note image loads eagerly.
+### Journal Margin
+- **Profile:** Real GitHub avatar and identity, with only verified GitHub statistics. No fabricated numbers when the provider is unavailable.
+- **Index:** A sticky shortcut rail on wide screens, and an inline set of links on narrow screens. Section headings have a sticky-navigation scroll margin.
 
 ### Signature Artwork
-- **Style:** GTA6 Afterglow uses the supplied sunset artwork in the hero; source imagery is converted to WebP for shipping.
+- **Style:** Tails and GTA6 use existing source imagery converted to WebP. Christmas keeps its existing evergreen backdrop and adds a matching geometric plate; occasions use geometric plates from `src/assets/themes/`. The artwork never contains required UI text.
 
 ### Explore Directory
-- **Style:** Explore uses a full-width theme-specific hero, followed by desktop intro/directory columns. Destination rows remain open, real anchors with thin rules and responsive `minmax(0, 1fr)` columns; no generic card shell.
+- **Style:** Explore uses a compact identity with a landscape artwork plate beside its grouped directory. Destination rows remain real anchors with thin rules and responsive columns; no generic card shell.
 - **Media:** the profile identity feature and live third-party music widgets are retained as real source content. GTA6 uses a Miami dusk Tornado hero scene; Tails and Christmas use the cozy hangar scene. All themes retain the original shared flying banner. Reduced motion uses the static first frame.
 
 ## Do's and Don'ts
@@ -148,6 +153,6 @@ Controls use rounded rectangles (`0.85rem` buttons/nav, `0.75rem` selector). Tai
 - **Do** preserve native selector labels, keyboard behavior, reduced-motion handling, and explicit-choice persistence.
 
 ### Don't:
-- **Don't** add a seasonal date schedule or automatic theme rotation.
+- **Don't** override an explicit theme choice or bake a visit-date holiday into the static build.
 - **Don't** apply managed theme styling to Yi.
 - **Don't** add wanted stars, HUD elements, grit, crime framing, or invented content.

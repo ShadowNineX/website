@@ -3,6 +3,7 @@ import { SEO } from "astro-seo";
 import { canonicalUrlForPath } from "@/lib/routes";
 import { themeConfig } from "@/config/themes";
 import { installThemeController } from "@/scripts/theme-controller";
+import { getSeasonalTheme } from "@/scripts/seasonal-theme";
 import type { Props as SEOProps } from "astro-seo";
 
 interface Props {
@@ -28,8 +29,8 @@ const {
   themeColor,
   themeManaged = true,
 } = Astro.props;
-const resolvedThemeColor = themeColor ?? (themeManaged ? themeConfig.themes[themeConfig.defaultTheme].color : themeConfig.themes.tails.color);
-const themeBootstrap = `(${installThemeController.toString()})(${JSON.stringify(themeConfig)});`;
+const resolvedThemeColor = themeColor ?? (themeManaged ? themeConfig.themes[themeConfig.fallbackTheme].color : themeConfig.themes.tails.color);
+const themeBootstrap = `(${installThemeController.toString()})(${JSON.stringify(themeConfig)}, ${getSeasonalTheme.toString()});`;
 
 const siteName = "ShadowNine";
 const defaultTitle = "ShadowNine";

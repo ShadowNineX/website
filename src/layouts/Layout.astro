@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import "@/styles/themes.css";
+import "@/styles/seasons.css";
 import "@/styles/navigation.css";
 import Head from "@/components/Head.astro";
 import { ClientRouter } from "astro:transitions";
@@ -39,7 +40,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-theme-managed={String(themeManaged)} data-theme={themeManaged ? themeConfig.defaultTheme : "tails"}>
+<html lang="en" class="dark" data-theme-managed={String(themeManaged)} data-theme={themeManaged ? themeConfig.fallbackTheme : "tails"}>
   <Head
     {title}
     {description}

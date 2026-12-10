@@ -20,7 +20,6 @@ const links = [
     href: githubProfileUrl,
     description: "Repositories, experiments, and project source.",
     icon: "simple-icons:github",
-    color: "#71e7ec",
     group: "Code",
   },
   {
@@ -28,7 +27,6 @@ const links = [
     href: "https://friendrewind.com/shadownine",
     description: "A little corner for profiles, posts, and friends.",
     icon: "lucide:users",
-    color: "#c9a5ff",
     group: "Social",
   },
   {
@@ -36,7 +34,6 @@ const links = [
     href: "https://www.last.fm/user/ShadowNineX",
     description: "A quiet record of recently played music.",
     icon: "simple-icons:lastdotfm",
-    color: "#ff8f70",
     group: "Music",
     widget: {
       src: "https://lastfm-recently-played.vercel.app/api?user=ShadowNineX&header_style=normal_stats&footer_style=wave&maxage=60&loved=true",
@@ -48,7 +45,6 @@ const links = [
     href: "https://open.spotify.com/user/31wl2m3aqxcky555yhqi7epzau7u",
     description: "Comfort tracks and now playing.",
     icon: "simple-icons:spotify",
-    color: "#78e0ae",
     group: "Music",
     widget: {
       src: "https://spotify-github-profile.kittinanx.com/api/view?uid=31wl2m3aqxcky555yhqi7epzau7u&cover_image=true&theme=default&show_offline=false&background_color=121212&interchange=false&profanity=false&bar_color=3d8b37",
@@ -60,60 +56,79 @@ const [gta6Art, tailsArt] = await Promise.all([
   getImage({ src: gta6Hero, width: 1280, format: "webp", quality: 85 }),
   getImage({ src: tailsHero, width: 1280, format: "webp", quality: 85 }),
 ]);
+const groups = [
+  { title: "Build", links: links.filter((link) => link.group === "Code") },
+  { title: "Find me", links: links.filter((link) => link.group === "Social") },
+  { title: "Listen", links: links.filter((link) => link.group === "Music") },
+];
 const musicLinks = links.filter((link) => link.widget);
 ---
 
 <Layout title="Explore" description={`Project, social, and music links from ${displayName}.`}>
-  <div class="link-hub" style={`--hub-art-gta6: url('${gta6Art.src}'); --hub-art-tails: url('${tailsArt.src}');`}>
+  <div class="link-hub" style={{ "--hub-art-gta6": `url("${gta6Art.src}")`, "--hub-art-tails": `url("${tailsArt.src}")` }}>
     <div class="hub-landing wrap">
       <header class="hub-identity">
-        <div class="hub-identity-copy">
-          <Image src={githubAvatarUrl} alt={`${displayName} GitHub avatar`} width={64} height={64} loading="eager" class="hub-avatar" />
-          <h1>{displayName}</h1>
-          <p>@{githubUsername}</p>
+        <div class="hub-profile">
+          <span class="hub-avatar" aria-hidden="true" style={{ "--hub-avatar-image": `url("${githubAvatarUrl}")` }}>SN</span>
+          <div>
+            <h1>{displayName}</h1>
+            <p>@{githubUsername}</p>
+          </div>
         </div>
+        <div class="hub-artwork" aria-hidden="true"></div>
+        <p class="hub-profile-note">{profileBio}</p>
       </header>
 
       <section class="hub-directory" aria-labelledby="hub-intro">
-        <div>
-          <h2 id="hub-intro">A few good corners of the <em>same sky.</em></h2>
-          <p class="hub-intro">Follow the build trail, stop by Friend Rewind, or check what has been playing.</p>
-        </div>
-        <ul class="hub-destinations" aria-label="Find me elsewhere">
-          {links.map((link) => (
-            <li class:list={{ "hub-destination--music": link.group === "Music" }}>
-              <a class="hub-destination" href={link.href} target="_blank" rel="noopener noreferrer" style={`--destination-color: ${link.color};`}>
-                <Icon class="hub-destination-icon" name={link.icon} width={32} height={32} aria-hidden="true" />
-                <span class="hub-destination-copy"><strong>{link.label}</strong><small>{link.description}</small></span>
-                <Icon class="hub-outward" name="lucide:arrow-up-right" width={21} height={21} aria-hidden="true" />
-              </a>
-            </li>
+        <h2 id="hub-intro">A few good corners of the <em>same sky.</em></h2>
+        <p class="hub-intro">Follow the build trail, stop by Friend Rewind, or check what has been playing.</p>
+        <div class="hub-groups">
+          {groups.map((group) => (
+            <div class="hub-group">
+              <h3>{group.title}</h3>
+              <ul class="hub-destinations">
+                {group.links.map((link) => (
+                  <li>
+                    <a class="hub-destination" href={link.href} target="_blank" rel="noopener noreferrer">
+                      <Icon class="hub-destination-icon" name={link.icon} width="22" height="22" aria-hidden="true" />
+                      <span class="hub-destination-copy"><strong>{link.label}</strong><small>{link.description}</small></span>
+                      <Icon class="hub-outward" name="lucide:arrow-up-right" width="18" height="18" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
     </div>
 
-    <section class="hub-listening wrap" aria-labelledby="hub-listening-title">
-      <div class="hub-listening-heading">
-        <h2 id="hub-listening-title">Stay for the music.</h2>
-        <p>{profileBio}</p>
-      </div>
+    <details class="hub-listening wrap">
+      <summary>
+        <span class="hub-listening-label">Stay for the music</span>
+        <span class="hub-listening-action">
+          <span class="hub-listening-open">Open listening shelf</span>
+          <span class="hub-listening-close">Close listening shelf</span>
+        </span>
+      </summary>
       <div class="hub-players">
         {musicLinks.map((link) => (
-          <article class="hub-player">
-            <a class="hub-player-title" href={link.href} target="_blank" rel="noopener noreferrer">
-              <Icon name={link.icon} width={23} height={23} aria-hidden="true" />
-              <h3>{link.label}</h3>
-              <Icon name="lucide:arrow-up-right" width={18} height={18} aria-hidden="true" />
-            </a>
-            {link.widget && <a class="hub-widget-link" href={link.href} target="_blank" rel="noopener noreferrer">
-              <img src={link.widget.src} alt={link.widget.alt} width={link.label === "Last.fm" ? 400 : 320} height={link.label === "Last.fm" ? 394 : 445} loading="lazy" class="hub-widget" />
-            </a>}
+          <section class="hub-player">
+            <h2>
+              <a class="hub-player-title" href={link.href} target="_blank" rel="noopener noreferrer">
+                <Icon name={link.icon} width="20" height="20" aria-hidden="true" />
+                {link.label}
+                <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" />
+              </a>
+            </h2>
             <p>{link.description}</p>
-          </article>
+            {link.widget && <a class="hub-widget-link" href={link.href} target="_blank" rel="noopener noreferrer">
+              <img src={link.widget.src} alt={link.widget.alt} width={link.label === "Last.fm" ? 400 : 320} height={link.label === "Last.fm" ? 394 : 445} loading="lazy" decoding="async" class="hub-widget" />
+            </a>}
+          </section>
         ))}
       </div>
-    </section>
+    </details>
 
     <aside class="hub-signoff wrap">
       <picture class="hub-flying">

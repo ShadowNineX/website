@@ -7,6 +7,10 @@ related_targets: ["src/pages/index.astro","src/styles/global.css"]
 
 # Website themes
 
+## Current layout and theme behavior
+
+December 10: the homepage and Explore now use the field-journal composition agreed with Tails. Auto is the default, with four seasons and global holidays (not a Sweden-specific calendar). Existing themes remain selectable, explicit choices persist, and Yi is unmanaged. See the Home and Explore surface briefs for the current designs. The November notes below record historical decisions, not the current default or layout.
+
 Scope: shared site chrome and themed surfaces, with homepage as the visual anchor. Mode: Experience; article bodies remain Read.
 
 Confirmed: preserve existing Tails theme and content; GTA6 is the first-visit default; remember explicit theme choices. Mockups precede implementation. User's supplied art is palette reference, not a requirement to show characters, guns, logos, or crime framing.

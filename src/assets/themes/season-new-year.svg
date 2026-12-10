@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" style="--spark:#dab8ed;color:#ffe0a2" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#151429"/><stop offset="1" stop-color="#34334b"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#dab8ed" stop-opacity=".26"/><stop offset="1" stop-color="#dab8ed" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+  <ellipse cx="820" cy="233" rx="410" ry="239" fill="url(#light)"/>
+  <g fill="none" stroke="#bde2ed" stroke-width="1">
+    <path d="M0 383c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".23"/>
+    <path d="M0 404c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".12"/>
+    <path d="M68 126h274m-274 20h174m708 229h177" opacity=".2"/>
+  </g>
+  <g transform="translate(793 237)">
+    <circle r="171" fill="#34334b" fill-opacity=".72"/>
+    <circle r="171" fill="none" stroke="#ffe0a2" stroke-opacity=".33"/>
+    <circle r="152" fill="none" stroke="#ffe0a2" stroke-opacity=".16"/>
+    <path d="M0-98 10-12 98 0 10 12 0 98-10 12-98 0-10-12Z" fill="currentColor"/><g fill="var(--spark)"><circle cx="-118" cy="-53" r="7"/><circle cx="101" cy="-92" r="9"/><circle cx="-69" cy="-103" r="5"/><circle cx="112" cy="61" r="8"/><circle cx="-103" cy="81" r="6"/></g><path d="M-63-67l-29-33M67 52l33 30m-165-22-31 25m159-140 31-23" stroke="var(--spark)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffe0a2" opacity=".57"><circle cx="180" cy="259" r="3"/><circle cx="483" cy="97" r="3"/><circle cx="1048" cy="112" r="4"/><circle cx="1095" cy="228" r="2"/><circle cx="379" cy="317" r="2"/></g>
+</svg>

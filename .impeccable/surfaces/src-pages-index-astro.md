@@ -5,14 +5,10 @@ primary_target: "src/pages/index.astro"
 related_targets: ["src/styles/home-workshop.css", "src/components/ThreeBackground.astro"]
 ---
 
-# Home: workshop landing
+# Home: field journal
 
-Scope: homepage Experience surface and its shared visual background. Preserve exact copy, working links, existing theme tokens, and the `tails-trust-tools-home.png` image-led companion. The homepage uses the existing Tails trust/tools content and the GTA6 Afterglow world; approved companion and icon changes may apply in both themes without introducing new fonts, claims, or product direction.
+Mode: Experience. Preserve ShadowNine’s identity, actual project data, original artwork, existing notes, and working links. Tails and Emon chose the warm journal column with a margin rail rather than a dashboard.
 
 ## Direction contract
 
-The home surface is an image-led companion inside the cozy ShadowNine workshop. The source visual remains authoritative and existing content remains factual. `ThreeBackground.astro` preserves the Tails sky; GTA6 adds static, pointer-transparent, low-opacity Art Deco arches, a sun, and horizon curves. The implementation surface currently carries 17 tech colors.
-
-Mobile stacks the companion at `4:3` at the existing `680px` breakpoint. Reduced motion keeps the static presentation and disables pointer/entrance motion. Existing article artwork is reused with provenance rather than treated as a new generated asset.
-
-Mode: Experience. No build, server, browser, or pixel-fidelity verification was performed for this documentation update.
+The opening names the workshop and makes builds and notes immediate. A large artwork plate swaps per theme, followed by Bench log, Built things, Field notes, and the existing companion and toolbox content. Projects remain open rows. The compact GitHub profile has no fictional fallback counts. The margin rail becomes inline wayfinding on narrow screens. Theme and reduced-motion choices are preserved across the flow.
