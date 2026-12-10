@@ -221,13 +221,6 @@
   display: none;
 }
 
-.hub-listening-label,
-.hub-listening-action {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
 .hub-listening-label {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.1vw, 1.85rem);
@@ -235,15 +228,10 @@
   line-height: 1.2;
 }
 
-.hub-listening-label svg,
-.hub-listening-action svg {
-  color: var(--hub-accent);
-  flex: none;
-}
-
 .hub-listening-action {
-  color: var(--mist);
+  color: var(--cyan);
   font-size: 0.87rem;
+  font-weight: 700;
 }
 
 .hub-listening summary:hover .hub-listening-label {
@@ -258,10 +246,6 @@
 
 .hub-listening[open] .hub-listening-close {
   display: inline;
-}
-
-.hub-listening[open] .hub-listening-action svg {
-  rotate: 180deg;
 }
 
 .hub-players {
