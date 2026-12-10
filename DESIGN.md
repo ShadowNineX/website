@@ -65,7 +65,7 @@ components:
 
 ShadowNine is a developer journal with sixteen editions. Home presents projects, writing, and the person behind both. Explore is a compact directory, while the Notes index and articles behave like parts of the same publication.
 
-Tails is an illustrated restoration manual, GTA6 Afterglow an Ocean Drive night guide, and Christmas a candlelit facing-page spread. Each seasonal edition has its own photograph, crop, and composition rather than a palette swap. Dates and layouts never conceal or change route content. Auto resolves the visitor's local date before paint, shows the active edition in the selector, and respects a saved manual choice. The Yi tribute remains unmanaged.
+Tails is an illustrated restoration manual, GTA6 Afterglow an Ocean Drive night guide, and Christmas a candlelit facing-page spread. Each seasonal edition has its own illustrated scene, crop, and composition rather than a palette swap. Dates and layouts never conceal or change route content. Auto resolves the visitor's local date before paint, shows the active edition in the selector, and respects a saved manual choice. The Yi tribute remains unmanaged.
 
 ## Colors
 
@@ -94,7 +94,7 @@ Source Sans 3 is the body and controls face. Fraunces sets the blog and most edi
 - **Home:** Theme-specific desktop grids change the relationship between the introduction, artwork, and featured note. Below the fold, projects and journal entries stay easy to scan. Use a sensible single-column reading order on narrow screens.
 - **Explore:** Keep every destination a real link in a grouped directory. Rearrange the identity, photograph, and directory for the edition without changing keyboard order. Music previews use a native disclosure; the original GIF sign-off has a reduced-motion still.
 - **Notes:** Repeat the archive's lead image and typography on the article cover. Center the body column, not the lines of prose. The reading bar tracks the article body alone. Continue with the next older note as a facing cover; no scroll takeover.
-- **Images:** Keep necessary text outside the photograph. Credit the active photo immediately below it, with links to the source and license. Put edition photography and its metadata in `public/editions/` and `src/config/editions.ts`.
+- **Images:** Keep text outside the illustration and describe the active scene below it. Use the site’s existing character art as the reference: real character silhouettes, one grounded light source, and intentional crops, never documentary stand-ins. Put new edition artwork and its captions in `public/editions/` and `src/config/editions.ts`.
 
 ## Interaction and material
 

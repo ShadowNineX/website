@@ -44,9 +44,9 @@ The default **Auto** preference uses the visitor's local date; it needs no locat
 
 If several windows overlap, the preference and then the first matching rule win: New Year → Valentine’s Day → Oct 31 → Nov 19 or Nov 21 → Dec 24–25 → Diwali → Western Easter → Lunar New Year → Hanukkah → the Eids → Halloween lead-in → Christmas season → base season. The appearance windows are design choices, not a local-observance calendar. Lunar holidays may differ by location. Source and priority details live in `src/scripts/seasonal-theme.ts` and its data modules; when a calendar date is unavailable, Auto continues to the other holidays or the season.
 
-## Edition photography
+## Edition artwork
 
-Home and Explore use 16 editorial compositions with distinct photographs. The active image caption links to its original source, author and license; the manifest is in `src/config/editions.ts`. Copies are resized and re-encoded as WebP, with layout-specific display crops. Each image keeps its source license; the repository's code terms do not replace those licenses. The blog uses the posts' own cover art instead of the current edition's photograph.
+Home and Explore use sixteen illustrated compositions. The GTA6 editions and Tails’s Explore page reuse existing site artwork; the other plates are generated illustrations made for this site and identified as such in their captions. The art ships locally as WebP. The descriptive captions and crop anchors live in `src/config/editions.ts` and `src/components/WorldPlate.astro`. Blog posts keep their own cover art.
 
 ## Edition type
 

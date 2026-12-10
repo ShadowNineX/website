@@ -1,11 +1,40 @@
 ---
-import { editionEntries, editionLicenseLabel, editionSource } from "@/config/editions";
+import { getImage } from "astro:assets";
+import afterglow from "@/assets/themes/gta6-afterglow.png";
+import tornadoHangar from "@/assets/explore/hero-tails.png";
+import tornadoMiami from "@/assets/explore/hero-gta6.png";
+import { editionEntries } from "@/config/editions";
 
-interface Props { class?: string; }
-const { class: className } = Astro.props;
+interface Props { class?: string; surface: "home" | "explore"; }
+const { class: className, surface } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const plateCss = editionEntries.map(([id, art]) =>
-  `[data-theme="${id}"] .world-plate { --edition-photo: url("${base}/editions/${id}.webp"); --edition-focus: ${art.focus}; }
+const isExplore = surface === "explore";
+const [miami, hangar] = await Promise.all([
+  getImage({ src: isExplore ? tornadoMiami : afterglow, width: isExplore ? 1440 : 1680, format: "webp", quality: 85 }),
+  isExplore ? getImage({ src: tornadoHangar, width: 1440, format: "webp", quality: 85 }) : null,
+]);
+const originalArt = new Map([["gta6", miami], ["tails", hangar]]);
+const plates = editionEntries.map(([id, art]) => {
+  const priorArt = originalArt.get(id);
+  let caption = art.caption;
+  let focus = art.focus ?? "center";
+  if (isExplore && id === "tails") {
+    caption = "Tails in the Tornado, inside the hangar at dusk";
+    focus = "72% center";
+  } else if (isExplore && id === "gta6") {
+    caption = "The Tornado against the Miami sunset";
+    focus = "72% center";
+  }
+  return {
+    id,
+    src: priorArt?.src ?? `${base}/editions/${id}.webp`,
+    caption,
+    focus,
+    credit: priorArt ? "Existing site artwork" : "Generated illustration for ShadowNine",
+  };
+});
+const plateCss = plates.map(({ id, src, focus }) =>
+  `[data-theme="${id}"] .world-plate { --edition-photo: url("${src}"); --edition-focus: ${focus}; }
    [data-theme="${id}"] .world-caption[data-edition="${id}"] { display: flex; }`,
 ).join("\n");
 ---
@@ -13,10 +42,10 @@ const plateCss = editionEntries.map(([id, art]) =>
 <figure class:list={["world-plate", className]}>
   <div class="world-photo" aria-hidden="true"></div>
   <figcaption class="world-credit">
-    {editionEntries.map(([id, art]) => (
+    {plates.map(({ id, caption, credit }) => (
       <span class="world-caption" data-edition={id}>
-        <span class="world-caption__subject">{art.caption}</span>
-        <span class="world-caption__credit"><a href={editionSource(art.file)}>{art.author}</a> <span aria-hidden="true">·</span> <a href={art.license}>{editionLicenseLabel(art.license)}</a></span>
+        <span class="world-caption__subject">{caption}</span>
+        <span class="world-caption__credit">{credit}</span>
       </span>
     ))}
   </figcaption>
@@ -31,6 +60,4 @@ const plateCss = editionEntries.map(([id, art]) =>
   .world-credit { padding-block: .55rem; color: var(--mist); font-size: .79rem; line-height: 1.45; }
   .world-caption__subject { max-width: 100%; color: var(--paper); }
   .world-caption__credit { max-width: 100%; }
-  .world-caption__credit a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
-  .world-caption__credit a:is(:hover, :focus-visible) { color: var(--paper); }
 </style>
