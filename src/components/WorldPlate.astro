@@ -1,0 +1,36 @@
+---
+import { editionEntries, editionLicenseLabel, editionSource } from "@/config/editions";
+
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const plateCss = editionEntries.map(([id, art]) =>
+  `[data-theme="${id}"] .world-plate { --edition-photo: url("${base}/editions/${id}.webp"); --edition-focus: ${art.focus}; }
+   [data-theme="${id}"] .world-caption[data-edition="${id}"] { display: flex; }`,
+).join("\n");
+---
+<style is:inline set:html={plateCss}></style>
+<figure class:list={["world-plate", className]}>
+  <div class="world-photo" aria-hidden="true"></div>
+  <figcaption class="world-credit">
+    {editionEntries.map(([id, art]) => (
+      <span class="world-caption" data-edition={id}>
+        <span class="world-caption__subject">{art.caption}</span>
+        <span class="world-caption__credit"><a href={editionSource(art.file)}>{art.author}</a> <span aria-hidden="true">·</span> <a href={art.license}>{editionLicenseLabel(art.license)}</a></span>
+      </span>
+    ))}
+  </figcaption>
+</figure>
+<style is:global>
+  .world-plate { margin: 0; min-width: 0; }
+  .world-photo {
+    background: var(--edition-photo) var(--edition-focus, center) / cover no-repeat, var(--panel-solid);
+    min-height: 12rem;
+  }
+  .world-caption { display: none; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; }
+  .world-credit { padding-block: .55rem; color: var(--mist); font-size: .79rem; line-height: 1.45; }
+  .world-caption__subject { max-width: 100%; color: var(--paper); }
+  .world-caption__credit { max-width: 100%; }
+  .world-caption__credit a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+  .world-caption__credit a:is(:hover, :focus-visible) { color: var(--paper); }
+</style>

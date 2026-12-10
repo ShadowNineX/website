@@ -1,32 +1,27 @@
-/* Explore: an illustrated field journal spread, not a stack of link cards. */
+/* Explore editions share one reading order, not one composition. */
 .link-hub {
-  --hub-art: var(--season-plate, var(--hub-art-tails));
   --hub-accent: var(--solar);
-  --hub-art-trim: color-mix(in srgb, var(--panel-solid), var(--solar) 16%);
-  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
-}
-
-[data-theme="gta6"] .link-hub {
-  --hub-art: var(--hub-art-gta6);
-  --hub-accent: var(--magenta);
-  --hub-art-trim: var(--panel-solid);
-}
-
-[data-theme="christmas"] .link-hub {
-  --hub-art-trim: var(--panel-soft);
+  --hub-columns: minmax(0, 1fr) minmax(0, 1fr);
+  --hub-spread: "identity photo" "directory directory";
+  --hub-photo-ratio: 2 / 1;
+  --hub-gutter: clamp(1.7rem, 5vw, 5rem);
+  --hub-row-gap: clamp(1.9rem, 4vw, 3.75rem);
+  padding-block: clamp(2.2rem, 6vw, 5.5rem) clamp(2.5rem, 6vw, 5rem);
 }
 
 .hub-landing {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: clamp(2.25rem, 7vw, 6.5rem);
+  grid-template-columns: var(--hub-columns);
+  grid-template-areas: var(--hub-spread);
+  gap: var(--hub-row-gap) var(--hub-gutter);
   align-items: start;
 }
 
 .hub-identity {
+  grid-area: identity;
   min-width: 0;
-  position: sticky;
-  top: 7rem;
+  container-type: inline-size;
+  align-self: var(--hub-masthead-align, center);
 }
 
 .hub-profile {
@@ -39,10 +34,10 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(3rem, 5vw, 4rem);
+  width: clamp(2.75rem, 4.5vw, 4rem);
   aspect-ratio: 1;
-  flex: none;
   overflow: hidden;
+  flex: none;
   border-radius: 50%;
   border: 1px solid var(--line-bright);
   background: var(--panel-solid);
@@ -60,49 +55,51 @@
 .hub-profile h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  font-size: var(--hub-title-size, clamp(2rem, 10.5cqi, 5.55rem));
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 0.99;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
-.hub-profile p {
-  margin: 0.35rem 0 0;
+.hub-profile p,
+.hub-profile-note {
+  margin: 0.5rem 0 0;
   color: var(--mist);
   font-size: 0.9rem;
-}
-
-.hub-artwork {
-  margin-top: clamp(1.35rem, 3vw, 2.4rem);
-  aspect-ratio: 1983 / 793;
-  background: var(--hub-art) center / cover no-repeat, var(--panel-solid);
-  border: 1px solid var(--hub-art-trim);
-  border-radius: 0.65rem;
-}
-
-[data-theme="gta6"] .hub-artwork {
-  border-radius: 0.2rem;
-}
-
-.hub-profile-note {
-  margin: 0.85rem 0 0;
-  color: var(--mist);
-  font-size: 0.89rem;
   line-height: 1.55;
 }
 
+.hub-profile-note {
+  margin-top: clamp(0.7rem, 1.5vw, 1.35rem);
+  max-width: 37ch;
+  font-size: clamp(0.89rem, 1.25vw, 1.04rem);
+}
+
+.hub-world-plate {
+  grid-area: photo;
+  min-width: 0;
+  margin: 0;
+}
+
+.hub-world-plate .world-photo {
+  min-height: 0;
+  aspect-ratio: var(--hub-photo-ratio);
+  background-position: var(--hub-art-position, var(--edition-focus, center));
+}
+
 .hub-directory {
+  grid-area: directory;
   min-width: 0;
 }
 
 .hub-directory h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.15vw, 4.15rem);
+  font-size: var(--hub-directory-size, clamp(2.1rem, 3.6vw, 3.65rem));
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.034em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -111,17 +108,277 @@
   font-style: normal;
 }
 
+/* Tails: a warm hangar lead-in, with a single three-lane departures board. */
+[data-theme="tails"] .link-hub {
+  --hub-columns: minmax(0, 4fr) minmax(0, 6fr);
+  --hub-photo-ratio: 2.1;
+  --hub-mobile-photo-ratio: 2.1;
+  --hub-art-position: center 56%;
+  --hub-gutter: clamp(1.7rem, 4vw, 4.5rem);
+}
+
+[data-theme="tails"] .hub-directory {
+  padding: clamp(1.15rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--hub-accent);
+  background: color-mix(in srgb, var(--panel-solid), var(--solar) 6%);
+}
+
+/* Ocean Drive guide: photo reaches the outer edge, then an inset itinerary. */
+[data-theme="gta6"] .link-hub {
+  --hub-accent: var(--magenta);
+  --hub-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.25fr);
+  --hub-spread: "identity photo photo" ". directory directory";
+  --hub-photo-ratio: 2.05;
+  --hub-mobile-photo-ratio: 2.05;
+  --hub-masthead-align: end;
+  --hub-title-size: clamp(2.2rem, 14cqi, 6rem);
+  --hub-directory-size: clamp(2.8rem, 5vw, 5.25rem);
+  --hub-gutter: clamp(1.25rem, 3.6vw, 3.8rem);
+  --hub-row-gap: clamp(1.5rem, 3.8vw, 3.2rem);
+}
+
+[data-theme="gta6"] .hub-profile {
+  align-items: start;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+[data-theme="gta6"] .hub-directory {
+  padding-inline-start: clamp(1rem, 3.4vw, 3.5rem);
+  border-inline-start: 1px solid var(--cyan);
+}
+
+/* Christmas: a centered masthead, then two leaves of an open winter book. */
+[data-theme="christmas"] .link-hub {
+  --hub-spread: "identity identity" "photo directory";
+  --hub-photo-ratio: 1.26;
+  --hub-mobile-photo-ratio: 1.5;
+  --hub-art-position: center 52%;
+  --hub-gutter: clamp(1.5rem, 4vw, 4rem);
+}
+
+[data-theme="christmas"] .hub-identity {
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+[data-theme="christmas"] :is(.hub-profile, .hub-profile-note) {
+  justify-content: center;
+  margin-inline: auto;
+}
+
+[data-theme="christmas"] .hub-directory {
+  padding-inline-start: clamp(1rem, 3.5vw, 3.25rem);
+  border-inline-start: 1px solid var(--line-bright);
+}
+
+/* Seasonal editions vary the position and proportion of every major region. */
+[data-theme="spring"] .link-hub {
+  --hub-columns: minmax(0, 5fr) minmax(0, 7fr);
+  --hub-spread: "photo identity" "directory directory";
+  --hub-photo-ratio: 1.65;
+  --hub-art-position: center 55%;
+  --hub-accent: var(--green);
+}
+
+[data-theme="summer"] .link-hub {
+  --hub-spread: "identity identity" "photo photo" "directory directory";
+  --hub-photo-ratio: 3.2;
+  --hub-art-position: center 53%;
+  --hub-row-gap: clamp(1.1rem, 3vw, 2.55rem);
+  --hub-accent: var(--cyan);
+}
+
+[data-theme="autumn"] .link-hub {
+  --hub-columns: minmax(0, 4fr) minmax(0, 6fr);
+  --hub-spread: "identity identity" "photo directory";
+  --hub-photo-ratio: 1.05;
+  --hub-accent: var(--coral);
+}
+
+[data-theme="winter"] .link-hub {
+  --hub-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  --hub-spread: ". identity ." "photo photo photo" ". directory .";
+  --hub-photo-ratio: 2.9;
+  --hub-accent: var(--cyan);
+}
+
+[data-theme="winter"] .hub-profile,
+[data-theme="winter"] .hub-profile-note {
+  justify-content: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Calendar issues: a marquee, a broadside, a column, or a full-bleed letter. */
+[data-theme="new-year"] .link-hub {
+  --hub-columns: minmax(0, 1fr) minmax(0, 2fr);
+  --hub-spread: "identity photo" "directory directory";
+  --hub-photo-ratio: 2.85;
+  --hub-masthead-align: end;
+}
+
+[data-theme="lunar-new-year"] .link-hub {
+  --hub-columns: minmax(0, 5fr) minmax(0, 6fr);
+  --hub-spread: "identity identity" "photo directory";
+  --hub-photo-ratio: 0.98;
+  --hub-accent: var(--solar);
+}
+
+[data-theme="valentine"] .link-hub {
+  --hub-columns: minmax(0, 4fr) minmax(0, 7fr);
+  --hub-spread: "identity photo" ". directory";
+  --hub-photo-ratio: 1.65;
+  --hub-accent: var(--coral);
+}
+
+[data-theme="easter"] .link-hub {
+  --hub-columns: minmax(0, 0.35fr) minmax(0, 4fr) minmax(0, 0.35fr);
+  --hub-spread: ". identity ." ". photo ." "directory directory directory";
+  --hub-photo-ratio: 2.65;
+  --hub-accent: var(--green);
+}
+
+[data-theme="easter"] .hub-profile,
+[data-theme="easter"] .hub-profile-note {
+  justify-content: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+[data-theme="eid-al-fitr"] .link-hub {
+  --hub-columns: minmax(0, 4fr) minmax(0, 6fr);
+  --hub-spread: "photo identity" "directory directory";
+  --hub-photo-ratio: 1.4;
+  --hub-accent: var(--cyan);
+}
+
+[data-theme="eid-al-adha"] .link-hub {
+  --hub-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  --hub-spread: "identity photo photo" "directory directory .";
+  --hub-photo-ratio: 1.95;
+  --hub-accent: var(--solar);
+}
+
+[data-theme="diwali"] .link-hub {
+  --hub-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  --hub-spread: "photo photo" "identity directory";
+  --hub-photo-ratio: 3.1;
+  --hub-art-position: center 62%;
+  --hub-masthead-align: start;
+}
+
+[data-theme="halloween"] .link-hub {
+  --hub-columns: minmax(0, 6fr) minmax(0, 4fr);
+  --hub-spread: "photo identity" "photo directory";
+  --hub-photo-ratio: 0.83;
+  --hub-accent: var(--coral);
+  --hub-masthead-align: end;
+}
+
+[data-theme="hanukkah"] .link-hub {
+  --hub-columns: minmax(0, 0.4fr) minmax(0, 5fr) minmax(0, 0.4fr);
+  --hub-spread: ". identity ." "photo photo photo" ". directory .";
+  --hub-photo-ratio: 2.4;
+  --hub-accent: var(--cyan);
+  --hub-row-gap: clamp(1.4rem, 4vw, 3.15rem);
+}
+
+[data-theme="hanukkah"] .hub-directory,
+[data-theme="lunar-new-year"] .hub-directory {
+  border-top: 1px solid var(--line-bright);
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 801px) {
+  :is([data-theme="tails"], [data-theme="summer"], [data-theme="new-year"]) .hub-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.6rem);
+  }
+
+  :is([data-theme="tails"], [data-theme="summer"], [data-theme="new-year"]) .hub-group {
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 0;
+  }
+
+  :is([data-theme="spring"], [data-theme="easter"], [data-theme="eid-al-fitr"]) .hub-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 4vw, 4rem);
+  }
+
+  :is([data-theme="spring"], [data-theme="easter"], [data-theme="eid-al-fitr"]) .hub-group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  :is([data-theme="spring"], [data-theme="easter"], [data-theme="eid-al-fitr"]) .hub-group:last-child .hub-destinations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 4vw, 4rem);
+  }
+
+  :is([data-theme="spring"], [data-theme="easter"], [data-theme="eid-al-fitr"]) .hub-group:last-child .hub-destinations li + li {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .hub-landing {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "identity" "photo" "directory";
+    gap: clamp(1.1rem, 4vw, 2.4rem);
+  }
+
+  .hub-world-plate .world-photo {
+    aspect-ratio: var(--hub-mobile-photo-ratio, 1.85);
+  }
+
+  :is([data-theme="gta6"], [data-theme="christmas"]) .hub-directory {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  [data-theme="gta6"] .hub-profile {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  :is([data-theme="gta6"], [data-theme="summer"], [data-theme="diwali"]) .hub-world-plate {
+    --hub-mobile-bleed: 0.625rem;
+    margin-inline: calc(-1 * var(--hub-mobile-bleed));
+  }
+
+  [data-theme="gta6"] .hub-world-plate {
+    --hub-mobile-bleed: 1rem;
+  }
+
+  :is([data-theme="gta6"], [data-theme="summer"], [data-theme="diwali"]) .hub-world-plate .world-credit {
+    padding-inline: var(--hub-mobile-bleed);
+  }
+
+  :is([data-theme="easter"], [data-theme="hanukkah"], [data-theme="valentine"]) .hub-world-plate {
+    margin-inline: clamp(0.35rem, 3vw, 1.5rem);
+  }
+
+  :is([data-theme="autumn"], [data-theme="eid-al-adha"], [data-theme="lunar-new-year"]) .hub-directory {
+    padding-inline-start: clamp(0.65rem, 2.5vw, 1rem);
+    border-inline-start: 1px solid var(--line-bright);
+  }
+}
+
 .hub-intro {
-  margin: 0.85rem 0 clamp(1.2rem, 3vw, 2rem);
+  margin: 0.78rem 0 clamp(1.25rem, 3vw, 2.25rem);
   max-width: 47ch;
   color: var(--mist);
-  font-size: 0.97rem;
+  font-size: 0.96rem;
   line-height: 1.55;
 }
 
 .hub-group {
   display: grid;
-  grid-template-columns: 5.2rem minmax(0, 1fr);
+  grid-template-columns: var(--hub-guide-width, 5.2rem) minmax(0, 1fr);
   align-items: start;
   border-top: 1px solid var(--line);
 }
@@ -338,24 +595,14 @@
   text-underline-offset: 0.24em;
 }
 
-@media (max-width: 820px) {
-  .hub-landing {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.4rem, 4vw, 2rem);
-  }
-
-  .hub-identity {
-    position: static;
-  }
-
-  .hub-artwork {
-    margin-top: 1rem;
-  }
-}
 
 @media (max-width: 540px) {
   .link-hub {
     padding-top: 1.2rem;
+  }
+
+  .hub-profile h1 {
+    font-size: clamp(1.9rem, 10.6cqi, 2.75rem);
   }
 
   .hub-group {

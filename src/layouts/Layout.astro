@@ -3,10 +3,11 @@ import "../styles/global.css";
 import "@/styles/themes.css";
 import "@/styles/seasons.css";
 import "@/styles/navigation.css";
+import "@/styles/editorial.css";
+import "@/styles/edition-type.css";
 import Head from "@/components/Head.astro";
 import { ClientRouter } from "astro:transitions";
 import Footer from "@/components/Footer.astro";
-import ThreeBackground from "@/components/ThreeBackground.astro";
 import SiteNavigation from "@/components/SiteNavigation.astro";
 import { themeConfig } from "@/config/themes";
 import type { Props as SEOProps } from "astro-seo";
@@ -40,7 +41,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="dark" data-theme-managed={String(themeManaged)} data-theme={themeManaged ? themeConfig.fallbackTheme : "tails"}>
+<html lang="en" class:list={["dark", { "editorial-site": showChrome && themeManaged }]} data-theme-managed={String(themeManaged)} data-theme={themeManaged ? themeConfig.fallbackTheme : "tails"}>
   <Head
     {title}
     {description}
@@ -57,7 +58,6 @@ const {
   </Head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    {showChrome && <ThreeBackground />}
     <div class="site-frame">
       {
         showChrome && (

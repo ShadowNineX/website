@@ -1,10 +1,9 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import { Icon } from "astro-iconify";
 import backgroundAvatar from "@/assets/linktree-background-avatar.gif";
 import flyingStill from "@/assets/explore/flying-still.png";
-import gta6Hero from "@/assets/explore/hero-gta6.png";
-import tailsHero from "@/assets/explore/hero-tails.png";
+import WorldPlate from "@/components/WorldPlate.astro";
 import Layout from "@/layouts/Layout.astro";
 import "@/styles/linktree.css";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -52,10 +51,6 @@ const links = [
     },
   },
 ];
-const [gta6Art, tailsArt] = await Promise.all([
-  getImage({ src: gta6Hero, width: 1280, format: "webp", quality: 85 }),
-  getImage({ src: tailsHero, width: 1280, format: "webp", quality: 85 }),
-]);
 const groups = [
   { title: "Build", links: links.filter((link) => link.group === "Code") },
   { title: "Find me", links: links.filter((link) => link.group === "Social") },
@@ -65,7 +60,7 @@ const musicLinks = links.filter((link) => link.widget);
 ---
 
 <Layout title="Explore" description={`Project, social, and music links from ${displayName}.`}>
-  <div class="link-hub" style={{ "--hub-art-gta6": `url("${gta6Art.src}")`, "--hub-art-tails": `url("${tailsArt.src}")` }}>
+  <div class="link-hub">
     <div class="hub-landing wrap">
       <header class="hub-identity">
         <div class="hub-profile">
@@ -75,9 +70,10 @@ const musicLinks = links.filter((link) => link.widget);
             <p>@{githubUsername}</p>
           </div>
         </div>
-        <div class="hub-artwork" aria-hidden="true"></div>
         <p class="hub-profile-note">{profileBio}</p>
       </header>
+
+      <WorldPlate class="hub-world-plate" />
 
       <section class="hub-directory" aria-labelledby="hub-intro">
         <h2 id="hub-intro">A few good corners of the <em>same sky.</em></h2>

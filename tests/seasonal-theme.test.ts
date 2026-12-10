@@ -93,3 +93,19 @@ test("Diwali at the edge of its date table falls back outside recorded dates", (
   expect(themeOn(2031, 11, 14)).toBe("diwali");
   expect(themeOn(2032, 11, 14)).toBe("autumn");
 });
+
+test("November anniversaries repeat every year and occupy one date each", () => {
+  for (const year of [2026, 2027, 2031]) {
+    expect(themeOn(year, 11, 18)).toBe("autumn");
+    expect(themeOn(year, 11, 19)).toBe("gta6");
+    expect(themeOn(year, 11, 20)).toBe("autumn");
+    expect(themeOn(year, 11, 21)).toBe("tails");
+    expect(themeOn(year, 11, 22)).toBe("autumn");
+  }
+});
+
+test("site anniversaries take precedence when a different holiday falls on the same date", () => {
+  const overlap = { ...themeConfig.calendarDates, diwali: { 2027: 1119, 2028: 1121 } };
+  expect(getSeasonalTheme(new Date(2027, 10, 19, 12), overlap)).toBe("gta6");
+  expect(getSeasonalTheme(new Date(2028, 10, 21, 12), overlap)).toBe("tails");
+});
