@@ -147,6 +147,6 @@ export const editionEntries = Object.entries(editions);
 export const editionSource = (file: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(" ", "_"))}`;
 export const editionLicenseLabel = (license: string) => {
-  const match = license.match(/\/licenses\/(by(?:-sa)?)\/([\d.]+)/);
+  const match = /\/licenses\/(by(?:-sa)?)\/([\d.]+)/.exec(license);
   return match ? `CC ${match[1].toUpperCase()} ${match[2]}` : "Public domain";
 };
