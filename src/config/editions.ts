@@ -9,7 +9,7 @@ type Edition = {
 
 export const editions = {
   tails: { title: "At the workbench", caption: "Tails at work on the Tornado" },
-  gta6: { title: "Ocean Drive after dark", caption: "Afterglow on the Miami waterfront", focus: "66% center" },
+  gta6: { title: "Ocean Drive after dark", caption: "Afterglow on the Miami waterfront", focus: "100% center" },
   spring: { title: "The windows are open", caption: "The first blossoms on the workshop sill" },
   summer: { title: "Out by the water", caption: "Late sun on the lake jetty" },
   autumn: { title: "The long way home", caption: "Leaves at the workshop door after rain" },
