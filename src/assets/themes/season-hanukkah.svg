@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" style="--spark:#a6bff2;color:#f9dfa2" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0f1d34"/><stop offset="1" stop-color="#253b5a"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#a6bff2" stop-opacity=".26"/><stop offset="1" stop-color="#a6bff2" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+  <ellipse cx="820" cy="233" rx="410" ry="239" fill="url(#light)"/>
+  <g fill="none" stroke="#a8d7ff" stroke-width="1">
+    <path d="M0 383c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".23"/>
+    <path d="M0 404c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".12"/>
+    <path d="M68 126h274m-274 20h174m708 229h177" opacity=".2"/>
+  </g>
+  <g transform="translate(793 237)">
+    <circle r="171" fill="#253b5a" fill-opacity=".72"/>
+    <circle r="171" fill="none" stroke="#f9dfa2" stroke-opacity=".33"/>
+    <circle r="152" fill="none" stroke="#f9dfa2" stroke-opacity=".16"/>
+    <path d="M0 67V-45M-105-34v25c0 52 46 62 105 62s105-10 105-62v-25M-76-34v27c0 38 29 61 76 61s76-23 76-61v-27M-48-34v30c0 31 18 58 48 58S48 27 48-4v-30M-23-34v30c0 25 9 51 23 60 14-9 23-35 23-60v-30M-35 86H35" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(-105 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(-76 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(-48 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(-23 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(0 -66)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(23 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(48 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(76 -51)" fill="var(--spark)"/><path d="M0 0c-13-10 1-23 3-32 12 14 11 25-3 32Z" transform="translate(105 -51)" fill="var(--spark)"/>
+  </g>
+  <g fill="#f9dfa2" opacity=".57"><circle cx="180" cy="259" r="3"/><circle cx="483" cy="97" r="3"/><circle cx="1048" cy="112" r="4"/><circle cx="1095" cy="228" r="2"/><circle cx="379" cy="317" r="2"/></g>
+</svg>

@@ -2,10 +2,11 @@
 import { expect, test } from "bun:test";
 import vm from "node:vm";
 import { installThemeController } from "../src/scripts/theme-controller";
+import { getSeasonalTheme } from "../src/scripts/seasonal-theme";
 import { themeConfig } from "../src/config/themes";
 
 const config = themeConfig;
-const serializedBootstrap = `(${installThemeController.toString()})(${JSON.stringify(config)});`;
+const serializedBootstrap = `(${installThemeController.toString()})(${JSON.stringify(config)}, ${getSeasonalTheme.toString()});`;
 
 class Element {
   attributes = new Map<string, string>();
@@ -22,6 +23,7 @@ class Element {
 }
 
 class FakeDocument {
+  hidden = false;
   listeners = new Map<string, Array<(event: any) => void>>();
   documentElement: Element;
   meta: Element;
@@ -45,7 +47,20 @@ class FakeDocument {
   querySelectorAll(selector: string) { return selector === "select[data-theme-select]" ? this.selects : []; }
 }
 
-function boot(options: ConstructorParameters<typeof FakeDocument>[0] = {}, storage: Record<string, string> = {}) {
+function boot(
+  options: ConstructorParameters<typeof FakeDocument>[0] = {},
+  storage: Record<string, string> = {},
+  startingDate = new Date(2027, 0, 15, 12),
+) {
+  let now = startingDate.getTime();
+  class Clock extends Date {
+    constructor(...args: number[]) {
+      super(args.length === 0 ? now : args.length === 1 ? args[0] :
+        new Date(args[0], args[1], args[2], args[3] ?? 0).getTime());
+    }
+  }
+  const timers = new Map<number, { callback: () => void; delay: number }>();
+  let nextTimerId = 0;
   const document = new FakeDocument(options);
   const windowListeners = new Map<string, Array<(event: any) => void>>();
   const calls = { get: 0, set: 0 };
@@ -54,19 +69,35 @@ function boot(options: ConstructorParameters<typeof FakeDocument>[0] = {}, stora
       getItem(key: string) { calls.get++; return storage[key] ?? null; },
       setItem(key: string, value: string) { calls.set++; storage[key] = value; },
     },
+    setTimeout(callback: () => void, delay: number) {
+      timers.set(++nextTimerId, { callback, delay });
+      return nextTimerId;
+    },
+    clearTimeout(id: number) { timers.delete(id); },
     addEventListener(name: string, listener: (event: any) => void) {
       windowListeners.set(name, [...(windowListeners.get(name) ?? []), listener]);
     },
   };
-  const context = vm.createContext({ window, document, JSON, Object, Array, RegExp, String, HTMLSelectElement: Element });
+  const context = vm.createContext({ window, document, JSON, Object, Array, RegExp, String, Date: Clock, HTMLSelectElement: Element });
   vm.runInContext(serializedBootstrap, context);
-  return { calls, context, document, emitStorage: (event: any) => windowListeners.get("storage")?.forEach((listener) => listener(event)), storage, window };
+  const emit = (name: string, event: any = {}) => windowListeners.get(name)?.forEach((listener) => listener(event));
+  return {
+    calls, context, document, emit, emitStorage: (event: any) => emit("storage", event), storage, timers, window,
+    setClock(date: Date) { now = date.getTime(); },
+    fireTimer() {
+      const first = timers.entries().next().value;
+      if (!first) throw new Error("No scheduled theme refresh");
+      const [id, timer] = first;
+      timers.delete(id);
+      timer.callback();
+    },
+  };
 }
 
-test("serialized bootstrap uses the default without writing on a first visit", () => {
+test("serialized bootstrap uses Auto without writing on a first visit", () => {
   const app = boot();
-  expect(app.document.documentElement.getAttribute("data-theme")).toBe("christmas");
-  expect(app.document.meta.getAttribute("content")).toBe("#102720");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("winter");
+  expect(app.document.meta.getAttribute("content")).toBe("#16283a");
   expect(app.calls.set).toBe(0);
 });
 
@@ -86,7 +117,7 @@ test("serialized bootstrap persists registered choices and rejects an invalid ch
   expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
 });
 
-test("a visitor's saved GTA6 choice overrides the Christmas default", () => {
+test("a visitor's saved GTA6 choice overrides Auto", () => {
   const app = boot({}, { [config.storageKey]: "gta6" });
   expect(app.document.documentElement.getAttribute("data-theme")).toBe("gta6");
   expect(app.document.meta.getAttribute("content")).toBe("#24112e");
@@ -97,16 +128,16 @@ test("a visitor's saved GTA6 choice overrides the Christmas default", () => {
 test("prototype property names are rejected from storage, controls, and storage events", () => {
   const app = boot({}, { [config.storageKey]: "__proto__" });
   const select = app.document.selects[0];
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
-  expect(app.document.meta.getAttribute("content")).toBe("#102720");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
+  expect(app.document.meta.getAttribute("content")).toBe("#16283a");
 
   select.value = "constructor";
   app.document.emit("change", { target: select });
   app.emitStorage({ key: config.storageKey, newValue: "toString", storageArea: app.window.localStorage });
 
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
-  expect(app.document.documentElement.getAttribute("data-theme")).toBe("christmas");
-  expect(app.document.meta.getAttribute("content")).toBe("#102720");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("winter");
+  expect(app.document.meta.getAttribute("content")).toBe("#16283a");
   expect(app.calls.set).toBe(0);
 });
 
@@ -116,31 +147,72 @@ test("repeated serialized execution remains singleton and synchronizes transitio
   expect(app.document.listeners.get("change")).toHaveLength(1);
   const incoming = new FakeDocument({ selects: 2 });
   app.document.emit("astro:before-swap", { newDocument: incoming });
-  expect(incoming.documentElement.getAttribute("data-theme")).toBe("christmas");
-  expect(incoming.selects[0].value).toBe("christmas");
+  expect(incoming.documentElement.getAttribute("data-theme")).toBe("winter");
+  expect(incoming.selects[0].value).toBe("auto");
   expect(incoming.selects[0].disabled).toBe(false);
   (app.context as any).document = incoming;
   app.document.emit("astro:page-load");
-  expect(incoming.selects.every((select) => select.value === "christmas" && !select.disabled)).toBe(true);
+  expect(incoming.selects.every((select) => select.value === "auto" && !select.disabled)).toBe(true);
 });
 
 test("storage failures, cross-tab removal, and Yi's unmanaged document preserve the right boundaries", () => {
   const app = boot();
   app.emitStorage({ key: config.storageKey, newValue: "tails", storageArea: {} });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
   app.window.localStorage.setItem = () => { throw new Error("blocked"); };
   const select = app.document.selects[0];
   select.value = "tails";
   app.document.emit("change", { target: select });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("tails");
   app.emitStorage({ key: config.storageKey, newValue: null, storageArea: app.window.localStorage });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
   app.emitStorage({ key: config.storageKey, newValue: "tails", storageArea: app.window.localStorage });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("tails");
   app.emitStorage({ key: null, newValue: null, storageArea: app.window.localStorage });
-  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("christmas");
+  expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
   const yi = new FakeDocument({ managed: false });
   app.document.emit("astro:before-swap", { newDocument: yi });
   expect(yi.documentElement.getAttribute("data-theme")).toBe("tails");
   expect(yi.meta.getAttribute("content")).toBeNull();
+});
+
+test("switching to Auto restores the right seasonal theme and persists Auto", () => {
+  const app = boot({}, { [config.storageKey]: "christmas" }, new Date(2027, 1, 14, 12));
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("christmas");
+  expect(app.timers.size).toBe(0);
+  const select = app.document.selects[0];
+  select.value = "auto";
+  app.document.emit("change", { target: select });
+  expect(app.storage[config.storageKey]).toBe("auto");
+  expect(select.value).toBe("auto");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("valentine");
+  expect(app.document.meta.getAttribute("content")).toBe(config.themes.valentine.color);
+  expect(app.timers.size).toBe(1);
+});
+
+test("Auto refreshes in place at local midnight and recovers after suspension", () => {
+  const app = boot({}, {}, new Date(2027, 1, 13, 23, 59, 59));
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("winter");
+  expect([...app.timers.values()][0].delay).toBe(1_100);
+  app.setClock(new Date(2027, 1, 14, 0, 0, 0, 100));
+  app.fireTimer();
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("valentine");
+  expect(app.document.selects[0].value).toBe("auto");
+  app.setClock(new Date(2027, 6, 15, 12));
+  app.document.emit("visibilitychange");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("summer");
+  expect(app.timers.size).toBe(1);
+  expect(app.calls.set).toBe(0);
+});
+
+test("an explicit theme stays fixed across rollover, visibility and navigation", () => {
+  const app = boot({}, { [config.storageKey]: "tails" }, new Date(2027, 1, 13, 23, 59, 59));
+  app.setClock(new Date(2027, 1, 14, 8));
+  app.emit("focus");
+  expect(app.document.documentElement.getAttribute("data-theme")).toBe("tails");
+  expect(app.timers.size).toBe(0);
+  const incoming = new FakeDocument();
+  app.document.emit("astro:before-swap", { newDocument: incoming });
+  expect(incoming.documentElement.getAttribute("data-theme")).toBe("tails");
+  expect(incoming.selects[0].value).toBe("tails");
 });

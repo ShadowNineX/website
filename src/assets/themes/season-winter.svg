@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" style="--spark:#a5a9e3;color:#f2daac" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0e1c2a"/><stop offset="1" stop-color="#20374a"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#a5a9e3" stop-opacity=".26"/><stop offset="1" stop-color="#a5a9e3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+  <ellipse cx="820" cy="233" rx="410" ry="239" fill="url(#light)"/>
+  <g fill="none" stroke="#a6dff0" stroke-width="1">
+    <path d="M0 383c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".23"/>
+    <path d="M0 404c273-132 476-124 691-49 215 76 316 73 509-15" opacity=".12"/>
+    <path d="M68 126h274m-274 20h174m708 229h177" opacity=".2"/>
+  </g>
+  <g transform="translate(793 237)">
+    <circle r="171" fill="#20374a" fill-opacity=".72"/>
+    <circle r="171" fill="none" stroke="#f2daac" stroke-opacity=".33"/>
+    <circle r="152" fill="none" stroke="#f2daac" stroke-opacity=".16"/>
+    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path id="spoke" d="M0 0V-101M-24-77 0-55l24-22"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/></g>
+  </g>
+  <g fill="#f2daac" opacity=".57"><circle cx="180" cy="259" r="3"/><circle cx="483" cy="97" r="3"/><circle cx="1048" cy="112" r="4"/><circle cx="1095" cy="228" r="2"/><circle cx="379" cy="317" r="2"/></g>
+</svg>

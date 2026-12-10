@@ -1,0 +1,210 @@
+/* Occasion plates are decorative; the shared site tokens still drive every control. */
+:root[data-theme="christmas"] {
+  --season-plate: url("../assets/themes/season-christmas.svg");
+}
+
+
+/* Spring */
+:root[data-theme="spring"] {
+  --night: #183129;
+  --night-deep: #0f211b;
+  --panel-solid: #213c32;
+  --paper: #fff9e9;
+  --mist: #d4e4d6;
+  --cyan: #b7e7c7;
+  --solar: #f4cd9d;
+  --coral: #ef9c9b;
+  --season-plate: url("../assets/themes/season-spring.svg");
+}
+
+/* Summer */
+:root[data-theme="summer"] {
+  --night: #172f39;
+  --night-deep: #0e222c;
+  --panel-solid: #203e49;
+  --paper: #fff9eb;
+  --mist: #d4e4e6;
+  --cyan: #a1e5df;
+  --solar: #ffd390;
+  --coral: #ffae87;
+  --season-plate: url("../assets/themes/season-summer.svg");
+}
+
+/* Autumn */
+:root[data-theme="autumn"] {
+  --night: #30221d;
+  --night-deep: #211612;
+  --panel-solid: #402e26;
+  --paper: #fff5e3;
+  --mist: #ebd9c6;
+  --cyan: #f9c99a;
+  --solar: #ffbd80;
+  --coral: #e8896e;
+  --season-plate: url("../assets/themes/season-autumn.svg");
+}
+
+/* Winter */
+:root[data-theme="winter"] {
+  --night: #16283a;
+  --night-deep: #0e1c2a;
+  --panel-solid: #20374a;
+  --paper: #f4f8ff;
+  --mist: #d5e2ef;
+  --cyan: #a6dff0;
+  --solar: #f2daac;
+  --coral: #a5a9e3;
+  --season-plate: url("../assets/themes/season-winter.svg");
+}
+
+/* Valentine */
+:root[data-theme="valentine"] {
+  --night: #391f31;
+  --night-deep: #271321;
+  --panel-solid: #4b283f;
+  --paper: #fff4f3;
+  --mist: #eed4df;
+  --cyan: #ffbad3;
+  --solar: #ffced3;
+  --coral: #ea8cb5;
+  --season-plate: url("../assets/themes/season-valentine.svg");
+}
+
+/* Lunar New Year */
+:root[data-theme="lunar-new-year"] {
+  --night: #411d25;
+  --night-deep: #2c1218;
+  --panel-solid: #532831;
+  --paper: #fff4dd;
+  --mist: #f2d6c6;
+  --cyan: #fac4a0;
+  --solar: #ffda86;
+  --coral: #e88e83;
+  --season-plate: url("../assets/themes/season-lunar-new-year.svg");
+}
+
+/* Easter */
+:root[data-theme="easter"] {
+  --night: #253126;
+  --night-deep: #142119;
+  --panel-solid: #344232;
+  --paper: #fff9ec;
+  --mist: #dce6d0;
+  --cyan: #c1e6b5;
+  --solar: #f8dc9c;
+  --coral: #e5b3d8;
+  --season-plate: url("../assets/themes/season-easter.svg");
+}
+
+/* Halloween */
+:root[data-theme="halloween"] {
+  --night: #281c33;
+  --night-deep: #1a1125;
+  --panel-solid: #362744;
+  --paper: #fff4e6;
+  --mist: #e5d7e9;
+  --cyan: #e6bdff;
+  --solar: #ffc286;
+  --coral: #f78d6a;
+  --season-plate: url("../assets/themes/season-halloween.svg");
+}
+
+/* Hanukkah */
+:root[data-theme="hanukkah"] {
+  --night: #192b47;
+  --night-deep: #0f1d34;
+  --panel-solid: #253b5a;
+  --paper: #f6f7ff;
+  --mist: #d9e3f6;
+  --cyan: #a8d7ff;
+  --solar: #f9dfa2;
+  --coral: #a6bff2;
+  --season-plate: url("../assets/themes/season-hanukkah.svg");
+}
+
+/* New Year */
+:root[data-theme="new-year"] {
+  --night: #222137;
+  --night-deep: #151429;
+  --panel-solid: #34334b;
+  --paper: #fcf7ed;
+  --mist: #e4dfee;
+  --cyan: #bde2ed;
+  --solar: #ffe0a2;
+  --coral: #dab8ed;
+  --season-plate: url("../assets/themes/season-new-year.svg");
+}
+
+/* Eid Al Fitr */
+:root[data-theme="eid-al-fitr"] {
+  --night: #153534;
+  --night-deep: #102524;
+  --panel-solid: #204845;
+  --paper: #f9f8e9;
+  --mist: #d1e8dc;
+  --cyan: #a8e9cf;
+  --solar: #f6d79e;
+  --coral: #91cfcc;
+  --season-plate: url("../assets/themes/season-eid-al-fitr.svg");
+}
+
+/* Eid Al Adha */
+:root[data-theme="eid-al-adha"] {
+  --night: #203247;
+  --night-deep: #121f32;
+  --panel-solid: #2a4357;
+  --paper: #fbf7ed;
+  --mist: #d7e3eb;
+  --cyan: #acdbed;
+  --solar: #f5d2a2;
+  --coral: #bbacd9;
+  --season-plate: url("../assets/themes/season-eid-al-adha.svg");
+}
+
+/* Diwali */
+:root[data-theme="diwali"] {
+  --night: #36213f;
+  --night-deep: #23152d;
+  --panel-solid: #4a3153;
+  --paper: #fff7ef;
+  --mist: #eddaed;
+  --cyan: #f3c5fa;
+  --solar: #ffd28a;
+  --coral: #ec94bf;
+  --season-plate: url("../assets/themes/season-diwali.svg");
+}
+
+/* Seasonal artwork makes the impression; text always sits on a solid or quiet surface. */
+:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) {
+  --panel: var(--panel-solid);
+  --panel-soft: color-mix(in srgb, var(--panel-solid) 76%, var(--cyan));
+  --line: color-mix(in srgb, var(--mist) 30%, transparent);
+  --line-bright: color-mix(in srgb, var(--mist) 66%, var(--night));
+  --cyan-deep: color-mix(in srgb, var(--cyan) 72%, var(--night));
+  --violet: color-mix(in srgb, var(--coral) 58%, var(--paper));
+  --magenta: var(--coral);
+  --green: var(--cyan);
+  scrollbar-color: var(--line-bright) var(--night-deep);
+  caret-color: var(--solar);
+}
+
+:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) body {
+  background: linear-gradient(160deg, var(--night), var(--night-deep) 46rem);
+}
+
+:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .sky-map {
+  display: none;
+}
+
+:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .site-header {
+  background: var(--night);
+}
+
+:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .site-footer {
+  background: var(--night-deep);
+}
+
+@media (max-width: 520px) {
+  :root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) :is(.journal-plate, .hub-artwork) {
+    background-position: 70% center;
+  }
+}

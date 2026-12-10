@@ -6,11 +6,11 @@
     "typographyMeta": {
       "body": {
         "displayName": "Space Grotesk",
-        "purpose": "Plain readable body copy in both themes."
+        "purpose": "Readable body copy across all themes."
       },
       "display": {
         "displayName": "Theme display face",
-        "purpose": "Fraunces for Tails; local Barlow Condensed ExtraBold for GTA6."
+        "purpose": "Fraunces for the field journal, Barlow Condensed ExtraBold for GTA6 Afterglow."
       },
       "mono": {
         "displayName": "JetBrains Mono",
@@ -41,11 +41,6 @@
         "purpose": "Disable or reduce entrance motion when requested by the visitor."
       }
     ],
-    "bodyFade": {
-      "name": "profile-black-bottom-fade",
-      "value": "linear-gradient(180deg, transparent 28%, rgb(0 0 0 / 0.15) 42%, rgb(0 0 0 / 0.9) 73%, #08080b)",
-      "purpose": "Black lower fade over the single full-bleed GTA6 profile image feature."
-    },
     "breakpoints": [
       {
         "name": "wide",
@@ -59,7 +54,19 @@
         "name": "small",
         "value": "480px"
       }
-    ]
+    ],
+    "themeJournal": {
+      "homepage": "Masthead, distinct theme artwork, one journal column and a margin index. Inline index under 810px.",
+      "explore": "Compact identity and plate, open Build / Find me / Listen directory, native listening disclosure.",
+      "appearance": "Existing Tails, GTA6, and Christmas remain available. Automatic seasonal/holiday artwork is mapped by --season-plate.",
+      "sources": [
+        "src/styles/global.css",
+        "src/styles/themes.css",
+        "src/styles/seasons.css",
+        "src/styles/home-workshop.css",
+        "src/styles/linktree.css"
+      ]
+    }
   },
   "components": [
     {

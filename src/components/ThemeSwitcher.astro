@@ -2,17 +2,23 @@
 import { themeConfig } from "@/config/themes";
 
 const themes = Object.entries(themeConfig.themes);
+const groups = ["Year-round", "Seasons", "Holidays"] as const;
 ---
 
 <label class="theme-switcher">
   <span>Theme</span>
   <select class="theme-select" data-theme-select disabled>
+    <option value={themeConfig.defaultTheme} selected>Auto</option>
     {
-      themes.map(([value, theme]) => (
-        <option value={value} selected={value === themeConfig.defaultTheme}>{theme.label}</option>
+      groups.map((group) => (
+        <optgroup label={group}>
+          {themes.filter(([, theme]) => theme.group === group).map(([value, theme]) => (
+            <option value={value}>{theme.label}</option>
+          ))}
+        </optgroup>
       ))
     }
   </select>
 </label>
 
-<noscript><span class="theme-switcher__noscript">Theme selection needs JavaScript.</span></noscript>
+<noscript><span class="theme-switcher__noscript">Automatic and manual theme selection need JavaScript.</span></noscript>
