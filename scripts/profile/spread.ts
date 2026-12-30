@@ -19,8 +19,7 @@ export function frame(source: Artwork, small: boolean, height: number, top: numb
     `<path d="M${x} ${y}h${length}" stroke="${color}" stroke-width="1.25" stroke-dasharray="4 4"/>`;
   const heading = (x: number, y: number, label: string) =>
     text(x, y, label, small ? 32 : 37, "hand", 700, c.red);
-  const cloth = (y: number, depth: number) => `
-    <rect y="${y}" width="${w}" height="${depth}" fill="${c.cloth}"/>
+  const cloth = (y: number, depth: number) => `<rect y="${y}" width="${w}" height="${depth}" fill="${c.cloth}"/>
     <rect y="${y}" width="${w}" height="${depth}" fill="url(#seam)"/>
     ${rule(0,y+6,w,c.faint + "88")}`;
   function page(count: number, spacing: number, body: string) {
