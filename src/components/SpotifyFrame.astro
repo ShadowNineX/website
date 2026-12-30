@@ -142,6 +142,9 @@ const placeholder = `url("${fallback.src}")`;
     border: 2px solid var(--solar);
     border-radius: 50%;
   }
+  @media (max-width: 14.5em) {
+    .spotify-trigger, .spotify-fallback { height: max(44px, 2rem); }
+  }
   @media (min-width: 87rem) and (min-height: 34rem) {
     .spotify-trigger {
       position: fixed;

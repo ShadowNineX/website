@@ -64,7 +64,7 @@ Reduced motion keeps the still artwork. The gallery falls back to a native selec
 
 ### Review a change
 
-Run `bun test`, build, then preview. Try a small phone, laptop and ultrawide viewport. Rotate between portrait and landscape, switch editions, enlarge and pause the print, then follow a link. Check that the selected edition and pause state follow Astro navigation. Search for a note, open it and use Back. Check the same pages with reduced motion and with scripting disabled.
+Run `bun test`, build, then preview. Check the header at 200% text size with motion enabled, then Shift+Tab back through the edition list to Auto. Keep the focused option visible. Try a small phone, laptop and ultrawide viewport. Rotate between portrait and landscape, switch editions, enlarge and pause the print, then follow a link. Check that the selected edition and pause state follow Astro navigation. Search for a note, open it and use Back. Check the same pages with reduced motion and with scripting disabled.
 
 ## Edition type
 

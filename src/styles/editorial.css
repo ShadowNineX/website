@@ -146,7 +146,7 @@ a:hover .print, a:focus-visible .print {
   .footer-nav { justify-content: center; gap: 0 .9rem; }
 }
 @media (max-width: 520px) {
-  .editorial-site { --book-width: calc(100% - 2.25rem); }
+  .editorial-site { --book-width: calc(100% - min(2.25rem, 12vw)); }
   .editorial-site body::before { background-size: auto, auto, 110% auto; }
   .editorial-site main { box-shadow: inset 0 0 18px #a77a3326, 0 3px #dcc496, 0 7px #c7b797, 0 3px 0 6px var(--cloth), 0 12px 19px #1c0906; }
   .footer-nav svg { display: none; }

@@ -251,5 +251,5 @@
   .editorial-site .keepsake { width: 3.4rem; right: -1.4rem; top: -.7rem; }
 }
 @media (max-width: 520px) {
-  .editorial-site .keepsake { width: 2.75rem; top: -.5rem; right: -.75rem; }
+  .editorial-site .keepsake { width: clamp(44px, 14vw, 2.75rem); top: max(-.5rem, -3vw); right: max(-.75rem, -4vw); }
 }

@@ -124,6 +124,7 @@ edition-picker:has(.edition-picker-panel:popover-open) .edition-trigger { border
   max-height: min(75dvh, 37rem);
   overflow: auto;
   overscroll-behavior: contain;
+  scroll-padding-block-start: 4.5rem;
   margin: 0;
   padding: 1rem clamp(.7rem, 2.3vw, 1.2rem) 1.2rem;
   border: 1px solid var(--rule);
@@ -279,4 +280,25 @@ edition-picker:has(.edition-picker-panel:popover-open) .edition-trigger { border
   .edition-trigger { gap: .18rem; padding-inline: .24rem; }
   .edition-trigger > svg { display: none; }
   .brand strong { font-size: 1.4rem; }
+}
+@media (max-width: 20em), (max-height: 23em) {
+  .edition-picker-heading { position: static; }
+  .edition-picker-panel { scroll-padding-block-start: .25rem; }
+}
+@media (max-width: 17em) {
+  .edition-picker-panel { inset-inline: .5rem; width: auto; padding: .5rem; }
+  .edition-picker-heading h2 { font-size: 1.4rem; }
+  .edition-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* With enlarged text, keep the controls together above the row of tabs. */
+@media (max-width: 14.5em) {
+  .site-nav { row-gap: .35rem; padding-top: .35rem; }
+  .site-nav .brand, .desk-controls { grid-column: 1 / -1; justify-self: center; }
+  .brand { min-height: 44px; }
+  .brand-mark { display: none; }
+  .desk-motion { width: 48px; height: 48px; }
+  .edition-trigger { min-height: 48px; }
+  html[data-theme-preference] .nav-dial { grid-row: 3; }
+  .nav-link { font-size: .875rem; min-height: max(44px, 2rem); padding-inline: 1.35vw; }
+  .site-nav .nav-list .nav-link[aria-current] { padding-bottom: .5rem; }
 }
