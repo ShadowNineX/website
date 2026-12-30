@@ -8,17 +8,9 @@ import nine from "@/assets/journal/friends/nine.webp";
 import puro from "@/assets/journal/friends/puro.webp";
 import bubsy from "@/assets/journal/friends/bubsy.webp";
 
-// Align fingertips to the edge of the binding, preserving the original silhouettes.
-const friends = [
-  { image: shadow, name: "Shadow", offset: 24 },
-  { image: tails, name: "Tails", offset: 17 },
-  { image: rocky, name: "Rocky Rickaby", offset: 21 },
-  { image: snufkin, name: "Snufkin", offset: 22 },
-  { image: yi, name: "Yi", offset: 22 },
-  { image: nine, name: "Nine", offset: 16 },
-  { image: puro, name: "Puro", offset: 16 },
-  { image: bubsy, name: "Bubsy", offset: 19 },
-];
+import { readers } from "@/config/journal";
+const portraits = { shadow, tails, rocky, snufkin, yi, nine, puro, bubsy };
+const friends = readers.map(reader => ({ ...reader, image: portraits[reader.id] }));
 ---
 
 <div class="book-friends" role="img" aria-label={friends.map(friend => friend.name).join(", ") + " peeking over a book."}>

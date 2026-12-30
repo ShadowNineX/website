@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { githubProfileUrl } from "@/config/github";
 import { spotify } from "@/config/spotify";
+import { journal } from "@/config/journal";
 import cassette from "@/assets/journal/cassette.webp";
 import { Icon } from "astro-iconify";
 import backgroundAvatar from "@/assets/linktree-background-avatar.gif";
@@ -14,11 +15,11 @@ import Layout from "@/layouts/Layout.astro";
 import "@/styles/linktree.css";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-const displayName = "ShadowNine";
+const displayName = journal.name;
 const profileBio = "A small shelf of project, social, and music links.";
 const lastfm = {
   label: "Last.fm",
-  href: "https://www.last.fm/user/ShadowNineX",
+  href: journal.lastfm,
   description: "A quiet record of recently played music.",
   icon: "simple-icons:lastdotfm",
   art: "lastdotfm",

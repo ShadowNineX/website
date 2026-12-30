@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 import { editions } from "../../src/config/editions";
+import { readers } from "../../src/config/journal";
 import { brand, date, escape, hello, intro, read, root, site, type Profile } from "./profile";
 
 const version = "shadow";
@@ -34,8 +35,9 @@ async function sources(data: Profile) {
     `@font-face{font-family:${font};font-weight:${weight};src:url("${inline("src/assets/fonts/" + file + ".woff2","font/woff2")}") format("woff2")}`).join("");
   const note = await sharp(asset(data.note.img)).resize(740, 330, { position: "north" }).webp({quality: 84}).toBuffer();
   const rings = read(journal + "binding.svg").replace(/<\/?svg[^>]*>/g, "");
-  const friends = [...read("src/components/BookFriends.astro").matchAll(/\{ image: (\w+), name: "[^"]+", offset: (\d+) \}/g)]
-    .map(m => ({ data: inline(journal + "friends/" + m[1] + ".webp", "image/webp"), offset: Number(m[2]) }));
+  const friends = readers.map(({ id, offset }) => ({
+    data: inline(journal + "friends/" + id + ".webp", "image/webp"), offset,
+  }));
   return { faces, rings, friends, note: "data:image/webp;base64," + note.toString("base64"),
     plate: inline("public/editions/" + version + ".webp", "image/webp"),
     cassette: inline(journal + "cassette.webp", "image/webp"),
@@ -181,7 +183,7 @@ export async function render(data: Profile) {
     </svg>`;
   }
   // A second spread keeps the chart and the supplied Brothers print legible on a phone.
-  const brothers = "data:image/webp;base64," + (await sharp(resolve(import.meta.dir, "brothers.png"))
+  const brothers = "data:image/webp;base64," + (await sharp(asset(journal + "brothers.png"))
     .resize({width: 1000, withoutEnlargement: true}).webp({quality: 92}).toBuffer()).toString("base64");
   const footerResponse = await fetch(data.footer, { signal: AbortSignal.timeout(12000),
     headers: { "Cache-Control": "no-cache" } });

@@ -26,6 +26,25 @@ bun run preview
 
 Shared links use a large 1200×630 preview with the Shadow hangar and a coral accent. Notes keep their own covers at up to 1200×630 without enlarging older images. Crawlers see the color in the HTML, and the browser applies the active edition’s color when the page loads.
 
+## GitHub profile
+
+`bun run build` finishes by running `scripts/profile/build.ts`. Astro selects the latest published illustrated note. The generator shares the site introduction, music settings, portraits and Shadow palette with the journal. It packages the supplied Brothers print and the original profile footer, fetches the public GitHub account and every page of its repositories, and reads recent Last.fm metadata. The published files are in `dist/github/`.
+
+- `README.md` is the complete, generated profile. Its five website image URLs include content versions for GitHub's image proxy.
+- `shadow.<digest>.svg` and `shadow-compact.<digest>.svg` contain the workbench, note, radio and portraits.
+- `ledger.<digest>.svg` and `ledger-compact.<digest>.svg` pair language counts with the Brothers artwork. `closing.<digest>.svg` frames the Shadow footer.
+- `note.json` holds the published note URL and cover path. The larger local artwork bundle in `.astro/` stays outside the web root.
+
+The generator counts public, non-fork, active projects owned by the account, excluding the profile itself. Each project contributes one primary language. Unknown languages are grouped as Unspecified. The three most recently pushed projects appear first. An incomplete GitHub fetch fails the build before publication. Last.fm is optional and its direct link survives an outage.
+
+Daily refreshes write the new images before replacing the README. GitHub commits a verified copy of the five prints alongside the profile in `assets/journal/`. If a replacement container lacks a linked image, Caddy serves the exact version from that directory. This also covers a cached container that predates the last daily refresh.
+
+Caddy serves static files on port 80. The Docker runtime also runs a bundled Bun task without a listening port. At 05:35 UTC it refreshes the profile and Last.fm data using the same artwork. A late start catches up, and a failed refresh retries after 15 minutes. Only the GitHub output folder is writable by the task under the web root. The profile repository's existing 06:23 UTC workflow verifies the new images before accepting the README. Its weekly contribution trail remains independent.
+
+Use `bun test tests/profile.test.ts` for the data and timing checks. Run `bun run build` followed by `bun run preview` to inspect `/github/README.md` and the SVGs. Deploy the site before changing the profile consumer. The profile's public `assets/shadow-footer.png` must stay available for the next site build.
+
+For a local build after hitting GitHub's anonymous quota, set `JOURNAL_USE_GH=1` with the signed-in GitHub CLI installed. The CLI handles authentication for the same public account and repository reads. Docker and the scheduled refresh use the public API directly.
+
 ## Appearance calendar
 
 The default **Auto** preference uses the visitor's local date and needs no location permission, backend, or rebuild. Northern meteorological seasons are the design baseline. A named theme overrides Auto until the visitor switches back. Tails, GTA6, and Shadow are year-round choices. The selector shows the currently active edition while Auto is selected.

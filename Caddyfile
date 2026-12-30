@@ -8,18 +8,35 @@
 	encode zstd gzip
 
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+	header /github/* Cache-Control "no-cache"
 
 	# Astro emits both blog.html and a blog directory of individual notes.
 	@trailing path_regexp ^/[^/].*/$
+	# A replacement container can predate the profile. Fall back only for the
+	# five kinds of immutable print committed alongside the public README.
+	@missingPrint {
+		path_regexp print ^/github/((shadow|ledger)(-compact)?|closing)\.[0-9a-f]{20}\.svg$
+		not file {path}
+	}
 	route {
 		route @trailing {
 			uri strip_suffix /
 			redir {uri} 308
 		}
 		redir /favicon.ico /favicon.png 302
+		handle @missingPrint {
+			rewrite * /ShadowNineX/ShadowNineX/refs/heads/main/assets/journal/{file}
+			reverse_proxy https://raw.githubusercontent.com {
+				header_up -*
+				header_up Host raw.githubusercontent.com
+				header_up User-Agent ShadowNine-journal
+			}
+		}
 		rewrite / /index.html
 		try_files {path}.html {path} =404
-		file_server
+		file_server {
+			hide .*.next
+		}
 	}
 
 	handle_errors 404 {

@@ -1,9 +1,10 @@
 ---
+import { journal } from "@/config/journal";
 interface Props { profile: string }
 const { profile } = Astro.props;
-const widget = new URL("https://lastfm-recently-played.jeffreyca.workers.dev/svg");
+const widget = new URL(journal.history);
 widget.search = new URLSearchParams({
-  user: "ShadowNineX",
+  user: new URL(profile).pathname.split("/").pop()!,
   theme: "transparent",
   width: "360",
   header: "0",

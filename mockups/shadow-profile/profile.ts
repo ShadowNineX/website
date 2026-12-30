@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { githubUsername } from "../../src/config/github";
+import { journal } from "../../src/config/journal";
 import { spotify } from "../../src/config/spotify";
 
 export const root = resolve(import.meta.dir, "../..");
@@ -16,13 +17,9 @@ const capture = (source: string, match: RegExp) => {
   if (!value) throw new Error("Missing journal field: " + match.source);
   return value;
 };
-const home = read("src/pages/index.astro");
-const explore = read("src/pages/linktree.astro");
 export const site = capture(read("astro.config.mjs"), /site: "([^"]+)"/);
-export const brand = capture(explore, /const displayName = "([^"]+)"/);
-export const hello = capture(home, /<h1>([^<\n]+)/).trim();
-export const intro = capture(home, /<p>I go by .*?<\/a>\. (.*?)<\/p>/);
-const lastfm = capture(explore, /href: "(https:\/\/www\.last\.fm\/user\/[^"]+)"/);
+export const { name: brand, greeting: hello, introduction: intro } = journal;
+const { lastfm } = journal;
 
 function latestNote() {
   const notes = readdirSync(resolve(root, "src/content/blog")).filter(name => name.endsWith(".md"))
@@ -70,7 +67,7 @@ async function repositories() {
 }
 
 async function recentTrack() {
-  const url = new URL(capture(read("src/components/ListeningHistory.astro"), /new URL\("([^"]+)"\)/));
+  const url = new URL(journal.history);
   url.search = new URLSearchParams({ user: lastfm.split("/").pop()!, header: "0", stats: "off", profile: "off" }).toString();
   const response = await fetch(url, { signal: AbortSignal.timeout(8000), headers: { "Cache-Control": "no-cache" } });
   if (!response.ok) return null;

@@ -4,6 +4,7 @@ import { Icon } from "astro-iconify";
 import { getCollection } from "astro:content";
 import { githubProfileUrl, githubUsername } from "@/config/github";
 import { spotify } from "@/config/spotify";
+import { journal } from "@/config/journal";
 import Correspondence from "@/components/Correspondence.astro";
 import ProjectList from "@/components/ProjectList.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -35,6 +36,11 @@ interface GitHubRepo {
 }
 
 const fetchGitHubJson = async <T,>(url: string): Promise<T | null> => {
+  if (process.env.JOURNAL_USE_GH === "1") {
+    const { fetchWithCli } = await import("@/lib/github-cli");
+    const data = await (await fetchWithCli(url, {})).json();
+    return (Array.isArray(data) ? data.filter(repo => repo.private === false) : data) as T;
+  }
   const token = import.meta.env.GITHUB_TOKEN as string | undefined;
   try {
   let response = await fetch(url, {
@@ -147,12 +153,12 @@ const stackGroups = [
   <div class="journal-spread home">
     <header class="greeting">
       <Image src={tails} alt="Tails waves hello in his aviator goggles." width={400} loading="eager" />
-      <h1>Hi, I’m Alex!
+      <h1>{journal.greeting}
         <svg width="230" height="13" viewBox="0 0 230 13" aria-hidden="true">
           <path fill="currentColor" d="M2 9Q94 -5 226 5Q228 8 223 8Q104 3 7 12Q-1 13 2 9M138 8Q180 6 205 11Q174 9 138 10Z"/>
         </svg>
       </h1>
-      <p>I go by <a href={githubProfileUrl}>ShadowNine</a>. I make developer tools, mod games and build little corners of the web.</p>
+      <p>I go by <a href={githubProfileUrl}>{journal.name}</a>. {journal.introduction}</p>
       <nav aria-label="Start exploring">
         <a class="ink-link" href="#builds">Projects <Icon name="lucide:arrow-down" width="15" height="15" aria-hidden="true" /></a>
         <a class="ink-link" href={`${base}/linktree`}>Explore <Icon name="lucide:arrow-right" width="15" height="15" aria-hidden="true" /></a>
@@ -243,7 +249,7 @@ const stackGroups = [
           <nav aria-label="Find ShadowNine elsewhere">
             <a href={githubProfileUrl}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
             <a href="https://friendrewind.com/shadownine"><Icon name="lucide:users" aria-hidden="true" />Friend Rewind</a>
-            <a href="https://www.last.fm/user/ShadowNineX"><Icon name="simple-icons:lastdotfm" aria-hidden="true" />Last.fm</a>
+            <a href={journal.lastfm}><Icon name="simple-icons:lastdotfm" aria-hidden="true" />Last.fm</a>
             <a href={spotify.href}><Icon name="simple-icons:spotify" aria-hidden="true" />Spotify</a>
           </nav>
           <a class="more-links" href={`${base}/linktree`}>Explore all links
