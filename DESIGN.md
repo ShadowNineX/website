@@ -20,6 +20,9 @@ typography:
   display:
     fontFamily: "Newsreader Local, Georgia, serif"
     fontWeight: 650
+  gta6-display:
+    fontFamily: "Bodoni Moda Local, Georgia, serif"
+    fontWeight: 650
   hand:
     fontFamily: "Caveat Local, cursive"
     fontWeight: 700

@@ -10,7 +10,11 @@
       },
       "display": {
         "displayName": "Newsreader",
-        "purpose": "Story titles and excerpts. GTA6 substitutes Bodoni Moda."
+        "purpose": "Story titles and excerpts."
+      },
+      "gta6-display": {
+        "displayName": "Bodoni Moda",
+        "purpose": "Story titles and excerpts in the GTA6 edition."
       },
       "hand": {
         "displayName": "Caveat",
