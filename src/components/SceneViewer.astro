@@ -64,6 +64,10 @@ const explore = normalizeRoutePath(Astro.url.pathname) === normalizeRoutePath(`$
     display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem;
     color: white; background: #160e0aeb; border-radius: .2rem; cursor: pointer;
   }
+  @media (max-width: 35em), (max-height: 28em) {
+    dialog form { position: static; display: flex; justify-content: end; }
+    dialog button { min-width: 44px; min-height: 44px; }
+  }
   dialog button:focus-visible { outline: 2px solid white !important; outline-offset: -4px; }
   dialog :global(.world-plate) { transform: none; width: 100%; }
   dialog :global(.world-credit) { align-items: center; text-align: left; }

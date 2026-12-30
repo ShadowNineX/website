@@ -168,3 +168,14 @@
   .reading-deck { font-size: 1.1rem; }
   .reading-header .reading-back { margin-top: -.5rem; }
 }
+@media (max-width: 20em) {
+  .archive, .reading-page { padding-inline: 5vw; }
+  .archive-header label { padding-inline: 0; }
+  .archive-header label svg { display: none; }
+  .reading-heading h1 { font-size: clamp(1.35rem, 14vw, 2.25rem); }
+}
+@media (max-width: 16em) {
+  .archive-header h1 { font-size: clamp(1.65rem, 15vw, 2.6rem); }
+  .archive-copy h2 { clear: both; padding-top: .2rem; }
+  .reading-prose, .reading-heading, .archive-copy { hyphens: auto; }
+}
