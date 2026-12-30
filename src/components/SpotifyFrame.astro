@@ -113,7 +113,7 @@ const placeholder = `url("${fallback.src}")`;
     inset: 0;
     margin: auto;
     border: 0;
-    padding: .65rem;
+    padding: 52px 10px 10px;
     width: min(94vw, 23rem, 61dvh);
     max-height: 100dvh;
     color: #fff4ca;
@@ -129,18 +129,22 @@ const placeholder = `url("${fallback.src}")`;
     height: auto;
     background: var(--cassette) center / 52% auto no-repeat;
   }
-  .spotify-art a span { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; }
+  .spotify-art a span { display: flex; align-items: center; justify-content: center; gap: .3em; min-height: 44px; line-height: 1.25; }
   .spotify-close {
     position: absolute;
-    top: .15rem;
-    right: .15rem;
+    top: 3px;
+    right: 5px;
     display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 44px;
+    height: 44px;
     place-items: center;
     background: var(--record);
     border: 2px solid var(--solar);
     border-radius: 50%;
+  }
+  @media (orientation: landscape) and (max-height: 36em) {
+    .spotify-art { width: min(94vw, 23rem + 48px, 59dvh + 48px); padding: 8px 56px 8px 8px; }
+    .spotify-art a span { font-size: min(1rem, max(16px, 6dvh)); }
   }
   @media (max-width: 14.5em) {
     .spotify-trigger, .spotify-fallback { height: max(44px, 2rem); }
