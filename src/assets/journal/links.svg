@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" stroke="#43251b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <defs>
+    <linearGradient id="cream" x2=".4" y2="1">
+      <stop stop-color="#fff7d3"/><stop offset="1" stop-color="#d89c57"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".5" y2="1">
+      <stop stop-color="#fc8850"/><stop offset=".5" stop-color="#b83d29"/><stop offset="1" stop-color="#70211e"/>
+    </linearGradient>
+    <linearGradient id="green" x2=".3" y2="1">
+      <stop stop-color="#57aba0"/><stop offset=".49" stop-color="#216760"/><stop offset="1" stop-color="#143537"/>
+    </linearGradient>
+  </defs>
+  <!-- Bench terminal -->
+  <g transform="rotate(-6 40 40)">
+    <path d="M17 53v9l40 6 11-6V45Z" fill="#844125"/>
+    <path d="M11 13 27 7l37 4q6 0 6 6v32l-12 9Z" fill="#c38449"/>
+    <path d="M11 13 27 7l39 5-12 6Z" fill="url(#cream)"/>
+    <path d="M11 13q-4 0-4 5v31q0 5 5 5l41 5q6 0 6-5V23q0-6-5-6Z" fill="url(#cream)"/>
+    <path d="M18 20q-6 0-6 6v12q0 6 6 6l30 3q5 0 5-6V29q0-6-6-6Z" fill="url(#green)"/>
+    <path stroke="#bafab1" stroke-width="2.6" d="m22 27 6 5-6 4m11 1 9 1"/>
+    <path d="m15 50 12 1m11 1 12 1M63 22v10m3-12v10" stroke-width="1.6"/>
+    <path d="M12 58 54 62l-6 10-44-5Z" fill="#b27940"/>
+    <path d="M12 55 56 60l-8 9-44-5Z" fill="url(#cream)"/>
+    <path d="m15 59 34 4m-37-1 34 4" stroke-dasharray="2.3 2.4" stroke-width="1.5"/>
+  </g>
+  <!-- Letter and wax seal -->
+  <g transform="translate(80 0) rotate(8 40 40)">
+    <path fill="#d08e4d" d="M7 32 35 7q4-3 8 0l28 25v34H7Z"/>
+    <path fill="url(#cream)" d="m12 19 47-8 6 40-48 5Z"/>
+    <path fill="#fff5ce" d="m19 13 46 3-2 37-45-2Z"/>
+    <path stroke="#85543c" stroke-width="1.45" d="m26 20 30 3m-31 3 26 2m-26 4 32 2"/>
+    <path fill="url(#cream)" d="m7 32 34 18 30-18v34H7Z"/>
+    <path fill="#ffe2a6" d="m7 66 29-20q4-3 8 0l27 20Z"/>
+    <path d="m11 59 5-3m-5-4 5-3m45 7 6 4m-6-12 6 4" stroke="#a23d2b" stroke-width="4"/>
+    <circle cx="40" cy="48" r="11" fill="url(#red)"/>
+    <circle cx="40" cy="48" r="8" fill="none" stroke="#ffaf69" stroke-width="1.2"/>
+    <path d="M40 54Q30 46 37 44l3 2q6-5 5 2Z" fill="#ffda91" stroke="none"/>
+  </g>
+  <!-- Record -->
+  <g transform="translate(160)">
+    <circle cx="40" cy="40" r="33" fill="#212129"/>
+    <g fill="none" stroke="#68605a" stroke-width="1">
+      <circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="26"/>
+      <circle cx="40" cy="40" r="22"/><circle cx="40" cy="40" r="18"/>
+    </g>
+    <path d="M13 25Q19 14 32 10L45 69Q33 74 28 68ZM56 14Q65 20 69 29L15 57Q10 49 10 43Z" stroke="none" fill="#ffe0a6" opacity=".16"/>
+    <circle cx="40" cy="40" r="14" fill="url(#red)"/>
+    <path d="M31 38q3-10 15-6m-11 16q9 5 14-4" stroke="#ffcc78" fill="none"/>
+    <circle cx="40" cy="40" r="3" fill="#fff2bb"/>
+    <path d="m57 8 2 7 7 2-7 2-2 6-2-6-6-2 6-2Z" fill="#ffcd5a" stroke-width="1.3"/>
+  </g>
+  <!-- Padded pilot headphones -->
+  <g transform="translate(240 0) rotate(7 40 40)">
+    <path d="M18 56C-11-3 91-14 65 54" stroke-width="11" fill="none"/>
+    <path d="M18 56C-11-3 91-14 65 54" stroke="#f8be63" stroke-width="6" fill="none"/>
+    <path d="M14 24C20 6 51-5 65 19l-7 6C46 13 28 18 22 29Z" fill="url(#green)"/>
+    <path d="M20 22Q37 3 57 16" stroke="#ffdf91" stroke-dasharray="1 3" fill="none"/>
+    <path d="M52 59Q57 77 30 71Q7 67 21 55" fill="none"/>
+    <g id="ear">
+      <path d="M21 38Q1 39 9 60Q14 71 27 62Z" fill="url(#green)"/>
+      <rect x="18" y="34" width="12" height="32" rx="5" transform="rotate(-13 24 50)" fill="#613522"/>
+      <path d="M20 39 25 61M12 47l3 9" stroke="#ffc77a" stroke-width="2"/>
+    </g>
+    <use href="#ear" transform="translate(80) scale(-1 1)"/>
+  </g>
+</svg>

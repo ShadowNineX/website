@@ -12,7 +12,7 @@ ShadowNine's personal website holds developer projects, game tooling, notes, soc
 
 ## Capabilities and Constraints
 
-The site uses Astro, Tailwind CSS, TypeScript, and Bun. Shared navigation connects Home, Notes, and Explore. Privacy, individual articles, a 404 page, and a standalone Yi tribute also exist.
+The site uses Astro, Tailwind CSS, TypeScript, and Bun. Shared navigation connects Home, Notes, and Explore. The journal also includes individual articles, Privacy and a 404 page.
 
 Auto is the first-visit preference. It follows the visitor's local date for seasonal and global-holiday appearances. Tails, GTA6, Shadow, and every calendar theme remain manually selectable, and explicit choices persist across visits and navigation.
 
@@ -28,4 +28,4 @@ Existing routes, shared styles, profile imagery, and blog images in src and publ
 
 ## Open Decisions
 
-Audience specifics beyond visitors to this personal website have not been separately researched. Third-party music widgets own their appearance. The Yi page has an intentionally separate visual identity.
+Audience specifics beyond visitors to this personal website have not been separately researched. Spotify supplies the live cover image. The transparent Last.fm print uses each edition's ink colors.

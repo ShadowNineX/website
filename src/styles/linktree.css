@@ -1,23 +1,3 @@
-.hub-contacts header { display: flow-root; }
-.hub-contacts h1 { font-size: clamp(2.6rem, 5vw, 3.35rem); }
-.hub-handle { display: block; font-weight: 680; color: var(--rubric); margin-top: .55rem; }
-.hub-contacts p { font-size: 1.12rem; margin-top: .3rem; line-height: 1.4; }
-.hub-avatar {
-  float: right;
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  width: 25%;
-  margin: .55rem .5rem 1rem 1rem;
-  background: var(--cloth);
-  color: white;
-  border: 5px solid #fff9eb;
-  box-shadow: .1rem .2rem .4rem #32170559;
-  transform: rotate(4deg);
-  font: 700 2rem var(--font-hand);
-}
-.hub-avatar::after { position: absolute; inset: 0; content: ""; background: var(--hub-avatar-image) center / cover; }
 .destinations { margin-block: 1.3rem; border-block: 1px dashed var(--rule); }
 .destinations li + li { border-top: 1px dashed var(--rule); }
 .destinations a, .mixtape a {
@@ -27,79 +7,73 @@
   padding-block: 1.05rem;
   line-height: 1.4;
 }
-.destinations a span { flex: 1; }
+.destinations a span { flex: 1; min-width: 0; text-wrap: pretty; }
+.destinations i {
+  width: 18%;
+  max-width: 5rem;
+  aspect-ratio: 1;
+  background: url("../assets/journal/links.svg") 0 0 / 400% auto no-repeat;
+  filter: drop-shadow(0 2px 1px #35170440);
+}
+.destinations .letter { background-position: 33.333% 0; }
+.destinations .lastdotfm { background-position: 66.667% 0; }
+.destinations .spotify { background-position: 100% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .destinations i { transition: transform .24s ease-out; }
+  .destinations a:is(:hover, :focus-visible) i { transform: rotate(-7deg) translateY(-2px); }
+  .destinations a:is(:hover, :focus-visible) .lastdotfm { transform: rotate(65deg); }
+}
 .destinations svg { flex: none; color: var(--pen); }
-.destinations strong { display: block; font: 720 1.3rem/1.35 var(--font-sign); }
-.hub-contacts .hub-world-plate { margin-top: 2rem; }
+.destinations strong { display: flex; align-items: center; gap: .4rem; font: 720 1.3rem/1.35 var(--font-sign); }
+.hub-contacts .destinations { margin-bottom: 0; }
+@media (width > 840px) {
+  .link-hub { grid-template-rows: max-content 1fr; row-gap: 2rem; reading-flow: grid-columns; }
+  .hub-music { grid-area: 1 / 2 / 3; }
+}
 .cassette { float: right; width: 39%; height: auto; margin: -.25rem 0 .45rem .8rem; transform: rotate(12deg); }
 .hub-music .pen-title { min-height: 4.5rem; }
 .hub-music .destinations { clear: both; margin-bottom: .35rem; }
-.hub-listening summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 2.85rem;
-  color: var(--pen);
-  font-weight: 680;
-  font-size: 1.08rem;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-.hub-listening summary::-webkit-details-marker { display:none; }
-.hub-listening summary:hover { color: var(--rubric); }
-.hub-listening-close, .hub-listening[open] .hub-listening-open { display: none; }
-.hub-listening[open] .hub-listening-close { display: inline; }
-.hub-listening[open] summary svg { transform: rotate(180deg); }
-.hub-widget-link { display: grid; gap: .75rem; justify-items: center; padding: 1rem 0; }
-.hub-widget { max-width: 100%; height: auto; font-size: .9rem; }
 .mixtape { margin-top: 1.5rem; }
 .mixtape a { font: 650 1.33rem/1.2 var(--font-book); padding-block: .8rem; }
 .mixtape img { width: 25%; height: auto; border: 3px solid #fffcf1; box-shadow: 1px 2px 6px #37150059; transform: rotate(-3deg); }
 .mixtape a + a img { transform: rotate(2deg); }
-.hub-signoff {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 1.5rem;
-  align-items: center;
-  border-top: 1px dashed var(--rule);
-  padding: 1.8rem var(--gutter);
-}
-.flight-frame {
-  position: relative;
-  padding: clamp(12px, 1.35vw, 18px);
-  border: 2px solid #40220e;
-  border-radius: 3px;
-  background: linear-gradient(160deg, #edb15c4f, #36200e55),
-    #653a20 url("../assets/journal/bench.webp") center top / 280% auto;
-  box-shadow: inset 0 0 0 2px #c38d51, inset 0 0 0 4px #452308,
-    inset 0 0 0 5px #a66333, 0 3px #3a1c0c, 1px 6px 9px #24140866;
-  transform: rotate(-1deg);
-}
-.flight-frame::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  pointer-events: none;
-  border-image: url("../assets/journal/corners.svg") 30 / clamp(22px, 2.4vw, 32px);
-}
-.hub-flying {
-  display: block;
-  background: #15140f;
-  box-shadow: 0 0 0 2px #36210f, 0 0 0 3px #f4d18e, 0 0 0 5px #9b6538, 0 0 0 6px #37200d;
-}
+.hub-signoff { margin-top: 2rem; }
+.hub-signoff .pen-title { margin-top: 1.5rem; font-size: 1.85rem; }
 .hub-flying img { display: block; width: 100%; height: auto; }
 @media (max-width: 840px) {
-  .hub-contacts { display: contents; }
-  .hub-contacts .destinations, .hub-contacts .hub-world-plate { margin-block: 0; }
-  .hub-contacts .hub-world-plate { order: 2; }
+  .hub-contacts, .hub-art { display: contents; }
+  .hub-contacts .destinations, .hub-signoff { margin-top: 0; }
   .hub-music .pen-title { min-height: 3.5rem; }
   .hub-music .destinations { border-top: none; margin-top: .5rem; }
   .cassette { max-width: 9rem; }
 }
 @media (max-width: 560px) {
-  .hub-signoff { grid-template-columns: minmax(0,1fr); gap: 1rem; }
-  .destinations a { gap: .75rem; }
+  .destinations a { gap: .65rem; }
+  .destinations strong { font-size: 1.18rem; }
+}
+@media (max-width: 360px) {
+  .destinations strong svg { display: none; }
 }
 
 [data-paused] .hub-flying { background: var(--still) center / contain no-repeat #15140f; }
 [data-paused] .hub-flying img { visibility: hidden; }
+
+@keyframes spin-record {
+  from { rotate: -65deg; }
+  to { rotate: 80deg; }
+}
+@keyframes settle-tape {
+  from { rotate: -7deg; translate: 0 -3px; }
+  to { rotate: 4deg; translate: 0 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-theme-preference]:not([data-paused]) .hub-music :is(.lastdotfm, .cassette) {
+      animation-name: spin-record;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+    html[data-theme-preference]:not([data-paused]) .hub-music .cassette { animation-name: settle-tape; }
+  }
+}

@@ -1,166 +1,41 @@
 ---
-import cursor from "@/assets/cursor.webp";
+import { cursorEditions } from "@/lib/cursor-art";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Use a separate animation name per edition. Chromium may otherwise retain
+// the previous URLs in computed keyframes after a theme change.
+const times = ["0%,100%", "38%,92%", "44%,86%", "50%,80%", "56%,74%", "62%"];
+const definitions = cursorEditions.map(edition => {
+  const name = `pen-glint-${edition}`;
+  const image = (suffix: string | number) => `url("${base}/cursors/${edition}-${suffix}.png")`;
+  const frames = times.map((range, frame) =>
+    `${range}{cursor:${frame ? image(frame) + " 2 2," : ""}var(--pen-0) 2 2,auto}`
+  );
+  return `.editorial-site[data-theme="${edition}"]{--pen-loop:${name};--pen-0:${image(0)};--pen-link:${image("link")};--pen-text:${image("text")}}
+    @keyframes ${name}{${frames.join("")}}`;
+}).join("\n");
 ---
-
-<img
-  id="custom-cursor"
-  src={cursor.src}
-  alt=""
-  aria-hidden="true"
-  data-hotspot-x="0"
-  data-hotspot-y="0"
-  transition:persist="custom-cursor"
-  class="custom-cursor"
-/>
-
-<style>
-  .custom-cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 2147483647;
-    width: 64px;
-    height: 64px;
-    pointer-events: none;
-    transform: translate3d(-9999px, -9999px, 0);
-    will-change: transform;
+<style is:inline set:html={definitions}></style>
+<style is:global>
+  /* Each frame is a real CSS cursor. The browser handles tracking and replaces
+     the OS arrow only after it has a usable image. */
+  @media (any-pointer: fine) and (forced-colors: none) {
+    html.editorial-site {
+      cursor: var(--pen-0) 2 2, auto;
+    }
+    html.editorial-site :is(a[href], button:enabled, select:enabled, summary, .view-print) {
+      cursor: var(--pen-link) 8 3, pointer;
+    }
+    html.editorial-site :is(input, textarea, [contenteditable="true"]) {
+      cursor: var(--pen-text) 13 16, text;
+    }
+    html.editorial-site input::-webkit-search-cancel-button { cursor: var(--pen-link) 8 3, pointer; }
+    html.editorial-site :is(dialog, [popover])::backdrop { cursor: var(--pen-0) 2 2, auto; }
+    html.editorial-site button:disabled { cursor: inherit; }
   }
-
-  :global(.custom-cursor-active),
-  :global(.custom-cursor-active *) {
-    cursor: none !important;
+  @media (any-pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    html.editorial-site[data-theme-preference]:not([data-paused]) {
+      animation: var(--pen-loop) 2.4s step-end infinite;
+    }
   }
 </style>
-
-<script>
-  interface ShadowNineCursorState {
-    cursor?: HTMLImageElement;
-    hotspotX: number;
-    hotspotY: number;
-    initialized: boolean;
-    ready: boolean;
-    visible: boolean;
-    x: number;
-    y: number;
-  }
-
-  declare global {
-    interface Window {
-      __shadowNineCursor?: ShadowNineCursorState;
-    }
-  }
-
-  const setupCustomCursor = () => {
-    const cursor = document.getElementById(
-      "custom-cursor",
-    ) as HTMLImageElement | null;
-    if (!cursor) return;
-
-    const state = (window.__shadowNineCursor ??= {
-      initialized: false,
-      hotspotX: 0,
-      hotspotY: 0,
-      ready: false,
-      visible: false,
-      x: 0,
-      y: 0,
-    } satisfies ShadowNineCursorState);
-
-    state.cursor = cursor;
-    state.hotspotX = Number(cursor.dataset.hotspotX ?? 0);
-    state.hotspotY = Number(cursor.dataset.hotspotY ?? 0);
-
-    const canUseCustomCursor = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
-
-    const syncActiveState = () => {
-      document.documentElement.classList.toggle(
-        "custom-cursor-active",
-        canUseCustomCursor && state.ready,
-      );
-    };
-
-    const render = () => {
-      if (!state.cursor) return;
-
-      state.cursor.style.transform = state.visible && state.ready
-        ? `translate3d(${state.x - state.hotspotX}px, ${state.y - state.hotspotY}px, 0)`
-        : "translate3d(-9999px, -9999px, 0)";
-    };
-
-    const markReady = () => {
-      state.ready = true;
-      syncActiveState();
-      render();
-    };
-
-    const markFailed = () => {
-      state.ready = false;
-      state.visible = false;
-      syncActiveState();
-      render();
-    };
-
-    cursor.addEventListener("load", markReady, { once: true });
-    cursor.addEventListener("error", markFailed, { once: true });
-
-    if (cursor.complete) {
-      if ((cursor as HTMLImageElement).naturalWidth > 0) {
-        markReady();
-      } else {
-        markFailed();
-      }
-    } else {
-      markFailed();
-    }
-
-    if (state.initialized) {
-      syncActiveState();
-      render();
-      return;
-    }
-
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        state.x = event.clientX;
-        state.y = event.clientY;
-        state.visible = canUseCustomCursor && state.ready;
-        render();
-      },
-      { passive: true },
-    );
-
-    window.addEventListener(
-      "pointerenter",
-      () => {
-        state.visible = canUseCustomCursor && state.ready;
-        render();
-      },
-      { passive: true },
-    );
-
-    window.addEventListener(
-      "pointerleave",
-      () => {
-        state.visible = false;
-        render();
-      },
-      { passive: true },
-    );
-
-    document.addEventListener("astro:before-swap", (event) => {
-      event.newDocument.documentElement.classList.toggle(
-        "custom-cursor-active",
-        canUseCustomCursor && state.ready,
-      );
-    });
-
-    state.initialized = true;
-    render();
-  };
-
-  setupCustomCursor();
-  document.addEventListener("astro:page-load", setupCustomCursor);
-</script>

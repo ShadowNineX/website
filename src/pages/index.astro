@@ -2,6 +2,9 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-iconify";
 import { getCollection } from "astro:content";
+import { githubProfileUrl, githubUsername } from "@/config/github";
+import { spotify } from "@/config/spotify";
+import Correspondence from "@/components/Correspondence.astro";
 import ProjectList from "@/components/ProjectList.astro";
 import Layout from "@/layouts/Layout.astro";
 import WorldPlate from "@/components/WorldPlate.astro";
@@ -9,9 +12,6 @@ import tails from "@/assets/journal/tails.webp";
 import "@/styles/home-workshop.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const githubUsername = "ShadowNineX";
-const githubProfileUrl = `https://github.com/${githubUsername}`;
-const githubAvatarUrl = `${githubProfileUrl}.png?size=512`;
 const blogPosts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
@@ -75,9 +75,9 @@ const formatMonthYear = (date: string) =>
 const formatBlogDate = (date: Date) =>
   new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date);
 const profileStats = [
-  ...(githubUserData ? [{ label: "Public repos", value: String(githubUserData.public_repos) }] : []),
-  ...(githubRepoData ? [{ label: "GitHub stars", value: String(totalStars) }] : []),
-  ...(githubUserData ? [{ label: "Building since", value: formatMonthYear(githubUserData.created_at) }] : []),
+  ...(githubUserData ? [{ label: "Public repos", icon: "lucide:book-marked", value: String(githubUserData.public_repos) }] : []),
+  ...(githubRepoData ? [{ label: "GitHub stars", icon: "lucide:star", value: String(totalStars) }] : []),
+  ...(githubUserData ? [{ label: "Building since", icon: "lucide:calendar-days", value: formatMonthYear(githubUserData.created_at) }] : []),
 ];
 const focusAreas = [
   {
@@ -142,24 +142,59 @@ const stackGroups = [
 
 <Layout
   title="ShadowNine"
-  description="ShadowNine's workshop for projects, game tooling, music, and small notes."
+  description="Game tools, modding projects, the music I’m playing, and notes from my workbench."
 >
   <div class="journal-spread home">
-    <div class="left-page">
-      <header class="greeting">
-        <Image src={tails} alt="Tails waves hello in his aviator goggles." width={400} loading="eager" />
-        <h1>Hi, I’m Alex!
-          <svg width="230" height="13" viewBox="0 0 230 13" aria-hidden="true">
-            <path fill="currentColor" d="M2 9Q94 -5 226 5Q228 8 223 8Q104 3 7 12Q-1 13 2 9M138 8Q180 6 205 11Q174 9 138 10Z"/>
-          </svg>
-        </h1>
-        <p>I go by <a href={githubProfileUrl}>ShadowNine</a>. I make developer tools, mod games and build little corners of the web.</p>
-        <nav aria-label="Start exploring">
-          <a class="ink-link" href="#builds">Projects <Icon name="lucide:arrow-down" width="15" height="15" aria-hidden="true" /></a>
-          <a class="ink-link" href={`${base}/linktree`}>Explore <Icon name="lucide:arrow-right" width="15" height="15" aria-hidden="true" /></a>
-        </nav>
-      </header>
+    <header class="greeting">
+      <Image src={tails} alt="Tails waves hello in his aviator goggles." width={400} loading="eager" />
+      <h1>Hi, I’m Alex!
+        <svg width="230" height="13" viewBox="0 0 230 13" aria-hidden="true">
+          <path fill="currentColor" d="M2 9Q94 -5 226 5Q228 8 223 8Q104 3 7 12Q-1 13 2 9M138 8Q180 6 205 11Q174 9 138 10Z"/>
+        </svg>
+      </h1>
+      <p>I go by <a href={githubProfileUrl}>ShadowNine</a>. I make developer tools, mod games and build little corners of the web.</p>
+      <nav aria-label="Start exploring">
+        <a class="ink-link" href="#builds">Projects <Icon name="lucide:arrow-down" width="15" height="15" aria-hidden="true" /></a>
+        <a class="ink-link" href={`${base}/linktree`}>Explore <Icon name="lucide:arrow-right" width="15" height="15" aria-hidden="true" /></a>
+      </nav>
+    </header>
 
+    {latestBlogPost && (
+      <section id="field-notes" aria-labelledby="field-notes-title">
+        <div class="note-top">
+          <h2 class="pen-title" id="field-notes-title"><Icon name="lucide:notebook-pen" width="25" height="25" aria-hidden="true" /> Field notes</h2>
+          <a class="ink-link" href={`${base}/blog`}>All notes <Icon name="lucide:arrow-right" width="16" height="16" aria-hidden="true" /></a>
+        </div>
+        <article>
+          <a class="new-note" href={`${base}/blog/${latestBlogPost.id}`} aria-labelledby="latest-title">
+            {latestBlogPost.data.image && (
+              <span class="print">
+                <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""}
+                  widths={[360, 540, 780, 1080]} sizes="(max-width: 840px) 90vw, 460px" loading="eager" fetchpriority="high"
+                  transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
+              </span>
+            )}
+            <div class="note-byline">
+              <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
+              <span>by {latestBlogPost.data.author}</span>
+            </div>
+            <h3 id="latest-title">{latestBlogPost.data.title}</h3>
+          </a>
+          <p>{latestBlogPost.data.description}</p>
+        </article>
+        <ul class="recent">
+          {recentPosts.map(({ id, data }) => (
+            <li><a href={`${base}/blog/${id}`}>
+              {data.image && <Image src={data.image} alt="" width={192} />}
+              <span><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time></span>
+              <Icon name="lucide:arrow-right" width="17" height="17" aria-hidden="true" />
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="left-page">
       <section id="builds" aria-labelledby="builds-title">
         <h2 class="pen-title" id="builds-title"><Icon name="lucide:wrench" width="25" height="25" aria-hidden="true" /> On my workbench</h2>
         <ProjectList items={featuredProjects.slice(0, 3)} />
@@ -185,41 +220,6 @@ const stackGroups = [
     </div>
 
     <div class="right-page">
-      {latestBlogPost && (
-        <section id="field-notes" aria-labelledby="field-notes-title">
-          <div class="note-top">
-            <h2 class="pen-title" id="field-notes-title"><Icon name="lucide:notebook-pen" width="25" height="25" aria-hidden="true" /> Field notes</h2>
-            <a class="ink-link" href={`${base}/blog`}>All notes <Icon name="lucide:arrow-right" width="16" height="16" aria-hidden="true" /></a>
-          </div>
-          <article>
-            <a class="new-note" href={`${base}/blog/${latestBlogPost.id}`} aria-labelledby="latest-title">
-              {latestBlogPost.data.image && (
-                <span class="print">
-                  <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""}
-                    widths={[360, 540, 780, 1080]} sizes="(max-width: 840px) 90vw, 460px" loading="eager" fetchpriority="high"
-                    transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
-                </span>
-              )}
-              <div class="note-byline">
-                <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
-                <span>by {latestBlogPost.data.author}</span>
-              </div>
-              <h3 id="latest-title">{latestBlogPost.data.title}</h3>
-            </a>
-            <p>{latestBlogPost.data.description}</p>
-          </article>
-          <ul class="recent">
-            {recentPosts.map(({ id, data }) => (
-              <li><a href={`${base}/blog/${id}`}>
-                {data.image && <Image src={data.image} alt="" width={192} />}
-                <span><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time></span>
-                <Icon name="lucide:arrow-right" width="17" height="17" aria-hidden="true" />
-              </a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       <aside class="companion">
         <h2 class="pen-title">A note from Tails</h2>
         <blockquote>“The quickest way to find me happy is to follow the sound of a tiny motor and look for the warmest light in the room.”</blockquote>
@@ -231,19 +231,27 @@ const stackGroups = [
       </aside>
 
       <section class="about" aria-labelledby="about-title">
-        <a class="avatar" href={githubProfileUrl} aria-label="ShadowNine on GitHub" style={{ "--avatar": `url("${githubAvatarUrl}")` }}>SN</a>
-        <h2 class="pen-title" id="about-title">ShadowNine</h2>
-        <p>{profileBio}</p>
-        {profileStats.length > 0 && <dl class="stats">
-          {profileStats.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>}
-        <nav aria-label="Find ShadowNine elsewhere">
-          <a href={githubProfileUrl}>GitHub</a>
-          <a href="https://friendrewind.com/shadownine">Friend Rewind</a>
-          <a href="https://www.last.fm/user/ShadowNineX">Last.fm</a>
-          <a href="https://open.spotify.com/user/31wl2m3aqxcky555yhqi7epzau7u">Spotify</a>
-          <a href={`${base}/linktree`}>Explore all links</a>
-        </nav>
+        <Correspondence title="ShadowNine" profile={githubProfileUrl} bio={profileBio}>
+          {profileStats.length > 0 && <dl class="stats">
+            {profileStats.map(({ icon, label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd><Icon name={icon} width="17" height="17" aria-hidden="true" />{value}</dd>
+              </div>
+            ))}
+          </dl>}
+          <nav aria-label="Find ShadowNine elsewhere">
+            <a href={githubProfileUrl}><Icon name="simple-icons:github" aria-hidden="true" />GitHub</a>
+            <a href="https://friendrewind.com/shadownine"><Icon name="lucide:users" aria-hidden="true" />Friend Rewind</a>
+            <a href="https://www.last.fm/user/ShadowNineX"><Icon name="simple-icons:lastdotfm" aria-hidden="true" />Last.fm</a>
+            <a href={spotify.href}><Icon name="simple-icons:spotify" aria-hidden="true" />Spotify</a>
+          </nav>
+          <a class="more-links" href={`${base}/linktree`}>Explore all links
+            <svg width="54" height="20" viewBox="0 0 54 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 6C24 19 41 16 51 4M39 4L51 3L49 14" />
+            </svg>
+          </a>
+        </Correspondence>
       </section>
     </div>
   </div>

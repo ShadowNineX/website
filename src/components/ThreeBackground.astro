@@ -11,6 +11,7 @@
     connectedCallback() {
       const lifecycle = this.#life = new AbortController();
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const cursor = matchMedia("(any-pointer: fine) and (forced-colors: none)");
       const wide = matchMedia("(min-width: 841px)");
       const button = document.querySelector<HTMLButtonElement>(".desk-motion");
       const spread = document.querySelector<HTMLElement>(".journal-spread");
@@ -18,7 +19,7 @@
       let effects: AbortController | undefined;
       const sync = () => {
         if (!button) return;
-        button.hidden = motion.matches || (!wide.matches && !document.querySelector("main .world-plate"));
+        button.hidden = motion.matches || (!wide.matches && !cursor.matches && !document.querySelector("main .world-plate"));
         const text = motionPaused ? "Play animation" : "Pause animation";
         button.setAttribute("aria-label", text);
         button.title = text;
@@ -55,6 +56,7 @@
       button?.addEventListener("click", toggleMotion, options);
       playback.addEventListener("change", sync, options);
       motion.addEventListener("change", mount, options);
+      cursor.addEventListener("change", sync, options);
       wide.addEventListener("change", mount, options);
       lifecycle.signal.addEventListener("abort", () => effects?.abort());
       mount();

@@ -176,7 +176,7 @@ test("repeated serialized execution remains singleton and synchronizes transitio
   expect(incoming.selects.every((select) => select.value === "auto" && !select.disabled)).toBe(true);
 });
 
-test("storage failures, cross-tab removal, and Yi's unmanaged document preserve the right boundaries", () => {
+test("storage failures, cross-tab removal, and an unmanaged document preserve the right boundaries", () => {
   const app = boot();
   app.emitStorage({ key: config.storageKey, newValue: "tails", storageArea: {} });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
@@ -191,13 +191,13 @@ test("storage failures, cross-tab removal, and Yi's unmanaged document preserve 
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("tails");
   app.emitStorage({ key: null, newValue: null, storageArea: app.window.localStorage });
   expect(app.window.__shadowNineThemeController.selectedTheme).toBe("auto");
-  const yi = new FakeDocument({ managed: false });
-  app.document.emit("astro:before-swap", { newDocument: yi });
-  expect(yi.documentElement.dataset.theme).toBe("tails");
-  expect(yi.documentElement.dataset.themePreference).toBeUndefined();
-  expect(yi.meta.getAttribute("content")).toBeNull();
-  expect(yi.autoLabels[0].textContent).toBe("Auto");
-  expect(yi.autoStatuses[0].textContent).toBe("");
+  const unmanaged = new FakeDocument({ managed: false });
+  app.document.emit("astro:before-swap", { newDocument: unmanaged });
+  expect(unmanaged.documentElement.dataset.theme).toBe("tails");
+  expect(unmanaged.documentElement.dataset.themePreference).toBeUndefined();
+  expect(unmanaged.meta.getAttribute("content")).toBeNull();
+  expect(unmanaged.autoLabels[0].textContent).toBe("Auto");
+  expect(unmanaged.autoStatuses[0].textContent).toBe("");
 });
 
 test("switching to Auto restores the right seasonal theme and persists Auto", () => {

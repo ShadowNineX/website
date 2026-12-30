@@ -118,7 +118,7 @@ a:hover .print, a:focus-visible .print {
 .site-footer {
   color: #fff4d8;
   font-size: .92rem;
-  padding: 2.65rem 0 1.75rem;
+  padding: 1.9rem 0 1.25rem;
   text-shadow: 0 1px 4px #150601, 0 1px 8px #150601;
 }
 .footer-inner, .footer-nav, .footer-nav a {
@@ -153,4 +153,48 @@ a:hover .print, a:focus-visible .print {
 }
 @media (prefers-reduced-motion: reduce) {
   a:is(:hover, :focus-visible) .print { transform: rotate(-1.6deg); }
+}
+
+.desk-frame {
+  position: relative;
+  padding: clamp(12px, 1.35vw, 18px);
+  border: 2px solid #40220e;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #edb15c4f, #36200e55),
+    #653a20 url("../assets/journal/bench.webp") center top / 280% auto;
+  box-shadow: inset 0 0 0 2px #c38d51, inset 0 0 0 4px #452308,
+    inset 0 0 0 5px #a66333, 0 3px #3a1c0c, 1px 6px 9px #24140866;
+  transform: rotate(-1deg);
+}
+.desk-frame::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border-image: url("../assets/journal/corners.svg") 30 / var(--corner-size, clamp(22px, 2.4vw, 32px));
+}
+.frame-inset {
+  display: block;
+  background: #15140f;
+  box-shadow: 0 0 0 2px #36210f, 0 0 0 3px #f4d18e, 0 0 0 5px #9b6538, 0 0 0 6px #37200d;
+}
+
+/* Ink traces only the drawn details. Headings and links stay still. */
+@keyframes draw-ink {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-preference]:not([data-paused]) :is(.greeting, .airmail) h1 svg {
+    animation: draw-ink .48s ease-out .12s backwards;
+  }
+  @supports (animation-timeline: view()) {
+    html[data-theme-preference]:not([data-paused]) .about :is(h2, .more-links) svg {
+      animation-name: draw-ink;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
 }

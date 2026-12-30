@@ -241,15 +241,15 @@
 .keepsake:enabled:hover, .keepsake:focus-visible { scale: 1.075; }
 .keepsake:disabled { cursor: auto; }
 [data-theme="tails"] .keepsake { background: url("../assets/journal/biplane.webp") center / contain no-repeat; }
-@media (max-width: 1340px) {
+@media (max-width: 84em) {
   .editorial-site .keepsake { width: 7rem; right: max(-5.3rem, -5.8vw); }
 }
-@media (max-width: 1150px) {
+@media (max-width: 72em) {
   .editorial-site .keepsake { width: 4.2rem; right: -2rem; top: -.82rem; }
 }
 @media (max-width: 840px) {
   .editorial-site .keepsake { width: 3.4rem; right: -1.4rem; top: -.7rem; }
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .editorial-site .keepsake { width: 2.75rem; top: -.5rem; right: -.75rem; }
 }

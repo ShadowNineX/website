@@ -1,0 +1,86 @@
+---
+import shadow from "@/assets/journal/friends/shadow.webp";
+import tails from "@/assets/journal/friends/tails.webp";
+import rocky from "@/assets/journal/friends/rocky.webp";
+import snufkin from "@/assets/journal/friends/snufkin.webp";
+import yi from "@/assets/journal/friends/yi.webp";
+import nine from "@/assets/journal/friends/nine.webp";
+import puro from "@/assets/journal/friends/puro.webp";
+import bubsy from "@/assets/journal/friends/bubsy.webp";
+
+// Align fingertips to the edge of the binding, preserving the original silhouettes.
+const friends = [
+  { image: shadow, name: "Shadow", offset: 24 },
+  { image: tails, name: "Tails", offset: 17 },
+  { image: rocky, name: "Rocky Rickaby", offset: 21 },
+  { image: snufkin, name: "Snufkin", offset: 22 },
+  { image: yi, name: "Yi", offset: 22 },
+  { image: nine, name: "Nine", offset: 16 },
+  { image: puro, name: "Puro", offset: 16 },
+  { image: bubsy, name: "Bubsy", offset: 19 },
+];
+---
+
+<div class="book-friends" role="img" aria-label={friends.map(friend => friend.name).join(", ") + " peeking over a book."}>
+  <div class="readers">
+    {friends.map(({ image, name, offset }) => (
+      <img src={image.src} alt="" title={name} width={image.width} height={image.height}
+        loading="lazy" decoding="async" style={{ "--offset": `${offset}%` }} />
+    ))}
+  </div>
+  <div class="binding" aria-hidden="true"></div>
+</div>
+
+<style>
+  .book-friends {
+    width: min(100%, 35rem);
+    margin: 0 auto .65rem;
+    filter: drop-shadow(1px 5px 5px #1a0909a3);
+    user-select: none;
+  }
+  .readers {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: end;
+    justify-items: center;
+    margin: -1.5% 2.8% 0;
+  }
+  .readers img {
+    width: 112%;
+    max-width: none;
+    height: auto;
+    transform: translateY(var(--offset));
+    filter: drop-shadow(0 1px 1px #130a0580);
+  }
+  .binding {
+    position: relative;
+    height: clamp(1.05rem, 3.8vw, 1.8rem);
+    border-radius: .3rem .6rem .5rem .3rem;
+    border: 1px solid #35170c;
+    background:
+      linear-gradient(#1b1005bd, #daa8571a 30%, #fff8ac4a 48%, #35160977 92%),
+      var(--grain), var(--cloth);
+    background-blend-mode: normal, multiply, normal;
+    box-shadow: inset 0 2px 0 #f2ce8899, inset 0 -3px 1px #0e0b0b88, 0 2px 0 #36170c;
+  }
+  .binding::before {
+    content: "";
+    position: absolute;
+    inset: 0 2%;
+    border-inline: .5rem double #e3b577;
+    outline: 1px solid #d9b479bf;
+    outline-offset: -5px;
+  }
+  .binding::after {
+    content: "";
+    position: absolute;
+    left: 87%;
+    top: 65%;
+    width: 2.6%;
+    height: 75%;
+    background: linear-gradient(#5f160f, #be3b21 65%, #941d12);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+  }
+</style>

@@ -54,12 +54,12 @@ Alex’s projects face the latest writing in a ring-bound journal. The desk hold
 
 - Home puts a small greeting, Tails and working project links on the left. The latest story, two recent entries and a letter from Tails occupy the right page. Use the actual covers, dates and titles.
 - Notes starts at the archive. Give dates their own margin, keep each entry a single link, and put the search and random pick close to the list. An open article has its own reading measure, progress line and taped print.
-- Explore pairs the profile and project links with a cassette, music links and related writing. The listening shelf opens inline. The wood frame holds the entire original flight clip.
-- Privacy uses a contents list. A small red biplane marks the way home from a missing page. Yi has a separate observation sheet and its own palette.
+- Explore pairs the profile and project links with a cassette, music links and related writing. The transparent Last.fm list follows Notes on music and picks up the edition inks. The framed Spotify activity lives in the margin or opens from the small fourth tab. The wood frame holds the entire original flight clip.
+- Privacy uses a contents list. A small red biplane marks the way home from a missing page. Eight portraits peek over a cloth-bound book above the footer links. Keep them on one line.
 
 ## Type and materials
 
-Use Caveat for short handwritten headings and dates. Reserve Yellowtail for the name. Bricolage Grotesque labels the tabs and projects. Newsreader sets titles and quotations, and Source Sans 3 carries the prose. GTA6 switches story titles to Bodoni Moda.
+Use Caveat for handwritten tabs, short headings, figures and dates. Reserve Yellowtail for the name. Bricolage Grotesque labels destinations and projects. Newsreader sets titles and quotations, and Source Sans 3 carries the prose. GTA6 switches story titles to Bodoni Moda.
 
 The paper grain, fold and cloth edges belong to the book. Give photos a thin white border and a small shadow. Keep tape away from faces. Underline actions in ink. Use dashed rules between entries. Hold the book at a maximum of 67rem so the workshop remains visible on an ultrawide display.
 
@@ -69,4 +69,4 @@ At 840px and below, drop the center fold, stack the navigation above the page an
 
 Auto resolves the visitor’s local calendar. Each named edition has a print, a matching object on the book, an ink and cloth palette and a motion treatment. Shadow uses black stock with light writing, red accents and rain. Use the tokens in `editorial.css` and the edition overrides in `seasons.css` together.
 
-Keep weather behind the book. In wide layouts pointer and scroll changes move the light on the brass rings. The illustration has gentle parallax. The gallery, print and desk share a pause control state. Reduced motion keeps the static artwork and SVG binding. Return focus to the opener when the enlarged print closes.
+Keep weather behind the book. In wide layouts pointer and scroll changes move the light on the brass rings. The illustration has gentle parallax. A tiny plane banks along the rings. Ink settles onto the postcard as it comes into view. The gallery, print, pen cursor and desk share a pause control state. Reduced motion keeps the static artwork and SVG binding. Return focus to the opener when the enlarged print closes.

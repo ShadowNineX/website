@@ -1,4 +1,5 @@
 ---
+import BookFriends from "@/components/BookFriends.astro";
 import { Icon } from "astro-iconify";
 import { execSync } from "node:child_process";
 
@@ -38,6 +39,7 @@ const footerLinks = [
 ---
 
 <footer class="site-footer">
+  <BookFriends />
   <div class="footer-inner">
     <div>
       <p>&copy; <span data-current-year>{fallbackYear}</span> ShadowNine. Alex’s home, with Tails nearby at the bench.</p>

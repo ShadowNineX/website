@@ -1,5 +1,7 @@
 ---
 import { SEO } from "astro-seo";
+import { defaultSeoImage } from "@/lib/seo-image";
+import { getFavicon } from "@/lib/favicon";
 import { canonicalUrlForPath } from "@/lib/routes";
 import { themeConfig } from "@/config/themes";
 import { installThemeController } from "@/scripts/theme-controller";
@@ -29,7 +31,8 @@ const {
   themeColor,
   themeManaged = true,
 } = Astro.props;
-const resolvedThemeColor = themeColor ?? (themeManaged ? themeConfig.themes[themeConfig.fallbackTheme].color : themeConfig.themes.tails.color);
+// Link previews read the raw HTML. The theme controller updates this same tag in browsers.
+const resolvedThemeColor = themeColor ?? "#ff655f";
 const themeBootstrap = `(${installThemeController.toString()})(${JSON.stringify(themeConfig)}, ${getSeasonalTheme.toString()});`;
 
 const siteName = "ShadowNine";
@@ -37,15 +40,13 @@ const defaultTitle = "ShadowNine";
 const resolvedTitle = title ?? defaultTitle;
 const resolvedDescription =
   description ??
-  "ShadowNine's luminous workshop for projects, experiments, music, and notes.";
+  "Alex’s projects, game tools, music and field notes.";
 const canonicalBaseUrl = Astro.site ?? Astro.url;
 const canonicalUrl =
   canonical ?? canonicalUrlForPath(Astro.url.pathname, canonicalBaseUrl);
-const socialImage = "https://github.com/ShadowNineX.png?size=512";
-const socialImageAlt = "ShadowNine GitHub avatar";
-const socialImageType = "image/png";
-const socialImageWidth = 512;
-const socialImageHeight = 512;
+const favicon = await getFavicon();
+const socialImage = defaultSeoImage(Astro.url, Astro.site);
+const socialTitle = resolvedTitle === siteName ? "Alex’s workshop" : resolvedTitle;
 const twitterCreator = "@ShadowNineX";
 const twitterSite = "@ShadowNineX";
 const shouldTemplateTitle = Boolean(title && title !== siteName);
@@ -54,9 +55,9 @@ const resolvedOpenGraph =
   openGraph ??
   ({
     basic: {
-      title: resolvedTitle,
+      title: socialTitle,
       type: "website",
-      image: socialImage,
+      image: socialImage.url,
       url: canonicalUrl,
     },
     optional: {
@@ -65,22 +66,22 @@ const resolvedOpenGraph =
       locale: "en_US",
     },
     image: {
-      secureUrl: socialImage,
-      type: socialImageType,
-      width: socialImageWidth,
-      height: socialImageHeight,
-      alt: socialImageAlt,
+      secureUrl: socialImage.url,
+      type: socialImage.type,
+      width: socialImage.width,
+      height: socialImage.height,
+      alt: socialImage.alt,
     },
   } satisfies SEOProps["openGraph"]);
 
 const defaultTwitter = {
-  card: "summary",
+  card: "summary_large_image",
   site: twitterSite,
   creator: twitterCreator,
-  title: resolvedTitle,
+  title: socialTitle,
   description: resolvedDescription,
-  image: socialImage,
-  imageAlt: socialImageAlt,
+  image: resolvedOpenGraph.basic.image,
+  imageAlt: resolvedOpenGraph.image?.alt ?? socialImage.alt,
 } satisfies SEOProps["twitter"];
 const resolvedTwitter = {
   ...defaultTwitter,
@@ -94,7 +95,6 @@ const resolvedTwitter = {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content={resolvedThemeColor} data-site-theme-color={themeManaged} />
-  <script is:inline set:html={themeBootstrap} />
   <meta name="generator" content={Astro.generator} />
   <SEO
     title={resolvedTitle}
@@ -107,9 +107,10 @@ const resolvedTwitter = {
     {nofollow}
     extend={{
       link: [
-        { rel: "icon", type: "image/png", href: "/favicon.png" },
+        { rel: "icon", type: "image/png", href: favicon.href, sizes: "64x64" },
       ],
     }}
   />
+  <script is:inline set:html={themeBootstrap} />
   <slot />
 </head>

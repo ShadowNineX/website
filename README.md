@@ -2,7 +2,7 @@
 
 A quiet personal Astro site for ShadowNine's projects, notes, music corner, and small web experiments.
 
-Astro builds the journal as static HTML. Home opens on Alex’s projects and the latest field notes. The Notes archive supports shareable searches with `?q=` and a random pick from the results. Explore pairs the profile and music links with related entries and an optional listening shelf.
+Astro builds the journal as static HTML. Home opens on Alex’s projects and the latest field notes. The Notes archive supports shareable searches with `?q=` and a random pick from the results. Explore opens with an airmail postcard and illustrated links. A live Last.fm print sits directly beneath Notes on music.
 
 ## Stack
 
@@ -18,14 +18,17 @@ bun install --frozen-lockfile
 bun run dev
 bun test
 bun run build
+bun tests/social-preview.ts
 bun run preview
 ```
 
-`bun run build` writes the static production output to `dist/`.
+`bun run build` writes the static production output to `dist/`. It generates a versioned 64px PNG favicon from the public GitHub avatar configured in `src/config/github.ts`. If the download fails, the build uses the saved portrait in `src/assets/github-avatar.jpg`.
+
+Shared links use a large 1200×630 preview with the Shadow hangar and a coral accent. Notes keep their own covers at up to 1200×630 without enlarging older images. Crawlers see the color in the HTML, and the browser applies the active edition’s color when the page loads.
 
 ## Appearance calendar
 
-The default **Auto** preference uses the visitor's local date and needs no location permission, backend, or rebuild. Northern meteorological seasons are the design baseline. A named theme overrides Auto until the visitor switches back. Tails, GTA6, and Shadow are year-round choices. The selector shows the currently active edition while Auto is selected. Yi follows its own design.
+The default **Auto** preference uses the visitor's local date and needs no location permission, backend, or rebuild. Northern meteorological seasons are the design baseline. A named theme overrides Auto until the visitor switches back. Tails, GTA6, and Shadow are year-round choices. The selector shows the currently active edition while Auto is selected.
 
 | Theme | Auto window (inclusive) |
 | --- | --- |
@@ -49,11 +52,15 @@ If several windows overlap, the preference and then the first matching rule win:
 
 Home and Explore use seventeen illustrated editions. GTA6 and Tails’s Explore page reuse existing artwork. The other plates, including Shadow’s red hangar scene, are generated illustrations made for this site and identified in their captions. The art ships locally as WebP. Descriptions and crop anchors live in `src/config/editions.ts` and `src/components/WorldPlate.astro`. Blog posts use their own cover art.
 
-The gallery in the header changes the edition. Select the little object on the book’s edge or the print itself to see the artwork at a larger size. Close the dialog with Escape. The themed objects, desk, paper and workshop sketches in `src/assets/journal/` were made for this site. The original flying clip and reduced-motion still share a wood frame on Explore.
+The gallery in the header changes the edition. Select the little object on the book’s edge or the print itself to see the artwork at a larger size. Close the dialog with Escape. The themed objects, desk, paper and workshop sketches in `src/assets/journal/` were made for this site. The original flying clip and reduced-motion still share a wood frame on Explore. Eight individually generated portraits sit along a small cloth binding in the shared footer. These are static, locally served WebP illustrations. Yi appears here and has no separate route.
 
-The print uses canvas motion and pointer and scroll parallax. On wide screens tsParticles draws seasonal shapes in the desk margins. Three.js lights the binding rings on Home and Explore when the pointer or scroll position changes. The desk effects load only above 840 CSS pixels with motion enabled. The binding uses an SVG when WebGL2 is unavailable. The pause controls share state across the desk, print, viewer and clip.
+The print uses canvas motion and pointer and scroll parallax. On wide screens tsParticles draws seasonal shapes in the desk margins. Three.js lights the binding rings and banks a miniature biplane along the spine of Home and Explore as you scroll. The desk effects load only above 840 CSS pixels with motion enabled. The binding uses an SVG when WebGL2 is unavailable. The pause controls share state across the desk, print, viewer, cursor, scroll effects and clip.
 
-Reduced motion keeps the still artwork. The gallery falls back to a native selector when the browser lacks popovers. Without JavaScript, the journal retains the default artwork, links, complete archive and listening shelf. The inactive theme and search controls stay out of the way.
+Each edition has an enamel pen, a pointing glove and a text cursor. Sharp generates the transparent PNGs at build time. CSS cycles six pen frames on fine pointers with motion enabled. Reduced motion keeps a static pen. Touch-only and forced-color modes keep the system defaults.
+
+The framed Spotify activity sits beside the journal on roomy screens. The stitched Spotify tab opens the same frame at smaller sizes. The Spotify frame and equalizer use the edition’s dark and bright colors while preserving the original album artwork. Both listening widgets link to the original profiles. The Last.fm widget uses a transparent background and reads each edition’s ink, pen, muted text and accent colors. Both images depend on third-party services.
+
+Reduced motion keeps the still artwork. The gallery falls back to a native selector when the browser lacks popovers. Without JavaScript, the journal retains the default artwork, links, complete archive and music links. The inactive theme and search controls stay out of the way.
 
 ### Review a change
 
@@ -61,11 +68,18 @@ Run `bun test`, build, then preview. Try a small phone, laptop and ultrawide vie
 
 ## Edition type
 
-Self-hosted Latin WOFF2 files provide Caveat for handwritten headings, Yellowtail for the name, Newsreader for stories, Bricolage Grotesque for tabs and project names, and Source Sans 3 for reading. GTA6 uses Bodoni Moda for story titles. Source Sans 3 and Bodoni Moda come from Fontsource and the other faces come from Google Fonts. Yellowtail uses Apache 2.0. The remaining faces use the SIL Open Font License 1.1. License files ship in `public/licenses/`.
+Self-hosted Latin WOFF2 files provide Caveat for handwritten headings and tabs, Yellowtail for the name, Newsreader for stories, Bricolage Grotesque for destinations and project names, and Source Sans 3 for reading. GTA6 uses Bodoni Moda for story titles. Source Sans 3 and Bodoni Moda come from Fontsource and the other faces come from Google Fonts. Yellowtail uses Apache 2.0. The remaining faces use the SIL Open Font License 1.1. License files ship in `public/licenses/`.
 
 ## Deployment
 
-Pushes to `main` automatically deploy the site to Coolify through the configured GitHub webhook.
+Pushes to `main` trigger the Coolify webhook. The Dockerfile builds Astro with Bun and serves `/app/dist` through Caddy on HTTP port 80. Coolify’s reverse proxy forwards requests to the container. HTTPS stays upstream. In Coolify, use the Dockerfile build pack and port 80 with the static publishing wrapper disabled to run Caddy directly. The compiled files remain at the previous publish path for compatibility.
+
+```sh
+docker build -t shadownine .
+docker run --rm -p 127.0.0.1:8080:80 shadownine
+```
+
+Check `/blog`, a note under `/blog/`, and `/linktree` for HTTP 200. A missing URL should return the illustrated 404 with status 404.
 
 ## Structure
 

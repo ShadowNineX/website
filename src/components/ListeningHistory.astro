@@ -1,0 +1,82 @@
+---
+interface Props { profile: string }
+const { profile } = Astro.props;
+const widget = new URL("https://lastfm-recently-played.jeffreyca.workers.dev/svg");
+widget.search = new URLSearchParams({
+  user: "ShadowNineX",
+  theme: "transparent",
+  width: "360",
+  header: "0",
+  profile: "off",
+  stats: "block-center",
+  footer: "wave",
+  loved: "between",
+  text_color: "30261f",
+  artist_color: "194f60",
+  meta_color: "695443",
+  accent_color: "194f60",
+  loved_color: "984020",
+}).toString();
+---
+
+<section class="listening-history">
+  <h3>Last.fm recently played</h3>
+  <lastfm-print>
+    <a href={profile} target="_blank" rel="noopener noreferrer">
+      <img src={widget.href} alt="Recent tracks and listening statistics on Last.fm"
+        width="360" height="367" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="hub-widget" />
+      <span>View recent tracks on Last.fm ↗</span>
+    </a>
+  </lastfm-print>
+</section>
+
+<script>
+  import { musicImage } from "@/lib/music-image";
+
+  class LastfmPrint extends HTMLElement {
+    #observer = new MutationObserver(() => this.#applyInk());
+
+    #size = new ResizeObserver(() => this.#applyInk());
+
+    #onError = () => this.setAttribute("data-offline", "");
+
+    connectedCallback() {
+      this.addEventListener("error", this.#onError, true);
+      this.#size.observe(this);
+      this.#applyInk();
+      const image = this.querySelector("img");
+      if (image?.complete && !image.naturalWidth) this.#onError();
+      this.#observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener("error", this.#onError, true);
+      this.#size.disconnect();
+      this.#observer.disconnect();
+    }
+
+    #applyInk() {
+      const image = this.querySelector("img");
+      if (!image) return;
+      // Request a narrower layout on phones so track names stay readable.
+      const width = this.clientWidth < 300 ? 280 : this.clientWidth < 350 ? 320 : 360;
+      const updated = musicImage(image.src, "lastfm", getComputedStyle(this), width);
+      if (image.getAttribute("width") !== String(width)) image.setAttribute("width", String(width));
+      if (updated !== image.src) {
+        this.removeAttribute("data-offline");
+        image.src = updated;
+      }
+    }
+  }
+  if (!customElements.get("lastfm-print")) customElements.define("lastfm-print", LastfmPrint);
+</script>
+
+<style>
+  .listening-history { border-top: 1px dashed var(--rule); margin-top: 1.5rem; padding-top: 1.4rem; }
+  h3 { font: 700 1.85rem/1.1 var(--font-hand); color: var(--pen); }
+  lastfm-print, a { display: block; }
+  a { margin: .55rem auto 0; max-width: 26rem; }
+  a span, [data-offline] .hub-widget { display: none; }
+  [data-offline] a span { display: flex; align-items: center; min-height: 2.75rem; color: var(--pen); text-decoration: underline; }
+  .hub-widget { width: 100%; height: auto; font-size: .95rem; }
+</style>

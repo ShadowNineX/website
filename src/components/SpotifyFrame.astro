@@ -1,0 +1,186 @@
+---
+import { getImage } from "astro:assets";
+import cassette from "@/assets/journal/cassette.webp";
+import { Icon } from "astro-iconify";
+import { spotify } from "@/config/spotify";
+
+const fallback = await getImage({ src: cassette, width: 300 });
+const placeholder = `url("${fallback.src}")`;
+---
+
+<spotify-frame data-artwork={spotify.artwork} data-fallback={fallback.src}>
+  <button class="spotify-trigger" type="button" popovertarget="spotify-art"
+    aria-label="View Spotify listening activity" title="Spotify listening activity">
+    <Icon name="simple-icons:spotify" width="21" height="21" aria-hidden="true" />
+    <span class="desk-frame" aria-hidden="true">
+      <span class="frame-inset record" style={{ "--cassette": placeholder }}>
+        <img src={spotify.artwork} alt="" width="320" height="445" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      </span>
+    </span>
+  </button>
+  <a class="spotify-fallback" href={spotify.href} aria-label="ShadowNine on Spotify">
+    <Icon name="simple-icons:spotify" width="21" height="21" aria-hidden="true" />
+  </a>
+  <aside id="spotify-art" class="spotify-art" style={{ "--cassette": placeholder }} popover aria-label="Spotify listening activity">
+    <div class="desk-frame">
+      <a class="frame-inset" href={spotify.href} rel="noopener noreferrer" target="_blank">
+        <img src={spotify.artwork} alt="ShadowNine’s Spotify" width="320" height="445"
+          loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        <span>Open Spotify <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></span>
+      </a>
+    </div>
+    <button type="button" class="spotify-close" popovertarget="spotify-art" popovertargetaction="hide" aria-label="Close Spotify">
+      <Icon name="lucide:x" width="21" height="21" aria-hidden="true" />
+    </button>
+  </aside>
+</spotify-frame>
+
+<script>
+  import { musicImage } from "@/lib/music-image";
+
+  class SpotifyFrame extends HTMLElement {
+    #observer = new MutationObserver(() => this.#applyColors());
+
+    connectedCallback() {
+      this.addEventListener("error", this.#fallback, true);
+      this.#applyColors();
+      this.#observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      this.addEventListener("focusout", this.#dismiss);
+    }
+
+    disconnectedCallback() {
+      this.#observer.disconnect();
+      this.removeEventListener("error", this.#fallback, true);
+      this.removeEventListener("focusout", this.#dismiss);
+    }
+
+    #applyColors() {
+      const updated = musicImage(this.dataset.artwork!, "spotify", getComputedStyle(this));
+      for (const image of this.querySelectorAll("img")) {
+        if (image.dataset.request === updated) continue;
+        image.dataset.request = updated;
+        image.removeAttribute("data-offline");
+        if (image.src !== updated) image.src = updated;
+        else if (image.complete && !image.naturalWidth) this.#showCassette(image);
+      }
+    }
+
+    #fallback = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) this.#showCassette(event.target);
+    };
+
+    #showCassette(image: HTMLImageElement) {
+      if (image.hasAttribute("data-offline")) return;
+      image.setAttribute("data-offline", "");
+      image.src = this.dataset.fallback!;
+    }
+
+    // A native popover is non-modal. Keep keyboard focus clear of its backdrop.
+    #dismiss = (event: FocusEvent) => {
+      if (event.relatedTarget instanceof Node && this.contains(event.relatedTarget)) return;
+      const panel = this.querySelector<HTMLElement>("[popover]");
+      if (panel?.hidePopover && panel.matches(":popover-open")) panel.hidePopover();
+    };
+  }
+  if (!customElements.get("spotify-frame")) customElements.define("spotify-frame", SpotifyFrame);
+</script>
+
+<style>
+  /* The provider fixes text to white and grey. Use the darker edition inks. */
+  spotify-frame { display: contents; --record: var(--night); }
+  :global([data-theme="tails"]) spotify-frame { --record: #133129; }
+  :global([data-theme="gta6"]) spotify-frame { --record: #24112e; }
+  :global([data-theme="christmas"]) spotify-frame { --record: #102720; }
+  .spotify-trigger, .spotify-fallback {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(44px, 14vw, 2.8rem);
+    height: 2.85rem;
+    padding-bottom: .2rem;
+    background: var(--grain), var(--record);
+    background-blend-mode: multiply;
+    color: var(--solar);
+    border-radius: .55rem .55rem .06rem .06rem;
+    box-shadow: inset 0 2px 1px #fffded45, inset 0 -7px 8px #3112093d, 0 0 7px #16090396;
+    outline: 1px dashed #fff8da77;
+    outline-offset: -5px;
+  }
+  .spotify-trigger:focus-visible, .spotify-fallback:focus-visible { outline: 3px solid #fff4aa; outline-offset: 3px; }
+  .spotify-trigger > .desk-frame, .spotify-fallback { display: none; }
+  .spotify-art {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    border: 0;
+    padding: .65rem;
+    width: min(94vw, 23rem, 61dvh);
+    max-height: 100dvh;
+    color: #fff4ca;
+    text-shadow: none;
+    background: transparent;
+  }
+  .spotify-art::backdrop { background: #100903c2; }
+  .spotify-art .desk-frame { transform: none; }
+  .spotify-art a { display: block; color: var(--solar); text-align: center; background: var(--record); }
+  .spotify-art a:hover { text-decoration: underline; }
+  .spotify-art img {
+    width: 100%;
+    height: auto;
+    background: var(--cassette) center / 52% auto no-repeat;
+  }
+  .spotify-art a span { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; }
+  .spotify-close {
+    position: absolute;
+    top: .15rem;
+    right: .15rem;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    background: var(--record);
+    border: 2px solid var(--solar);
+    border-radius: 50%;
+  }
+  @media (min-width: 87rem) and (min-height: 34rem) {
+    .spotify-trigger {
+      position: fixed;
+      width: min(16rem, (100vw - var(--book-width)) / 2 - 2rem);
+      height: auto;
+      top: 50%;
+      left: max(.8rem, (100vw - var(--book-width)) / 2 - 18rem);
+      transform: translateY(-38%) rotate(-3deg);
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      transition: transform .18s ease-out;
+    }
+    .spotify-trigger:focus-visible { outline: 3px solid #fff4aa; }
+    .spotify-trigger:is(:hover, :focus-visible) { transform: translateY(-40%) rotate(0); }
+    .spotify-trigger > :global(svg) { display: none; }
+    .spotify-trigger > .desk-frame {
+      display: block;
+      width: 100%;
+      padding: clamp(10px, .75vw, 14px);
+      transform: none;
+      --corner-size: 19px;
+    }
+    .record {
+      display: block;
+      aspect-ratio: 320 / 445;
+      background: var(--record) var(--cassette) center / 58% auto no-repeat;
+    }
+  }
+  .record img { width: 100%; height: auto; }
+  spotify-frame img[data-offline] {
+    aspect-ratio: 320 / 445;
+    object-fit: contain;
+    padding-inline: 18%;
+    background: var(--record);
+  }
+  @supports not selector(:popover-open) {
+    .spotify-trigger, .spotify-art { display: none; }
+    .spotify-fallback { display: grid; }
+  }
+</style>

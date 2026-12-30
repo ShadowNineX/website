@@ -19,6 +19,6 @@ Home is an Experience. The visitor is looking down at Alex’s notebook under wa
 
 **First viewport** — A small wordmark and tabbed top edge, a greeting in the left margin, a few working links, and the most recent illustrated note opposite.
 
-**Interaction** — The selected edition changes the light on the desk and the moving print. The second page moves below the greeting on a phone.
+**Interaction** — The selected edition changes the light on the desk and the moving print. The second page moves below the greeting on a phone. A stamped postcard brings the GitHub figures and social links together.
 
 **Quality bar** — The field journal and lived-in workshop are the brief. Content must be within reach even without motion, scripts or external data.

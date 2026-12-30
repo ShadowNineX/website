@@ -18,7 +18,7 @@
       },
       "hand": {
         "displayName": "Caveat",
-        "purpose": "Greetings, headings and archive dates."
+        "purpose": "Greetings, tabs, headings, profile figures and archive dates."
       },
       "brand": {
         "displayName": "Yellowtail",
@@ -26,7 +26,7 @@
       },
       "signs": {
         "displayName": "Bricolage Grotesque",
-        "purpose": "Tabs and project names."
+        "purpose": "Destinations and project names."
       }
     },
     "shadows": [
@@ -60,8 +60,8 @@
     ],
     "themeJournal": {
       "homepage": "Projects and the latest note on facing pages. On phones the latest story follows the introduction.",
-      "explore": "Profile and code opposite the listening shelf, with the original flight clip in a wood frame.",
-      "appearance": "Auto follows the local calendar. Each of the 17 editions has its own print, object, ink, cloth and atmosphere.",
+      "explore": "Airmail postcard and illustrated links opposite the music notes and visible Last.fm print. Preserve the framed flight clip.",
+      "appearance": "Auto follows the local calendar. Each of the 17 editions has its own print, object, pen cursor, ink, cloth and atmosphere.",
       "sources": [
         "src/styles/editorial.css",
         "src/styles/navigation.css",
@@ -78,9 +78,9 @@
       "name": "Journal tabs",
       "kind": "nav",
       "refersTo": "tab",
-      "description": "The active tab matches the reading paper.",
+      "description": "Handwritten labels on stitched tabs. The active one uses paper and an ink underline.",
       "html": "<nav aria-label=\"Primary\"><a href=\"/\" aria-current=\"page\">Home</a><a href=\"/blog\">Notes</a><a href=\"/linktree\">Explore</a></nav>",
-      "css": "nav{display:flex;gap:.4rem}nav a{display:grid;place-items:center;min-height:44px;padding-inline:1rem;background:#165953;color:white;border-radius:.58rem .58rem 0 0;outline:1px dashed #fff8da77;outline-offset:-4px}nav a[aria-current]{background:#fff5de;color:#30261f;outline-color:#a18359}"
+      "css": "nav{display:flex;gap:.4rem}nav a{display:grid;place-items:center;font:700 1.56rem/1 'Caveat Local',cursive;min-height:44px;padding-inline:1rem;background:#165953;color:white;border-radius:.58rem .58rem 0 0;outline:1px dashed #fff8da77;outline-offset:-4px}nav a[aria-current]{background:#fff5de;color:#135652;text-decoration:underline;outline-color:#a18359}"
     },
     {
       "name": "Ink link",
@@ -124,7 +124,7 @@
     ],
     "donts": [
       "Do not put weather over prose.",
-      "Keep Yi independent of edition changes."
+      "Keep the listening history visible without a disclosure."
     ]
   }
 }

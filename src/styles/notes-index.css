@@ -115,6 +115,8 @@
 .archive-entries a:hover h2, .reading-next a:hover strong { text-decoration: underline; color: var(--rubric); }
 @media (prefers-reduced-motion: no-preference) {
   .archive .archive-entries a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+  .archive .archive-tools button svg { transition: rotate .25s ease-out; }
+  .archive .archive-tools button:is(:hover, :focus-visible) svg { rotate: 20deg; }
 }
 
 .reading-page { margin-inline: auto; max-width: 55rem; }

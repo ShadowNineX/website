@@ -17,6 +17,6 @@ related_targets: ["src/styles/global.css","src/styles/editorial.css","src/styles
 
 **First viewport** — One compact header. The book opens immediately beneath the tabs. At phone width the tabs have their own row.
 
-**Interaction** — Lift a tab, change the scene, or follow a real link. The local calendar and choice persistence are unchanged. Yi remains a separate tribute.
+**Interaction** — Lift a tab, change the scene, or follow a real link. The local calendar and choice persistence are unchanged. Open the Spotify frame from the desk margin or its stitched tab. Each edition has its own pen cursor.
 
 **Quality bar** — The desk frames the content at wide sizes. Paper and type carry the identity in small spaces. Always keep a still version.

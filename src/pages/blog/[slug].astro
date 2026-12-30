@@ -22,9 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const canonicalUrl = canonicalUrlForPath(Astro.url.pathname, Astro.site ?? Astro.url);
 const postImage = post.data.image;
 const imageAlt = post.data.imageAlt ?? post.data.title;
-const ogImage = await getSeoImage({ image: postImage, requestUrl: Astro.url, site: Astro.site, width: 1200, height: 630 });
-const ogImageUrl = ogImage?.url;
-const fallbackOgImageUrl = "https://github.com/ShadowNineX.png?size=512";
+const preview = await getSeoImage({ image: postImage, alt: imageAlt, requestUrl: Astro.url, site: Astro.site });
 const formattedDate = post.data.date.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
 ---
 
@@ -33,12 +31,11 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { timeZone: "UT
   description={post.data.description}
   canonical={canonicalUrl}
   openGraph={{
-    basic: { title: post.data.title, type: "article", url: canonicalUrl, image: ogImageUrl ?? fallbackOgImageUrl },
+    basic: { title: post.data.title, type: "article", url: canonicalUrl, image: preview.url },
     optional: { description: post.data.description, siteName: "ShadowNine", locale: "en_US" },
-    ...(ogImageUrl && { image: { secureUrl: ogImageUrl, type: ogImage.type, width: ogImage.width, height: ogImage.height, alt: imageAlt } }),
+    image: { secureUrl: preview.url, type: preview.type, width: preview.width, height: preview.height, alt: preview.alt },
     article: { publishedTime: post.data.date.toISOString(), authors: [post.data.author] },
   }}
-  twitter={ogImageUrl ? { card: "summary_large_image", title: post.data.title, description: post.data.description, image: ogImageUrl, imageAlt } : undefined}
 >
   <article class="reading-page">
     <progress class="reading-progress" aria-label="Article reading progress" max="100" value="0" hidden></progress>

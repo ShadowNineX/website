@@ -2,6 +2,7 @@ import {
   AmbientLight, CircleGeometry, DirectionalLight, Group, Mesh, MeshBasicMaterial,
   MeshPhongMaterial, OrthographicCamera, PointLight, Scene, TorusGeometry, WebGLRenderer,
 } from "three";
+import { makeBiplane } from "@/scripts/biplane";
 import { motionPaused, playback } from "@/scripts/playback";
 
 /** The camera looks straight down at the fold. Sizes are in CSS pixels. */
@@ -36,17 +37,28 @@ export function bindJournal(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   const lamp = new PointLight(0xffe7b5, 72000, 640, 2);
   const rimLight = new DirectionalLight(0xffeaca, 2.45);
   rimLight.position.set(-2, 5, 2);
-  scene.add(rings, lamp, rimLight, new AmbientLight(0xffe1c0, .76));
+  const biplane = makeBiplane();
+  scene.add(biplane.model, rings, lamp, rimLight, new AmbientLight(0xffe1c0, .76));
   let frame = 0;
   let x = window.innerWidth * .4;
   let y = window.innerHeight * .3;
-  const draw = () => {
+  let lastScroll = window.scrollY;
+  let bank = 0;
+  let lastDraw = 0;
+  const draw = (now: number) => {
     frame = 0;
     const rect = canvas.getBoundingClientRect();
     lamp.position.set((x - rect.left) * .32, rect.top - y, 128);
+    // Ease back to level flight after a scroll, then stop requesting frames.
+    const delta = window.scrollY - lastScroll;
+    const dt = Math.min(65, Math.max(1, now - lastDraw));
+    bank = Math.max(-.64, Math.min(.64, bank * Math.exp(-dt / 145) + delta * .009));
+    lastDraw = now;
+    lastScroll = window.scrollY;
+    biplane.fly(lastScroll, document.documentElement.scrollHeight - window.innerHeight, rect.height, bank);
     renderer.render(scene, camera);
+    if (Math.abs(bank) > .005) schedule();
   };
-  // No render loop. The light moves only when the reader moves or scrolls.
   const schedule = () => {
     if (!motionPaused && !frame && !document.hidden) frame = requestAnimationFrame(draw);
   };
@@ -63,7 +75,8 @@ export function bindJournal(canvas: HTMLCanvasElement, context: WebGL2RenderingC
       ring.position.y = -offset;
       rings.add(ring);
     }
-    draw();
+    cancelAnimationFrame(frame);
+    draw(performance.now());
     canvas.dataset.lit = "";
   };
   const events = new AbortController();
@@ -81,7 +94,10 @@ export function bindJournal(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     if (motionPaused) {
       cancelAnimationFrame(frame);
       frame = 0;
-    } else schedule();
+    } else {
+      lastScroll = window.scrollY;
+      schedule();
+    }
   }, options);
   canvas.addEventListener("webglcontextlost", () => { delete canvas.dataset.lit; }, options);
   canvas.addEventListener("webglcontextrestored", measure, options);
@@ -90,6 +106,7 @@ export function bindJournal(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     observer.disconnect();
     cancelAnimationFrame(frame);
     for (const item of [arch, hole, brass, inner, rim, shadow]) item.dispose();
+    biplane.dispose();
     renderer.dispose();
     delete canvas.dataset.lit;
   };

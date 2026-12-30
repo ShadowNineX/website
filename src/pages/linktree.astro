@@ -1,59 +1,54 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { githubProfileUrl } from "@/config/github";
+import { spotify } from "@/config/spotify";
 import cassette from "@/assets/journal/cassette.webp";
 import { Icon } from "astro-iconify";
 import backgroundAvatar from "@/assets/linktree-background-avatar.gif";
 import flyingStill from "@/assets/explore/flying-still.png";
+import ListeningHistory from "@/components/ListeningHistory.astro";
+import Correspondence from "@/components/Correspondence.astro";
 import WorldPlate from "@/components/WorldPlate.astro";
 import Layout from "@/layouts/Layout.astro";
 import "@/styles/linktree.css";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-const githubUsername = "ShadowNineX";
-const githubProfileUrl = `https://github.com/${githubUsername}`;
-const githubAvatarUrl = `${githubProfileUrl}.png?size=256`;
 const displayName = "ShadowNine";
 const profileBio = "A small shelf of project, social, and music links.";
+const lastfm = {
+  label: "Last.fm",
+  href: "https://www.last.fm/user/ShadowNineX",
+  description: "A quiet record of recently played music.",
+  icon: "simple-icons:lastdotfm",
+  art: "lastdotfm",
+};
 const links = [
   {
     label: "GitHub",
     href: githubProfileUrl,
     description: "Repositories, experiments, and project source.",
     icon: "simple-icons:github",
-    group: "Code",
+    art: "github",
   },
   {
     label: "Friend Rewind",
     href: "https://friendrewind.com/shadownine",
     description: "A little corner for profiles, posts, and friends.",
     icon: "lucide:users",
-    group: "Social",
-  },
-  {
-    label: "Last.fm",
-    href: "https://www.last.fm/user/ShadowNineX",
-    description: "A quiet record of recently played music.",
-    icon: "simple-icons:lastdotfm",
-    group: "Music",
-    widget: {
-      src: "https://lastfm-recently-played.vercel.app/api?user=ShadowNineX&header_style=normal_stats&footer_style=wave&maxage=60&loved=true",
-      alt: "Last.fm recently played",
-    },
-  },
-  {
-    label: "Spotify",
-    href: "https://open.spotify.com/user/31wl2m3aqxcky555yhqi7epzau7u",
-    description: "Comfort tracks and now playing.",
-    icon: "simple-icons:spotify",
-    group: "Music",
-    widget: {
-      src: "https://spotify-github-profile.kittinanx.com/api/view?uid=31wl2m3aqxcky555yhqi7epzau7u&cover_image=true&theme=default&show_offline=false&background_color=121212&interchange=false&profanity=false&bar_color=3d8b37",
-      alt: "Spotify now playing",
-    },
+    art: "letter",
   },
 ];
-const musicLinks = links.filter((link) => link.widget);
+const musicLinks = [
+  lastfm,
+  {
+    label: "Spotify",
+    href: spotify.href,
+    description: "Comfort tracks and now playing.",
+    icon: "simple-icons:spotify",
+    art: "spotify",
+  },
+];
 const stories = ["a-playlist-with-my-fingerprints", "fourteen-songs-for-a-shower"];
 const musicNotes = await getCollection("blog", post => !post.data.draft && stories.includes(post.id));
 ---
@@ -61,22 +56,16 @@ const musicNotes = await getCollection("blog", post => !post.data.draft && stori
 <Layout title="Explore" description={`Project, social, and music links from ${displayName}.`}>
   <div class="journal-spread link-hub">
     <div class="hub-contacts">
-      <header>
-        <span class="hub-avatar" aria-hidden="true" style={{ "--hub-avatar-image": `url("${githubAvatarUrl}")` }}>SN</span>
-        <h1 class="pen-title">Explore</h1>
-        <span class="hub-handle">{displayName} · @{githubUsername}</span>
-        <p>{profileBio}</p>
-      </header>
+      <Correspondence explore title="Explore" profile={githubProfileUrl} bio={profileBio} />
       <ul class="destinations">
-        {links.filter(link => link.group !== "Music").map(link => (
+        {links.map(link => (
           <li><a href={link.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={link.icon} width="26" height="26" aria-hidden="true" />
-            <span><strong>{link.label}</strong>{link.description}</span>
+            <i class={link.art} aria-hidden="true"></i>
+            <span><strong><Icon name={link.icon} width="18" height="18" aria-hidden="true" />{link.label}</strong>{link.description}</span>
             <Icon name="lucide:arrow-up-right" width="18" height="18" aria-hidden="true" />
           </a></li>
         ))}
       </ul>
-      <WorldPlate class="hub-world-plate" surface="explore" />
     </div>
 
     <section class="hub-music" aria-labelledby="music-title">
@@ -85,27 +74,12 @@ const musicNotes = await getCollection("blog", post => !post.data.draft && stori
       <ul class="destinations">
         {musicLinks.map(link => (
           <li><a href={link.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={link.icon} width="26" height="26" aria-hidden="true" />
-            <span><strong>{link.label}</strong>{link.description}</span>
+            <i class={link.art} aria-hidden="true"></i>
+            <span><strong><Icon name={link.icon} width="18" height="18" aria-hidden="true" />{link.label}</strong>{link.description}</span>
             <Icon name="lucide:arrow-up-right" width="18" height="18" aria-hidden="true" />
           </a></li>
         ))}
       </ul>
-      <details class="hub-listening">
-        <summary>
-          <span class="hub-listening-open">Open listening shelf</span>
-          <span class="hub-listening-close">Close listening shelf</span>
-          <Icon name="lucide:chevron-down" width="18" height="18" aria-hidden="true" />
-        </summary>
-        <div class="hub-players">
-          {musicLinks.map((link) => (
-            link.widget && <a class="hub-widget-link" href={link.href} target="_blank" rel="noopener noreferrer">
-              <strong>{link.widget.alt}</strong>
-              <img src={link.widget.src} alt={link.widget.alt} width={link.label === "Last.fm" ? 400 : 320} height={link.label === "Last.fm" ? 394 : 445} loading="lazy" decoding="async" class="hub-widget" />
-            </a>
-          ))}
-        </div>
-      </details>
 
       {musicNotes.length > 0 && <section class="mixtape">
         <h3 class="pen-title">Notes on music</h3>
@@ -116,18 +90,24 @@ const musicNotes = await getCollection("blog", post => !post.data.draft && stori
           </a>
         ))}
       </section>}
+
+      <ListeningHistory profile={lastfm.href} />
     </section>
+
+    <div class="hub-art">
+      <WorldPlate class="hub-world-plate" surface="explore" />
+      <aside class="hub-signoff">
+        <div class="desk-frame flight-frame">
+          <picture class="hub-flying frame-inset" style={{ "--still": `url("${flyingStill.src}")` }}>
+            <source srcset={flyingStill.src} media="(prefers-reduced-motion: reduce)" />
+            <img src={backgroundAvatar.src} alt="" width={backgroundAvatar.width} height={backgroundAvatar.height} loading="lazy" />
+          </picture>
+        </div>
+        <div>
+          <p class="pen-title">See you back at the workshop!</p>
+          <a class="ink-link" href={`${base}/`}><Icon name="lucide:arrow-left" width="18" height="18" aria-hidden="true" /> Back home</a>
+        </div>
+      </aside>
+    </div>
   </div>
-  <aside class="hub-signoff">
-    <div class="flight-frame">
-      <picture class="hub-flying" style={{ "--still": `url("${flyingStill.src}")` }}>
-        <source srcset={flyingStill.src} media="(prefers-reduced-motion: reduce)" />
-        <img src={backgroundAvatar.src} alt="" width={backgroundAvatar.width} height={backgroundAvatar.height} loading="lazy" />
-      </picture>
-    </div>
-    <div>
-      <p class="pen-title">See you back at the workshop!</p>
-      <a class="ink-link" href={`${base}/`}><Icon name="lucide:arrow-left" width="18" height="18" aria-hidden="true" /> Back home</a>
-    </div>
-  </aside>
 </Layout>
