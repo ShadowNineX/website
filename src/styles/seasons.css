@@ -247,7 +247,7 @@
 @media (max-width: 72em) {
   .editorial-site .keepsake { width: 4.2rem; right: -2rem; top: -.82rem; }
 }
-@media (max-width: 840px) {
+@media (max-width: 840px), (max-width: 52.5em) {
   .editorial-site .keepsake { width: 3.4rem; right: -1.4rem; top: -.7rem; }
 }
 @media (max-width: 520px) {

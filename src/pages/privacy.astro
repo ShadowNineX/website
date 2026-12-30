@@ -74,7 +74,7 @@ const sections = [
 <style>
   .policy { padding: var(--gutter); }
   .policy-header { margin-bottom: 2rem; }
-  .policy-header h1 { margin-bottom: .6rem; font-size: 3.2rem; }
+  .policy-header h1 { margin-bottom: .6rem; font-size: min(3.2rem, 17vw); }
   .policy-header p { font-size: 1.12rem; }
   .policy-header .policy-date { color: var(--faded); font-size: .96rem; }
   .policy-spread { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: start; gap: 2.5rem; }
@@ -85,9 +85,13 @@ const sections = [
   .policy-copy section + section { padding-top: 1.6rem; border-top: 1px dashed var(--rule); }
   .policy-copy h2 { margin-bottom: .55rem; font: 660 1.8rem/1.1 var(--font-book); }
   .policy-copy p { font-size: 1.1rem; line-height: 1.65; }
-  @media (max-width: 840px) {
+  @media (max-width: 840px), (max-width: 52.5em) {
     .policy-spread { display: block; }
     .policy-index { position: static; margin-bottom: 2rem; }
+  }
+  @media (max-width: 20em) {
+    .policy-copy h2 { font-size: clamp(1.15rem, 10.5vw, 1.8rem); }
+    .policy-copy, .policy-index { hyphens: auto; }
   }
   @media (max-height: 440px) { .policy-index { position: static; } }
 </style>

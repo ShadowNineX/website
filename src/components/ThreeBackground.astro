@@ -12,7 +12,7 @@
       const lifecycle = this.#life = new AbortController();
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
       const cursor = matchMedia("(any-pointer: fine) and (forced-colors: none)");
-      const wide = matchMedia("(min-width: 841px)");
+      const wide = matchMedia("(width > 840px) and (width > 52.5em)");
       const button = document.querySelector<HTMLButtonElement>(".desk-motion");
       const spread = document.querySelector<HTMLElement>(".journal-spread");
       const margins = Array.from(this.querySelectorAll<HTMLElement>(".margin-weather"));
@@ -76,7 +76,7 @@
     position: absolute; top: 0; left: calc(50% - 28px); width: 56px; height: 100%; pointer-events: none;
   }
   :global(.journal-spread:has(.brass-spine[data-lit])::after) { display: none; }
-  @media (max-width: 840px), (prefers-reduced-motion: reduce) {
+  @media (max-width: 840px), (max-width: 52.5em), (prefers-reduced-motion: reduce) {
     workshop-desk { display: none; }
   }
 </style>

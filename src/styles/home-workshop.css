@@ -91,17 +91,22 @@
   .home .stats { flex-direction: column; }
   .home .stats div { flex-direction: row; align-items: center; justify-content: space-between; border: 0; }
 }
+@container (max-width: 14rem) {
+  .about nav { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .about .more-links { font-size: min(1.56rem, 19cqi); }
+  .more-links svg { display: none; }
+}
 /* Mobile reads in source order. The middle track lets the two pages flow independently. */
-@media (width > 840px) {
+@media (width > 840px) and (width > 52.5em) {
   .home { grid-template-rows: max-content auto 1fr; row-gap: 2rem; align-items: start; reading-flow: grid-columns; }
   #field-notes { grid-area: 1 / 2 / 3; }
   .left-page { grid-area: 2 / 1 / 4; }
   .right-page { grid-area: 3 / 2; }
 }
-@media (max-width: 840px) {
+@media (max-width: 840px), (max-width: 52.5em) {
   .left-page,.right-page { display: contents; }
   .left-page > * + *, .right-page > * + *, .home .desk-print { margin-block: 0; }
-  .greeting nav { display: flex; gap: 1.25rem; }
+  .greeting nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .greeting h1 { font-size: clamp(1.95rem, 9.25vw, 3.2rem); }
   .greeting img { max-width: 11rem; margin-right: -.2rem; }
   .greeting p { font-size: 1.1rem; }
@@ -116,4 +121,14 @@
   .greeting img { width: 34%; }
   .greeting h1 { font-size: 1.9rem; }
   .note-top a { font-size: 1rem; }
+}
+@media (max-width: 16em) {
+  .greeting h1 { font-size: min(1.9rem, 15vw); }
+  .greeting p { clear: both; }
+  .home .pen-title { font-size: min(1.78rem, 14vw); }
+  .new-note h3 { font-size: min(1.8rem, 13vw); }
+  .recent a { flex-wrap: wrap; }
+  .recent a > span { flex-basis: 100%; }
+  .recent svg { display: none; }
+  .build-list strong { font-size: 1.05rem; }
 }

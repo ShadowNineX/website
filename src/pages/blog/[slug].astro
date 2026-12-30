@@ -58,7 +58,7 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { timeZone: "UT
             src={postImage}
             alt={imageAlt}
             widths={[480, 768, 1100, 1536].filter((width) => width <= postImage.width)}
-            sizes="(max-width: 630px) 75vw, 340px"
+            sizes="(max-width: 630px) 75vw, (max-width: 39.375em) 75vw, 340px"
             loading="eager"
             fetchpriority="high"
             transition:name={`blog-image-${post.id}`}

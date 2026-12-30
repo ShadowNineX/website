@@ -137,8 +137,8 @@ a:hover .print, a:focus-visible .print {
 @media (max-width: 1050px) {
   .editorial-site { --book-width: calc(100% - 4.5rem); --gutter: 2.2rem; }
 }
-@media (max-width: 840px) {
-  .editorial-site { --book-width: min(39rem, 100% - 3.2rem); --gutter: clamp(1.2rem,5vw,2rem); }
+@media (max-width: 840px), (max-width: 52.5em) {
+  .editorial-site { --book-width: min(39rem, 100% - 3.2rem); --gutter: min(5vw, 2rem); }
   .editorial-site body::before { background-size: auto, auto, max(100%, 46rem) auto; background-repeat: no-repeat, no-repeat, repeat-y; }
   .journal-spread { grid-template-columns: minmax(0, 1fr); background: none; padding-block: 1.75rem; row-gap: 2.1rem; }
   .journal-spread::after { display: none; }

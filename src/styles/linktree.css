@@ -26,7 +26,7 @@
 .destinations svg { flex: none; color: var(--pen); }
 .destinations strong { display: flex; align-items: center; gap: .4rem; font: 720 1.3rem/1.35 var(--font-sign); }
 .hub-contacts .destinations { margin-bottom: 0; }
-@media (width > 840px) {
+@media (width > 840px) and (width > 52.5em) {
   .link-hub { grid-template-rows: max-content 1fr; row-gap: 2rem; reading-flow: grid-columns; }
   .hub-music { grid-area: 1 / 2 / 3; }
 }
@@ -40,7 +40,7 @@
 .hub-signoff { margin-top: 2rem; }
 .hub-signoff .pen-title { margin-top: 1.5rem; font-size: 1.85rem; }
 .hub-flying img { display: block; width: 100%; height: auto; }
-@media (max-width: 840px) {
+@media (max-width: 840px), (max-width: 52.5em) {
   .hub-contacts, .hub-art { display: contents; }
   .hub-contacts .destinations, .hub-signoff { margin-top: 0; }
   .hub-music .pen-title { min-height: 3.5rem; }
@@ -55,6 +55,16 @@
   .destinations strong svg { display: none; }
 }
 
+@media (max-width: 17em) {
+  .destinations a { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+  .destinations a span { grid-area: 2 / 1 / auto / -1; }
+  .destinations i { width: 25%; }
+  .destinations strong svg { display: none; }
+  .mixtape a { display: grid; gap: .55rem; font-size: min(1.33rem, 12vw); }
+  .mixtape img { width: 37%; }
+  .hub-music .pen-title { clear: both; font-size: min(2rem, 14vw); }
+  .cassette { float: none; margin-left: auto; }
+}
 [data-paused] .hub-flying { background: var(--still) center / contain no-repeat #15140f; }
 [data-paused] .hub-flying img { visibility: hidden; }
 

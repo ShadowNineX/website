@@ -170,7 +170,7 @@ const stackGroups = [
             {latestBlogPost.data.image && (
               <span class="print">
                 <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""}
-                  widths={[360, 540, 780, 1080]} sizes="(max-width: 840px) 90vw, 460px" loading="eager" fetchpriority="high"
+                  widths={[360, 540, 780, 1080]} sizes="(max-width: 840px) 90vw, (max-width: 52.5em) 90vw, 460px" loading="eager" fetchpriority="high"
                   transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
               </span>
             )}

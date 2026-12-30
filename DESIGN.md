@@ -65,7 +65,7 @@ The paper grain, fold and cloth edges belong to the book. Give photos a thin whi
 
 ## Layout and motion
 
-At 840px and below, drop the center fold, stack the navigation above the page and bring the latest story directly under the greeting. With scripting off the wordmark centers over the mobile tabs. Keep the content and the full archive in HTML.
+At 840px and below, or when enlarged text leaves 52.5em of space or less, drop the center fold, stack the navigation above the page and bring the latest story directly under the greeting. With scripting off the wordmark centers over the mobile tabs. Keep the content and the full archive in HTML.
 
 Auto resolves the visitor’s local calendar. Each named edition has a print, a matching object on the book, an ink and cloth palette and a motion treatment. Shadow uses black stock with light writing, red accents and rain. Use the tokens in `editorial.css` and the edition overrides in `seasons.css` together.
 
