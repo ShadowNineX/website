@@ -1,6 +1,9 @@
 node_modules
 dist
 .astro
+.100x
+.impeccable
+artifacts/.codex-build
 .git
 .gitignore
 *.md

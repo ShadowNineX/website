@@ -25,9 +25,11 @@ const plates = editionEntries.map(([id, art]) => {
     caption = "The Tornado against the Miami sunset";
     focus = "72% center";
   }
+  // The unversioned Shadow URL may still carry an edge-cached 404 from before the release.
+  const assetVersion = id === "shadow" ? "?v=27cd474cb319" : "";
   return {
     id,
-    src: priorArt?.src ?? `${base}/editions/${id}.webp`,
+    src: priorArt?.src ?? `${base}/editions/${id}.webp${assetVersion}`,
     caption,
     focus,
     credit: priorArt ? "Existing site artwork" : "Generated illustration for ShadowNine",
