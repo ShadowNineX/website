@@ -1,4 +1,16 @@
 /* Occasion plates are decorative; the shared site tokens still drive every control. */
+:root[data-theme="shadow"] {
+  --night: #17090b;
+  --night-deep: #10090b;
+  --panel-solid: #281014;
+  --paper: #fff3ef;
+  --mist: #ebc7c4;
+  --cyan: #ffa298;
+  --solar: #ff7468;
+  --coral: #ff655f;
+  --magenta: #ff8389;
+}
+
 :root[data-theme="christmas"] {
   --season-plate: url("../assets/themes/season-christmas.svg");
 }

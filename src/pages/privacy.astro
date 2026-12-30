@@ -6,26 +6,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const updatedAt = "November 2, 2026";
 const sections = [
   {
+    id: "site-collection",
     title: "What this site collects",
     body: "This site does not ask you to create an account, submit personal details, or sign in. Normal server logs may include basic request information such as your IP address, browser, requested page, and timestamp.",
   },
   {
+    id: "third-party-content",
     title: "Third-party content",
     body: "Some pages include links, images, or widgets from services like GitHub, Spotify, Last.fm, and other external sites. Those services may receive request data when their content loads or when you open their links.",
   },
   {
+    id: "cookies",
     title: "Cookies and tracking",
     body: "This site does not intentionally set advertising or analytics cookies. If embedded third-party content sets its own cookies, that is handled by the third-party service.",
   },
   {
+    id: "theme-preference",
     title: "Your theme preference",
-    body: "When you choose a theme, this site saves that choice in your browser's local storage under shadownine-theme. It is used only to remember your appearance preference and is not sent to the server. You can change it using the Theme selector or remove it by clearing this site's browser storage.",
+    body: "When you choose a theme, this site saves that choice in your browser's local storage under shadownine-theme. It is used only to remember your appearance preference and is not sent to the server. You can change it using the Edition picker or remove it by clearing this site's browser storage.",
   },
   {
+    id: "information-use",
     title: "How information is used",
     body: "Basic technical information is used to keep the site working, troubleshoot problems, understand abuse, and improve reliability. It is not sold.",
   },
   {
+    id: "contact",
     title: "Contact",
     body: "If you have a privacy question about this site, the easiest way to reach me is through the project links on the Explore page.",
   },
@@ -33,24 +39,106 @@ const sections = [
 ---
 
 <Layout title="Privacy" description="Privacy information for ShadowNine's personal website.">
-  <section class="page-section wrap">
-    <div class="privacy-grid">
-      <header class="privacy-intro">
-        <h1 class="page-title">A clear window, with <em>no hidden switches.</em></h1>
-        <p class="lede">A short note about what this personal site does and does not collect. Last updated {updatedAt}.</p>
-        <a class="button-soft" href={`${base}/linktree`} style="margin-top: 1.5rem;">
-          <Icon name="lucide:orbit" width="15" height="15" /> Explore page
-        </a>
-      </header>
-
-      <div class="privacy-list panel-tactile">
+  <article class="policy">
+    <header class="policy-header">
+      <h1>A clear window, with <em>no hidden switches.</em></h1>
+      <p>A short note about what this personal site does and does not collect.</p>
+      <p class="policy-date">Last updated <time datetime="2026-11-02">{updatedAt}</time></p>
+    </header>
+    <div class="policy-spread">
+      <nav class="policy-index" aria-label="Privacy contents">
+        <h2>On this page</h2>
+        <ol>
+          {sections.map(({ id, title }) => (
+            <li><a href={`#${id}`}>{title}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <div class="policy-copy">
         {sections.map((section) => (
-          <section class="privacy-item">
+          <section id={section.id}>
             <h2>{section.title}</h2>
             <p>{section.body}</p>
+            {section.id === "contact" && (
+              <a class="policy-contact" href={`${base}/linktree`}>
+                Explore page <Icon name="lucide:arrow-right" width="16" height="16" aria-hidden="true" />
+              </a>
+            )}
           </section>
         ))}
       </div>
     </div>
-  </section>
+  </article>
 </Layout>
+
+<style>
+  .policy {
+    width: min(100% - 2rem, 76rem);
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .policy-header { max-width: 53rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+  .policy-header h1 {
+    margin: 0;
+    font: 600 clamp(2.7rem, 6vw, 5.1rem)/.97 var(--font-book);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .policy-header em { color: var(--solar); font-weight: inherit; }
+  .policy-header p { margin: 1.25rem 0 0; color: var(--mist); font-size: 1.1rem; text-wrap: pretty; }
+  .policy-header .policy-date { margin-top: .5rem; font-size: .9rem; }
+
+  .policy-spread {
+    display: grid;
+    grid-template-columns: minmax(11rem, .34fr) minmax(0, 1fr);
+    gap: clamp(1.7rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .policy-index {
+    position: sticky;
+    top: 8rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-bright);
+  }
+  .policy-index h2 { margin: 0 0 .45rem; font: 700 1rem/1.3 var(--font-sign, var(--font-sans)); }
+  .policy-index ol { margin: 0; padding: 0; list-style: none; }
+  .policy-index a { display: flex; align-items: center; min-height: 2.75rem; color: var(--mist); text-underline-offset: .22em; }
+  .policy-index a:hover { color: var(--solar); }
+
+  .policy-copy {
+    --policy-ink: #32261f;
+    padding: clamp(1.4rem, 5vw, 4.5rem);
+    border-radius: .65rem;
+    background: #f5e9d8;
+    color: var(--policy-ink);
+  }
+  .policy-copy section { padding-block: 1.4rem; scroll-margin-block-start: 8rem; }
+  .policy-copy section:first-child { padding-top: 0; }
+  .policy-copy section:last-child { padding-bottom: 0; }
+  .policy-copy section + section { border-top: 1px solid #d5c2ad; }
+  .policy-copy h2 {
+    margin: 0 0 .45rem;
+    font: 620 clamp(1.6rem, 3vw, 2.4rem)/1.08 var(--font-book);
+    letter-spacing: -.025em;
+  }
+  .policy-copy p { margin: 0; max-width: 66ch; font-size: 1.05rem; line-height: 1.62; overflow-wrap: anywhere; }
+  .policy-contact {
+    display: inline-flex;
+    gap: .55rem;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: .65rem;
+    color: #683d22;
+    font-weight: 720;
+    text-underline-offset: .22em;
+  }
+  .policy-contact:focus-visible { outline-color: #683d22; }
+
+  @media (max-width: 700px) {
+    .policy-spread { grid-template-columns: minmax(0, 1fr); }
+    .policy-index { position: static; }
+    .policy-index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
+    .policy-copy section { scroll-margin-block-start: 1rem; }
+  }
+</style>

@@ -1,0 +1,29 @@
+# made by 100x verify mutate
+# command: bun test tests/edition-canvas.test.ts -t 'animation requires'
+# defect: src/lib/edition-motion.ts:47 edit: Allow paused scenes to render.
+# exit: 1
+# digest: 12ecdaa2e22b7204
+FAIL  edition-playback. a planted defect made the check fail at src/lib/edition-motion.ts:47: edit: Allow paused scenes to render. (exit 1)
+bun test v1.4.5 (a7733435c)
+
+tests\edition-canvas.test.ts:
+46 |     { height: 0 },
+47 |     { width: -1 },
+48 |     { width: Infinity },
+49 |     { height: NaN },
+50 |   ]) {
+51 |     expect(shouldAnimateEdition({ ...active, ...override })).toBe(false);
+                                                                  ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: true
+
+      at <anonymous> (<project>\tests\edition-canvas.test.ts:51:62)
+(fail) animation requires a visible, nonempty scene with motion enabled [0.37ms]
+
+ 0 pass
+ 4 filtered out
+ 1 fail
+ 4 expect() calls
+Ran 1 test across 1 file. [24.00ms]

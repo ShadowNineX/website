@@ -27,6 +27,7 @@ export const themeConfig = {
   themes: {
     tails: { label: "Tails", color: "#171936", group: "Year-round" },
     gta6: { label: "GTA6", color: "#24112e", group: "Year-round" },
+    shadow: { label: "Shadow", color: "#10090b", group: "Year-round" },
     spring: { label: "Spring", color: "#183129", group: "Seasons" },
     summer: { label: "Summer", color: "#172f39", group: "Seasons" },
     autumn: { label: "Autumn", color: "#30221d", group: "Seasons" },

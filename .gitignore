@@ -24,6 +24,10 @@ pnpm-debug.log*
 .idea/
 package-lock.json
 
+# Local build scratch and review evidence
+/artifacts/.codex-build/
+/.100x/
+
 # Local design mockups and browser verification artifacts
 .impeccable/build/
 .impeccable/mocks/

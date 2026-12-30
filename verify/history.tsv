@@ -1,0 +1,15 @@
+ts	id	event	commit	hash	note	result
+2026-12-30T09:53:30Z	edition-coverage	add	d6c0385	141629b5f895b8bd	Every registered edition resolves to an authored atmosphere and unknown IDs resolve to Tails.	unchecked
+2026-12-30T09:53:30Z	edition-playback	add	d6c0385	16cc46b42925c2f7	Only visible nonempty scenes with motion enabled can schedule a frame.	unchecked
+2026-12-30T09:53:30Z	edition-depth	add	d6c0385	16cc46b42925c2f7	Pointer and scroll displacement remain within nine horizontal and fifteen vertical pixels.	unchecked
+2026-12-30T09:53:30Z	edition-coverage	run	d6c0385	141629b5f895b8bd	exit 255, 0 s	broken
+2026-12-30T09:53:30Z	edition-playback	run	d6c0385	16cc46b42925c2f7	exit 1, 0 s	broken
+2026-12-30T09:53:30Z	edition-depth	run	d6c0385	16cc46b42925c2f7	exit 1, 0 s	broken
+2026-12-30T09:57:45Z	edition-coverage	run	d6c0385	141629b5f895b8bd	exit 0, 0.3 s	holds
+2026-12-30T09:57:45Z	edition-playback	run	d6c0385	16cc46b42925c2f7	exit 0, 0.3 s	holds
+2026-12-30T09:57:45Z	edition-depth	run	d6c0385	16cc46b42925c2f7	exit 0, 0.3 s	holds
+2026-12-30T09:57:46Z	edition-coverage	mutate	d6c0385	141629b5f895b8bd	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/edition-coverage.txt	killed 1 of 1
+2026-12-30T09:57:48Z	edition-playback	mutate	d6c0385	16cc46b42925c2f7	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/edition-playback.txt	killed 1 of 1
+2026-12-30T09:57:49Z	edition-depth	mutate	d6c0385	16cc46b42925c2f7	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/edition-depth.txt	killed 1 of 1
+2026-12-30T09:59:20Z	edition-depth	mutate	d6c0385	16cc46b42925c2f7	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/edition-depth.txt	killed 1 of 1
+2026-12-30T10:00:02Z	edition-depth	mutate	d6c0385	16cc46b42925c2f7	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/edition-depth.txt	killed 1 of 1

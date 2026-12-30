@@ -1,4 +1,4 @@
-/* Latin variable WOFF2 subsets from Fontsource; original OFL files ship in public/licenses. */
+/* Self-hosted Latin variable faces. Original OFL files ship in public/licenses. */
 @font-face {
   font-family: "Source Sans 3 Local";
   src: url("../assets/fonts/source-sans-3-normal.woff2") format("woff2");
@@ -16,18 +16,26 @@
 }
 
 @font-face {
-  font-family: "Fraunces Local";
-  src: url("../assets/fonts/fraunces-normal.woff2") format("woff2");
+  font-family: "Newsreader Local";
+  src: url("../assets/fonts/newsreader-normal.woff2") format("woff2");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Fraunces Local";
-  src: url("../assets/fonts/fraunces-italic.woff2") format("woff2");
+  font-family: "Newsreader Local";
+  src: url("../assets/fonts/newsreader-italic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque Local";
+  src: url("../assets/fonts/bricolage-grotesque-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -41,10 +49,15 @@
 
 .editorial-site {
   --font-sans: "Source Sans 3 Local", "Segoe UI", system-ui, sans-serif;
-  --font-book: "Fraunces Local", Georgia, serif;
+  --font-book: "Newsreader Local", Georgia, serif;
+  --font-sign: "Bricolage Grotesque Local", "Segoe UI", system-ui, sans-serif;
   --font-display: var(--font-book);
   --font-mono: ui-monospace, monospace;
   font-optical-sizing: auto;
+}
+
+.editorial-site:is([data-theme="tails"], [data-theme="shadow"]) {
+  --font-display: var(--font-sign);
 }
 
 .editorial-site[data-theme="gta6"] {

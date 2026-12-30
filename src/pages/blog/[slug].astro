@@ -40,15 +40,14 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
   }}
   twitter={ogImageUrl ? { card: "summary_large_image", title: post.data.title, description: post.data.description, image: ogImageUrl, imageAlt } : undefined}
 >
-  <article class="reading-page wrap">
+  <article class="reading-page">
     <progress class="reading-progress" aria-label="Article reading progress" max="100" value="0" hidden></progress>
-    <a class="reading-back" href={`${base}/blog`}>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-      Back to notes
-    </a>
-
-    <header class="reading-header">
+    <header class="reading-header wrap">
       <div class="reading-heading">
+        <a class="reading-back" href={`${base}/blog`}>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+          Back to notes
+        </a>
         <h1 transition:name={`blog-title-${post.id}`} transition:animate="initial">{post.data.title}</h1>
         <p class="reading-deck" transition:name={`blog-description-${post.id}`} transition:animate="initial">{post.data.description}</p>
         <div class="reading-meta">
@@ -62,7 +61,7 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
             src={postImage}
             alt={imageAlt}
             widths={[480, 768, 1100, 1536].filter((width) => width <= postImage.width)}
-            sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1152px) calc(100vw - 64px), 1088px"
+            sizes="(max-width: 850px) calc(100vw - 32px), (max-width: 1216px) 57vw, 660px"
             loading="eager"
             fetchpriority="high"
             transition:name={`blog-image-${post.id}`}
@@ -72,13 +71,15 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
       )}
     </header>
 
-    <div class="reading-prose"><Content /></div>
+    <div class="reading-paper reading-body">
+      <div class="reading-prose"><Content /></div>
+    </div>
 
-    <footer class="reading-footer">
+    <footer class="reading-footer wrap">
       {nextPost && (
         <nav class="reading-next" aria-labelledby="reading-next-heading">
           <h2 id="reading-next-heading">Next on the shelf</h2>
-          <a class:list={["reading-next-link", { "reading-next-link--illustrated": nextPost.data.image }]} rel="next" href={`${base}/blog/${nextPost.id}`}>
+          <a class:list={["reading-next-link", { "reading-next-link--illustrated": nextPost.data.image }]} rel="next" href={`${base}/blog/${nextPost.id}`} aria-labelledby="next-note-title">
             {nextPost.data.image && (
               <div class="reading-cover">
                 <Image
@@ -91,7 +92,7 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
               </div>
             )}
             <div class="reading-next-copy">
-              <strong transition:name={`blog-title-${nextPost.id}`} transition:animate="initial">{nextPost.data.title}</strong>
+              <strong id="next-note-title" transition:name={`blog-title-${nextPost.id}`} transition:animate="initial">{nextPost.data.title}</strong>
               <p transition:name={`blog-description-${nextPost.id}`} transition:animate="initial">{nextPost.data.description}</p>
               <div class="reading-meta">
                 <time datetime={nextPost.data.date.toISOString()} transition:name={`blog-date-${nextPost.id}`} transition:animate="initial">

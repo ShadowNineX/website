@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: bun test tests/edition-canvas.test.ts -t 'edition resolves|unknown edition'
+# defect: src/lib/edition-motion.ts:14 edit: Disable the Shadow motion preset.
+# exit: 1
+# digest: 4730ca013714c0d0
+FAIL  edition-coverage. a planted defect made the check fail at src/lib/edition-motion.ts:14: edit: Disable the Shadow motion preset. (exit 1)
+bun test v1.4.5 (a7733435c)
+
+tests\edition-canvas.test.ts:
+15 |   expect(Object.keys(atmospheres).sort()).toEqual(keys);
+16 |   const palettes = new Set<string>();
+17 |   for (const key of keys) {
+18 |     const scene = editionAtmosphere(key);
+19 |     expect(scene).toBe(atmospheres[key as keyof typeof atmospheres]);
+20 |     expect(scene.speed).toBeGreaterThan(0);
+                             ^
+error: expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received: 0
+
+      at <anonymous> (<project>\tests\edition-canvas.test.ts:20:25)
+(fail) each edition resolves its own valid atmosphere [0.61ms]
+(pass) unknown edition names select the Tails atmosphere [0.05ms]
+
+ 1 pass
+ 3 filtered out
+ 1 fail
+ 42 expect() calls
+Ran 2 tests across 1 file. [23.00ms]

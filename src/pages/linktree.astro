@@ -61,80 +61,84 @@ const musicLinks = links.filter((link) => link.widget);
 
 <Layout title="Explore" description={`Project, social, and music links from ${displayName}.`}>
   <div class="link-hub">
-    <div class="hub-landing wrap">
-      <header class="hub-identity">
+    <div class="hub-landing">
+      <header class="hub-identity wrap">
+        <h1>{displayName}</h1>
         <div class="hub-profile">
           <span class="hub-avatar" aria-hidden="true" style={{ "--hub-avatar-image": `url("${githubAvatarUrl}")` }}>SN</span>
           <div>
-            <h1>{displayName}</h1>
-            <p>@{githubUsername}</p>
+            <p class="hub-handle">@{githubUsername}</p>
+            <p class="hub-profile-note">{profileBio}</p>
           </div>
         </div>
-        <p class="hub-profile-note">{profileBio}</p>
       </header>
 
       <WorldPlate class="hub-world-plate" surface="explore" />
-
-      <section class="hub-directory" aria-labelledby="hub-intro">
+    </div>
+    <section class="hub-directory wrap" aria-labelledby="hub-intro">
+      <div class="hub-directory-intro">
         <h2 id="hub-intro">A few good corners of the <em>same sky.</em></h2>
         <p class="hub-intro">Follow the build trail, stop by Friend Rewind, or check what has been playing.</p>
-        <div class="hub-groups">
-          {groups.map((group) => (
-            <div class="hub-group">
-              <h3>{group.title}</h3>
-              <ul class="hub-destinations">
-                {group.links.map((link) => (
-                  <li>
-                    <a class="hub-destination" href={link.href} target="_blank" rel="noopener noreferrer">
-                      <Icon class="hub-destination-icon" name={link.icon} width="22" height="22" aria-hidden="true" />
-                      <span class="hub-destination-copy"><strong>{link.label}</strong><small>{link.description}</small></span>
-                      <Icon class="hub-outward" name="lucide:arrow-up-right" width="18" height="18" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
-
-    <details class="hub-listening wrap">
-      <summary>
-        <span class="hub-listening-label">Stay for the music</span>
-        <span class="hub-listening-action">
-          <span class="hub-listening-open">Open listening shelf</span>
-          <span class="hub-listening-close">Close listening shelf</span>
-        </span>
-      </summary>
-      <div class="hub-players">
-        {musicLinks.map((link) => (
-          <section class="hub-player">
-            <h2>
-              <a class="hub-player-title" href={link.href} target="_blank" rel="noopener noreferrer">
-                <Icon name={link.icon} width="20" height="20" aria-hidden="true" />
-                {link.label}
-                <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" />
-              </a>
-            </h2>
-            <p>{link.description}</p>
-            {link.widget && <a class="hub-widget-link" href={link.href} target="_blank" rel="noopener noreferrer">
-              <img src={link.widget.src} alt={link.widget.alt} width={link.label === "Last.fm" ? 400 : 320} height={link.label === "Last.fm" ? 394 : 445} loading="lazy" decoding="async" class="hub-widget" />
-            </a>}
-          </section>
+      </div>
+      <div class="hub-groups">
+        {groups.map((group) => (
+          <div class="hub-group">
+            <h3>{group.title}</h3>
+            <ul class="hub-destinations">
+              {group.links.map((link) => (
+                <li>
+                  <a class="hub-destination" href={link.href} target="_blank" rel="noopener noreferrer">
+                    <Icon class="hub-destination-icon" name={link.icon} width="22" height="22" aria-hidden="true" />
+                    <span class="hub-destination-copy"><strong>{link.label}</strong><small>{link.description}</small></span>
+                    <Icon class="hub-outward" name="lucide:arrow-up-right" width="18" height="18" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
-    </details>
+    </section>
 
-    <aside class="hub-signoff wrap">
-      <picture class="hub-flying">
-        <source srcset={flyingStill.src} media="(prefers-reduced-motion: reduce)" />
-        <Image src={backgroundAvatar} alt="" width={672} height={240} loading="lazy" />
-      </picture>
-      <div>
-        <p>Kept small on purpose: a project door, a social corner, and a place for music.</p>
-        <a class="hub-home" href={`${base}/`}><Icon name="lucide:arrow-left" width={18} height={18} aria-hidden="true" /> Back home</a>
-      </div>
-    </aside>
+    <div class="hub-evening wrap">
+      <details class="hub-listening">
+        <summary>
+          <span class="hub-listening-label">Stay for the music</span>
+          <span class="hub-listening-action">
+            <span class="hub-listening-open">Open listening shelf</span>
+            <span class="hub-listening-close">Close listening shelf</span>
+            <Icon class="hub-listening-chevron" name="lucide:chevron-down" width="18" height="18" aria-hidden="true" />
+          </span>
+        </summary>
+        <div class="hub-players">
+          {musicLinks.map((link) => (
+            <section class="hub-player">
+              <h2>
+                <a class="hub-player-title" href={link.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name={link.icon} width="20" height="20" aria-hidden="true" />
+                  {link.label}
+                  <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" />
+                </a>
+              </h2>
+              <p>{link.description}</p>
+              {link.widget && <a class="hub-widget-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                <img src={link.widget.src} alt={link.widget.alt} width={link.label === "Last.fm" ? 400 : 320} height={link.label === "Last.fm" ? 394 : 445} loading="lazy" decoding="async" class="hub-widget" />
+              </a>}
+            </section>
+          ))}
+        </div>
+      </details>
+
+      <aside class="hub-signoff">
+        <picture class="hub-flying">
+          <source srcset={flyingStill.src} media="(prefers-reduced-motion: reduce)" />
+          <Image src={backgroundAvatar} alt="" width={672} height={240} loading="lazy" />
+        </picture>
+        <div>
+          <p>Kept small on purpose: a project door, a social corner, and a place for music.</p>
+          <a class="hub-home" href={`${base}/`}><Icon name="lucide:arrow-left" width={18} height={18} aria-hidden="true" /> Back home</a>
+        </div>
+      </aside>
+    </div>
   </div>
 </Layout>

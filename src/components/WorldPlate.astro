@@ -40,7 +40,9 @@ const plateCss = plates.map(({ id, src, focus }) =>
 ---
 <style is:inline set:html={plateCss}></style>
 <figure class:list={["world-plate", className]}>
-  <div class="world-photo" aria-hidden="true"></div>
+  <edition-scene class="world-photo" aria-hidden="true">
+    <canvas></canvas>
+  </edition-scene>
   <figcaption class="world-credit">
     {plates.map(({ id, caption, credit }) => (
       <span class="world-caption" data-edition={id}>
@@ -48,16 +50,45 @@ const plateCss = plates.map(({ id, src, focus }) =>
         <span class="world-caption__credit">{credit}</span>
       </span>
     ))}
+    <button class="world-motion" type="button" hidden>Pause animation</button>
   </figcaption>
 </figure>
+<script>
+  import "@/scripts/edition-canvas";
+</script>
 <style is:global>
   .world-plate { margin: 0; min-width: 0; }
   .world-photo {
+    display: block;
+    position: relative;
+    overflow: hidden;
     background: var(--edition-photo) var(--edition-focus, center) / cover no-repeat, var(--panel-solid);
     min-height: 12rem;
   }
+  .world-photo::before {
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transform: translate3d(var(--plate-x, 0), var(--plate-y, 0), 0) scale(var(--plate-scale, 1));
+    content: "";
+  }
+  .world-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .world-caption { display: none; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; }
-  .world-credit { padding-block: .55rem; color: var(--mist); font-size: .79rem; line-height: 1.45; }
+  .world-credit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--mist); font-size: .79rem; line-height: 1.45; }
   .world-caption__subject { max-width: 100%; color: var(--paper); }
   .world-caption__credit { max-width: 100%; }
+  .world-motion {
+    display: block;
+    min-height: 2.75rem;
+    padding-inline: .25rem;
+    color: var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+  }
+  .world-motion[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .world-photo canvas { visibility: hidden; }
+    .world-motion { display: none; }
+  }
 </style>

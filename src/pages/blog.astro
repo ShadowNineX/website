@@ -30,81 +30,88 @@ const formatDate = (date: Date) =>
   <div class="reading-index wrap">
     <header class="reading-index-heading">
       <h1>Notes made to be <em>left on the bench.</em></h1>
-      <p class="reading-deck">Code, games, music, web experiments, friendship, and the ideas worth writing down before they wander off.</p>
+      <div>
+        <p class="reading-deck">Code, games, music, web experiments, friendship, and the ideas worth writing down before they wander off.</p>
+        {archivePosts.length > 0 && (
+          <a class="reading-archive-jump" href="#archive-heading">
+            Browse the archive
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7" /></svg>
+          </a>
+        )}
+      </div>
     </header>
 
     {featuredPost ? (
-      <>
-        <a class="reading-feature" href={`${base}/blog/${featuredPost.id}`}>
-          {featuredPost.data.image && (
-            <div class="reading-cover">
-              <Image
-                src={featuredPost.data.image}
-                alt={featuredPost.data.imageAlt ?? featuredPost.data.title}
-                widths={[480, 768, 1100].filter((width) => width <= featuredPost.data.image!.width)}
-                sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1152px) calc(100vw - 64px), 1088px"
-                loading="eager"
-                fetchpriority="high"
-                transition:name={`blog-image-${featuredPost.id}`}
-                transition:animate="initial"
-              />
-            </div>
-          )}
-          <div class="reading-feature-copy">
-            <h2 transition:name={`blog-title-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.title}</h2>
-            <p transition:name={`blog-description-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.description}</p>
-            <div class="reading-meta">
-              <time datetime={featuredPost.data.date.toISOString()} transition:name={`blog-date-${featuredPost.id}`} transition:animate="initial">{formatDate(featuredPost.data.date)}</time>
-              <span>@{featuredPost.data.author}</span>
-              <span>Newest note</span>
-            </div>
+      <a class="reading-feature" href={`${base}/blog/${featuredPost.id}`} aria-labelledby="latest-note-title">
+        {featuredPost.data.image && (
+          <div class="reading-cover">
+            <Image
+              src={featuredPost.data.image}
+              alt={featuredPost.data.imageAlt ?? featuredPost.data.title}
+              widths={[480, 768, 1100, 1440].filter((width) => width <= featuredPost.data.image!.width)}
+              sizes="(max-width: 1312px) calc(100vw - clamp(32px, 7vw, 96px)), 1216px"
+              loading="eager"
+              fetchpriority="high"
+              transition:name={`blog-image-${featuredPost.id}`}
+              transition:animate="initial"
+            />
           </div>
+        )}
+        <div class="reading-feature-copy">
+          <h2 id="latest-note-title" transition:name={`blog-title-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.title}</h2>
+          <div class="reading-meta">
+            <time datetime={featuredPost.data.date.toISOString()} transition:name={`blog-date-${featuredPost.id}`} transition:animate="initial">{formatDate(featuredPost.data.date)}</time>
+            <span>@{featuredPost.data.author}</span>
+          </div>
+          <p transition:name={`blog-description-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.description}</p>
           <span class="reading-feature-action">
-            Read this note
+            Read the latest note
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
           </span>
-        </a>
-
-        {archivePosts.length > 0 && (
-          <section class="reading-archive" aria-labelledby="archive-heading">
-            <div class="reading-archive-heading">
-              <h2 id="archive-heading">Archive</h2>
-              <span>{archivePosts.length} earlier notes</span>
-            </div>
-            <ul class="reading-list">
-              {archivePosts.map((post) => (
-                <li>
-                  <a class:list={["reading-list-link", { "reading-list-link--illustrated": post.data.image }]} href={`${base}/blog/${post.id}`}>
-                    {post.data.image && (
-                      <div class="reading-cover">
-                        <Image
-                          src={post.data.image}
-                          alt={post.data.imageAlt ?? post.data.title}
-                          widths={[320, 480, 720].filter((width) => width <= post.data.image!.width)}
-                          sizes="(max-width: 480px) calc(100vw - 32px), 260px"
-                          transition:name={`blog-image-${post.id}`}
-                          transition:animate="initial"
-                        />
-                      </div>
-                    )}
-                    <div class="reading-list-copy">
-                      <h3 transition:name={`blog-title-${post.id}`} transition:animate="initial">{post.data.title}</h3>
-                      <p transition:name={`blog-description-${post.id}`} transition:animate="initial">{post.data.description}</p>
-                      <div class="reading-meta">
-                        <time datetime={post.data.date.toISOString()} transition:name={`blog-date-${post.id}`} transition:animate="initial">{formatDate(post.data.date)}</time>
-                        <span>@{post.data.author}</span>
-                      </div>
-                    </div>
-                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </>
+        </div>
+      </a>
     ) : (
       <p>No notes on the shelf yet.</p>
     )}
   </div>
+
+  {archivePosts.length > 0 && (
+    <div class="reading-paper">
+      <section class="reading-archive wrap" aria-labelledby="archive-heading">
+        <div class="reading-archive-heading">
+          <h2 id="archive-heading">Archive</h2>
+          <span>{archivePosts.length} earlier notes</span>
+        </div>
+        <ul class="reading-list">
+          {archivePosts.map((post, index) => (
+            <li class:list={[{ "reading-list-lead": index < 3 }]}>
+              <a class:list={["reading-list-link", { "reading-list-link--illustrated": post.data.image }]} href={`${base}/blog/${post.id}`} aria-labelledby={`archive-title-${post.id}`}>
+                {post.data.image && (
+                  <div class="reading-cover">
+                    <Image
+                      src={post.data.image}
+                      alt={post.data.imageAlt ?? post.data.title}
+                      widths={[320, 480, 720].filter((width) => width <= post.data.image!.width)}
+                      sizes={index < 3 ? `(max-width: 540px) ${index === 0 ? "calc(100vw - 32px)" : "72px"}, (max-width: 860px) 30vw, 384px` : "(max-width: 540px) 72px, 108px"}
+                      transition:name={`blog-image-${post.id}`}
+                      transition:animate="initial"
+                    />
+                  </div>
+                )}
+                <div class="reading-list-copy">
+                  <h3 id={`archive-title-${post.id}`} transition:name={`blog-title-${post.id}`} transition:animate="initial">{post.data.title}</h3>
+                  <p transition:name={`blog-description-${post.id}`} transition:animate="initial">{post.data.description}</p>
+                  <div class="reading-meta">
+                    <time datetime={post.data.date.toISOString()} transition:name={`blog-date-${post.id}`} transition:animate="initial">{formatDate(post.data.date)}</time>
+                    <span>@{post.data.author}</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )}
 </Layout>

@@ -1,6 +1,6 @@
 ---
 name: ShadowNine
-description: A warm developer field journal with Tails, GTA6 Afterglow, and automatic seasons.
+description: An illustrated workshop journal with changing scenes, an edition gallery, and warm paper for reading.
 colors:
   tails-night: "#101127"
   tails-night-deep: "#0b1022"
@@ -32,9 +32,12 @@ typography:
     fontFamily: "Source Sans 3 Local, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
   display:
-    fontFamily: "Fraunces Local, Georgia, serif"
+    fontFamily: "Newsreader Local, Georgia, serif"
     fontWeight: 650
     lineHeight: 1
+  signs:
+    fontFamily: "Bricolage Grotesque Local, Segoe UI, system-ui, sans-serif"
+    fontWeight: 700
   gta6-display:
     fontFamily: "Bodoni Moda Local, Georgia, serif"
     fontSize: "clamp(3.4rem, 5.6vw, 6rem)"
@@ -63,9 +66,9 @@ components:
 
 ## Overview
 
-ShadowNine is a developer journal with sixteen editions. Home presents projects, writing, and the person behind both. Explore is a compact directory, while the Notes index and articles behave like parts of the same publication.
+ShadowNine is an illustrated developer journal with seventeen editions. Home opens on one large workshop scene and turns into a spread for writing, projects, and the person behind them. Explore gives the directory and music room their own illustrated welcome. Notes uses paper, ink, and cover art as its reading surface.
 
-Tails is an illustrated restoration manual, GTA6 Afterglow an Ocean Drive night guide, and Christmas a candlelit facing-page spread. Each seasonal edition has its own illustrated scene, crop, and composition rather than a palette swap. Dates and layouts never conceal or change route content. Auto resolves the visitor's local date before paint, shows the active edition in the selector, and respects a saved manual choice. The Yi tribute remains unmanaged.
+Tails borrows the lettering of workshop signs, GTA6 Afterglow draws on Ocean Drive at dusk, Shadow looks out from a black hangar into red rain, and Christmas takes its colors from a candlelit window. Each edition has its own artwork, palette and motion cues. Auto resolves the visitor's local date before paint. The preview in the edition picker follows the active scene, and a named edition overrides Auto until the visitor switches back. Yi retains its standalone theme behavior.
 
 ## Colors
 
@@ -87,15 +90,19 @@ Tails values live in `src/styles/global.css`; GTA6 and Christmas override the sa
 
 ## Typography
 
-Source Sans 3 is the body and controls face. Fraunces sets the blog and most editions; on the Tails cover, its softer cut makes the title feel printed rather than technical. Bodoni Moda is reserved for Ocean Drive display type outside the blog. Keep body and navigation comfortably readable at 320px. Managed pages serve the font files themselves; Yi retains its own typography.
+Newsreader gives the journal and seasonal titles their printed voice. Bricolage Grotesque gives the Tails edition and masthead the weight and irregular curves of workshop signage. Source Sans 3 carries the body and controls. Bodoni Moda is reserved for Ocean Drive display type outside the blog. Keep body and navigation comfortably readable at 320px. Managed pages serve their own font files. Yi keeps its own typography.
 
 ## Layout
 
-- **Home:** Theme-specific desktop grids change the relationship between the introduction, artwork, and featured note. Below the fold, projects and journal entries stay easy to scan. Use a sensible single-column reading order on narrow screens.
-- **Explore:** Keep every destination a real link in a grouped directory. Rearrange the identity, photograph, and directory for the edition without changing keyboard order. Music previews use a native disclosure; the original GIF sign-off has a reduced-motion still.
-- **Notes:** Repeat the archive's lead image and typography on the article cover. Center the body column, not the lines of prose. The reading bar tracks the article body alone. Continue with the next older note as a facing cover; no scroll takeover.
-- **Images:** Keep text outside the illustration and describe the active scene below it. Use the site’s existing character art as the reference: real character silhouettes, one grounded light source, and intentional crops, never documentary stand-ins. Put new edition artwork and its captions in `public/editions/` and `src/config/editions.ts`.
+- **Home:** Let the large edition artwork set the mood. The cover copy sits over a deep, opaque wash on wide screens and above the image on portrait phones. Follow with an illustrated paper spread for the latest note, a two-column ruled project index, and the bench log and companion.
+- **Explore:** Open with a typographic masthead and an asymmetrical edition plate. Keep destinations in a ruled directory, then give music and the flying postcard a separate spread. Music still uses a native disclosure and the original GIF has a reduced-motion still.
+- **Notes:** Give the latest note a cinematic cover and anchor the archive in warm paper. Use an illustrated three-story lead with a compact catalogue below. Articles pair a title and illustration on the cover, then let the prose read flush left. The reading bar tracks the article body and an older note closes the page.
+- **Images:** Describe the active scene below the artwork and keep controls on stable surfaces. Use intentional crops and a grounded light source. Edition images and their captions live in `public/editions/` and `src/config/editions.ts`. The masthead gallery uses a small sprite derived from the same artwork.
 
 ## Interaction and material
+
+The masthead pairs three navigational tabs with an illustrated edition popover. Group the choices by calendar behavior and mark the selection in text and color. The native selector is the fallback where the popover API is unavailable.
+
+Home, Explore, and the 404 scene layer canvas effects and subtle parallax over the local illustrations. Use cues from the scene, such as drifting snow at the winter window or light on the summer lake. A visible pause control stops both layers. The scene is static with reduced motion or JavaScript disabled. Stop drawing when the scene leaves the viewport or the tab is hidden.
 
 Use trim rules, type, and whitespace to organize the page. Avoid generic glass panels, glows, overlaid UI, and fake dashboard elements. Keep navigation and the theme selector quiet and predictable. Controls retain native keyboard behavior, clear focus indicators, and visible labels. Each edition uses the same semantic color roles regardless of its palette.

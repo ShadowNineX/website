@@ -1,25 +1,124 @@
 ---
 import { themeConfig } from "@/config/themes";
+import { Icon } from "astro-iconify";
 
-const themes = Object.entries(themeConfig.themes);
+const columns = 4;
+const entries = Object.entries(themeConfig.themes);
+const rows = Math.ceil(entries.length / columns);
+const themes = entries.map(([id, theme], index) => ({
+  ...theme,
+  id,
+  position: `${(index % columns) * 100 / (columns - 1)}% ${Math.floor(index / columns) * 100 / (rows - 1)}%`,
+}));
 const groups = ["Year-round", "Seasons", "Holidays"] as const;
 ---
 
-<label class="theme-switcher">
+<edition-picker style={{ "--scene-sprite-size": `${columns * 100}% ${rows * 100}%` }}>
+<label class="theme-switcher edition-native">
   <span>Theme</span>
   <select class="theme-select" data-theme-select disabled>
     <option value={themeConfig.defaultTheme} data-theme-auto-label selected>Auto</option>
     {
       groups.map((group) => (
         <optgroup label={group}>
-          {themes.filter(([, theme]) => theme.group === group).map(([value, theme]) => (
-            <option value={value}>{theme.label}</option>
+          {themes.filter((theme) => theme.group === group).map((theme) => (
+            <option value={theme.id}>{theme.label}</option>
           ))}
         </optgroup>
       ))
     }
   </select>
 </label>
+<button class="edition-trigger" type="button" popovertarget="edition-options" hidden>
+  <span class="edition-swatch" aria-hidden="true"></span>
+  <span class="edition-trigger-copy"><span>Edition</span><strong data-edition-label>Auto</strong></span>
+  <Icon name="lucide:chevrons-up-down" width="15" height="15" aria-hidden="true" />
+</button>
+<section class="edition-picker-panel" id="edition-options" popover aria-labelledby="edition-options-title">
+  <header class="edition-picker-heading">
+    <h2 id="edition-options-title">Choose a scene</h2>
+    <button class="edition-picker-close" type="button" popovertarget="edition-options" popovertargetaction="hide" aria-label="Close editions">
+      <Icon name="lucide:x" width="20" height="20" aria-hidden="true" />
+    </button>
+  </header>
+  <button class="edition-auto" type="button" data-choice="auto" aria-pressed="false">
+    <Icon name="lucide:calendar-days" width="20" height="20" aria-hidden="true" />
+    <span><strong>Auto</strong><small>Follows your local calendar</small></span>
+  </button>
+  {groups.map((group) => (
+    <section class="edition-picker-group" aria-label={group}>
+      <h3>{group}</h3>
+      <div class="edition-picker-grid">
+        {themes.filter((theme) => theme.group === group).map((theme) => (
+          <button type="button" class="edition-choice" data-choice={theme.id} aria-pressed="false" style={{ "--scene-position": theme.position }}>
+            <span class="edition-swatch" aria-hidden="true"></span>
+            <span>{theme.label}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  ))}
+</section>
 <span class="sr-only" data-theme-auto-status role="status" aria-atomic="true"></span>
 
 <noscript><span class="theme-switcher__noscript">Automatic and manual theme selection need JavaScript.</span></noscript>
+</edition-picker>
+
+<script>
+  class EditionPicker extends HTMLElement {
+    #observer?: MutationObserver;
+    #click?: (event: Event) => void;
+    #focusout?: (event: FocusEvent) => void;
+    #resetScroll?: () => void;
+
+    connectedCallback() {
+      const select = this.querySelector("select");
+      const trigger = this.querySelector<HTMLButtonElement>(".edition-trigger");
+      const label = this.querySelector("[data-edition-label]");
+      const panel = this.querySelector<HTMLElement>("[popover]");
+      if (!select || !trigger || !label || !panel?.showPopover) return;
+
+      const choices = [...this.querySelectorAll<HTMLButtonElement>("[data-choice]")];
+      const root = document.documentElement;
+      const sync = () => {
+        label.textContent = select.selectedOptions[0]?.label ?? "Auto";
+        const scene = choices.find((choice) => choice.dataset.choice === root.dataset.theme);
+        trigger.style.setProperty("--scene-position", scene?.style.getPropertyValue("--scene-position") ?? "");
+        for (const choice of choices) choice.setAttribute("aria-pressed", String(choice.dataset.choice === select.value));
+      };
+
+      this.#click = (event) => {
+        if (!(event.target instanceof Element)) return;
+        const choice = event.target.closest<HTMLButtonElement>("[data-choice]");
+        if (!choice?.dataset.choice) return;
+        select.value = choice.dataset.choice;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        panel.hidePopover();
+        trigger.focus();
+      };
+      this.#focusout = (event) => {
+        if (event.relatedTarget instanceof Node && this.contains(event.relatedTarget)) return;
+        if (panel.matches(":popover-open")) panel.hidePopover();
+      };
+      this.#resetScroll = () => {
+        if (panel.matches(":popover-open")) panel.scrollTop = 0;
+      };
+      this.#observer = new MutationObserver(sync);
+      this.#observer.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-theme-preference"] });
+      this.addEventListener("click", this.#click);
+      this.addEventListener("focusout", this.#focusout);
+      panel.addEventListener("toggle", this.#resetScroll);
+      sync();
+      trigger.hidden = false;
+      this.setAttribute("data-enhanced", "");
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+      if (this.#click) this.removeEventListener("click", this.#click);
+      if (this.#focusout) this.removeEventListener("focusout", this.#focusout);
+      if (this.#resetScroll) this.querySelector("[popover]")?.removeEventListener("toggle", this.#resetScroll);
+    }
+  }
+  if (!customElements.get("edition-picker")) customElements.define("edition-picker", EditionPicker);
+</script>

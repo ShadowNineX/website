@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Icon } from "astro-iconify";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import WorldPlate from "@/components/WorldPlate.astro";
@@ -127,6 +128,10 @@ const projects = githubRepos
     language: repo.language ?? "Code",
     meta: projectMeta[repo.name] ?? `${repo.stargazers_count} ${repo.stargazers_count === 1 ? "star" : "stars"}`,
   }));
+const featuredProjects = projects.length > 0 ? projects : [
+  { name: "MCP-UAsset-Toolkit", language: "Unreal Engine", description: projectDescription["MCP-UAsset-Toolkit"] },
+  { name: "ToSteamArtwork", language: "TypeScript", description: projectDescription.ToSteamArtwork },
+].map((project) => ({ ...project, href: `${githubProfileUrl}/${project.name}`, meta: "" }));
 const stackGroups = [
   { title: "Languages", items: ["TypeScript", "C#", "C++", "Kotlin", "Go", "Lua", "Python"] },
   { title: "Frontend", items: ["Astro", "Vue", "Tailwind CSS", "shadcn-vue", "Vite"] },
@@ -144,66 +149,60 @@ const stackGroups = [
         <h1>{editionEntries.map(([id, art]) => <span class="edition-title" data-edition={id}>{art.title}</span>)}</h1>
         <p>I'm ShadowNine, a developer making tools, modding games and building little corners of the web.</p>
         <nav class="edition-actions" aria-label="Start exploring">
-          <a href="#builds">Browse the builds</a>
-          <a href={`${base}/blog`}>Read the notes</a>
+          <a href="#builds">Browse the builds <Icon name="lucide:arrow-down" width="17" height="17" aria-hidden="true" /></a>
+          <a href={`${base}/blog`}>Read the notes <Icon name="lucide:arrow-right" width="17" height="17" aria-hidden="true" /></a>
         </nav>
       </header>
       <WorldPlate class="edition-hero-plate" surface="home" />
-      {latestBlogPost && (
-        <a class="edition-front-note" href={`${base}/blog/${latestBlogPost.id}`}>
-          <span>Latest note</span>
-          <strong>{latestBlogPost.data.title}</strong>
-          <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
-        </a>
-      )}
     </div>
 
     <div class="edition-content">
-      <div class="edition-work">
-        <section id="builds" aria-labelledby="builds-title">
+      {latestBlogPost && (
+        <section id="field-notes" class="edition-reading" aria-labelledby="field-notes-title">
           <div class="edition-section-heading">
-            <h2 id="builds-title">Built things</h2>
-            <a href={`${githubProfileUrl}?tab=repositories`}>All repositories</a>
+            <h2 id="field-notes-title">Field notes</h2>
+            <a href={`${base}/blog`}>Full archive <Icon name="lucide:arrow-right" width="17" height="17" aria-hidden="true" /></a>
           </div>
-          {projects.length ? (
-            <ul class="edition-projects">
-              {projects.map(({ name, description, href, language, meta }) => (
-                <li><a href={href} target="_blank" rel="noopener noreferrer">
-                  <div><strong>{name}</strong><p>{description}</p></div>
-                  <span>{language}<small>{meta}</small></span>
-                </a></li>
+          <article class="edition-feature">
+            {latestBlogPost.data.image && (
+              <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""} widths={[360, 640, 960]} sizes="(max-width: 700px) 94vw, 52vw" loading="lazy"
+                transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
+            )}
+            <div class="edition-feature-copy">
+              <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
+              <h3><a href={`${base}/blog/${latestBlogPost.id}`}>{latestBlogPost.data.title}</a></h3>
+              <p>{latestBlogPost.data.description}</p>
+              <a class="edition-read" href={`${base}/blog/${latestBlogPost.id}`} aria-label={`Read ${latestBlogPost.data.title}`}>Read the note <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" /></a>
+            </div>
+          </article>
+          {recentPosts.length > 0 && (
+            <ul class="edition-recent">
+              {recentPosts.map(({ id, data }) => (
+                <li><a href={`${base}/blog/${id}`}><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time><Icon name="lucide:arrow-right" width="17" height="17" aria-hidden="true" /></a></li>
               ))}
             </ul>
-          ) : <p>The live project index is unavailable here. <a href={`${githubProfileUrl}?tab=repositories`}>Browse the repositories on GitHub.</a></p>}
+          )}
         </section>
+      )}
 
-        {latestBlogPost && (
-          <section id="field-notes" aria-labelledby="field-notes-title">
-            <div class="edition-section-heading">
-              <h2 id="field-notes-title">Field notes</h2>
-              <a href={`${base}/blog`}>Full archive</a>
-            </div>
-            <article class="edition-feature">
-              {latestBlogPost.data.image && (
-                <Image src={latestBlogPost.data.image} alt={latestBlogPost.data.imageAlt ?? ""} widths={[360, 640, 960]} sizes="(max-width: 700px) 90vw, 360px" loading="lazy"
-                  transition:name={`blog-image-${latestBlogPost.id}`} transition:animate="initial" />
-              )}
-              <div>
-                <time datetime={latestBlogPost.data.date.toISOString()}>{formatBlogDate(latestBlogPost.data.date)}</time>
-                <h3><a href={`${base}/blog/${latestBlogPost.id}`}>{latestBlogPost.data.title}</a></h3>
-                <p>{latestBlogPost.data.description}</p>
-              </div>
-            </article>
-            {recentPosts.length > 0 && (
-              <ul class="edition-recent">
-                {recentPosts.map(({ id, data }) => (
-                  <li><a href={`${base}/blog/${id}`}><strong>{data.title}</strong><time datetime={data.date.toISOString()}>{formatBlogDate(data.date)}</time></a></li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
+      <section id="builds" aria-labelledby="builds-title">
+        <div class="edition-section-heading">
+          <h2 id="builds-title">Built things</h2>
+          <a href={`${githubProfileUrl}?tab=repositories`}>All repositories <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" /></a>
+        </div>
+        <ul class="edition-projects">
+          {featuredProjects.map(({ name, description, href, language, meta }) => (
+            <li><a href={href} target="_blank" rel="noopener noreferrer">
+              <strong>{name}</strong>
+              <span>{language}{meta && <small>{meta}</small>}</span>
+              <Icon name="lucide:arrow-up-right" width="17" height="17" aria-hidden="true" />
+              <p>{description}</p>
+            </a></li>
+          ))}
+        </ul>
+      </section>
 
+      <div class="edition-work">
         <section id="bench-log" aria-labelledby="bench-log-title">
           <div class="edition-section-heading"><h2 id="bench-log-title">Bench log</h2></div>
           <dl class="edition-focus">
