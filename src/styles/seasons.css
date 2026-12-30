@@ -199,24 +199,57 @@
   caret-color: var(--solar);
 }
 
-:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) body {
-  background: linear-gradient(160deg, var(--night), var(--night-deep) 46rem);
+/* Each illustration is one cell of the four-by-four sheet, read in rows. */
+:root[data-theme="spring"] { --prop: 0 0; --cloth: #476944; --pen:#285735; --light: linear-gradient(110deg,#ffdae129,transparent 58%); }
+:root[data-theme="summer"] { --prop: 33.333% 0; --cloth:#13757c; --pen:#0e5969; --light: linear-gradient(130deg,#ffdc712b,transparent 63%); }
+:root[data-theme="autumn"] { --prop: 66.667% 0; --cloth:#813e1a; --pen:#823d13; --tab:#4f5831; --stock:#fff1cf; }
+:root[data-theme="winter"] { --prop: 100% 0; --cloth:#29596a; --pen:#194f60; --light: linear-gradient(125deg,#2c476a48,transparent 48%,#17254847); }
+:root[data-theme="valentine"] { --prop: 0 33.333%; --cloth:#953454; --pen:#82334f; --stock:#fff0ef; }
+:root[data-theme="lunar-new-year"] { --prop: 33.333% 33.333%; --cloth:#8f2429; --pen:#861b18; --tab:#754a25; --tape:#deab45b0; }
+:root[data-theme="easter"] { --prop: 66.667% 33.333%; --cloth:#62683b; --pen:#4c5822; --tab:#77476e; --tape:#ddb5caac; }
+:root[data-theme="halloween"] { --prop: 100% 33.333%; --cloth:#46274c; --pen:#662770; --light:linear-gradient(90deg,#25053b66,#59201626); }
+:root[data-theme="hanukkah"] { --prop: 0 66.667%; --cloth:#264f8b; --pen:#1e4279; --tab:#695322; --light:linear-gradient(135deg,#10285c50,transparent); }
+:root[data-theme="christmas"] { --prop: 33.333% 66.667%; --cloth:#154630; --pen:#17533d; --tab:#912623; --tape:#cfa667ab; }
+:root[data-theme="new-year"] { --prop: 66.667% 66.667%; --cloth:#44416b; --pen:#383462; --light:linear-gradient(180deg,#27124270,transparent); }
+:root[data-theme="diwali"] { --prop: 100% 66.667%; --cloth:#773053; --pen:#73384f; --light:radial-gradient(at right top,#ff8e2844,transparent 60%); }
+:root[data-theme="eid-al-fitr"] { --prop: 0 100%; --cloth:#205343; --pen:#205343; --tape:#96c1af90; }
+:root[data-theme="eid-al-adha"] { --prop: 33.333% 100%; --cloth:#284160; --pen:#1f405a; --tab:#75532c; }
+:root[data-theme="gta6"] {
+  --prop: 66.667% 100%; --cloth:#7e2557; --tab:#196065; --pen:#86255d;
+  --stock:#fff0f4; --tape:#e598ac99;
+  --light:linear-gradient(135deg,#59105977,#fc447927 43%,#ff7b206b);
 }
-
-:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .sky-map {
-  display: none;
+:root[data-theme="shadow"] {
+  --prop: 100% 100%; --book-scheme: dark; --stock:#20191a; --ink:#fff5ee; --faded:#d9bdbb;
+  --pen:#ff8078; --rule:#fbb8a746; --rubric:#ffa492; --cloth:#8f141f; --tab:#42171a;
+  --desk-filter: grayscale(1) sepia(1) saturate(6) hue-rotate(315deg) brightness(.53);
+  --tape:#bb2026b0;
 }
-
-:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .site-header {
-  background: var(--night);
+:root[data-theme="tails"] { --cloth:#165953; --pen:#115652; --light:radial-gradient(at left top,#ffb90022,transparent 65%); }
+.editorial-site .keepsake {
+  position: absolute;
+  z-index: 1;
+  cursor: zoom-in;
+  transition: scale .2s ease-out;
+  width: clamp(5rem, 11vw, 11rem);
+  aspect-ratio: 1;
+  right: max(-8.6rem, -8.4vw);
+  top: 3rem;
+  background: url("../assets/journal/keepsakes.webp") var(--prop) / 400% auto no-repeat;
+  filter: drop-shadow(2px 6px 4px #260d0880);
 }
-
-:root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) .site-footer {
-  background: var(--night-deep);
+.keepsake:enabled:hover, .keepsake:focus-visible { scale: 1.075; }
+.keepsake:disabled { cursor: auto; }
+[data-theme="tails"] .keepsake { background: url("../assets/journal/biplane.webp") center / contain no-repeat; }
+@media (max-width: 1340px) {
+  .editorial-site .keepsake { width: 7rem; right: max(-5.3rem, -5.8vw); }
 }
-
-@media (max-width: 520px) {
-  :root[data-theme]:not([data-theme="tails"], [data-theme="gta6"], [data-theme="christmas"]) :is(.journal-plate, .hub-artwork) {
-    background-position: 70% center;
-  }
+@media (max-width: 1150px) {
+  .editorial-site .keepsake { width: 4.2rem; right: -2rem; top: -.82rem; }
+}
+@media (max-width: 840px) {
+  .editorial-site .keepsake { width: 3.4rem; right: -1.4rem; top: -.7rem; }
+}
+@media (max-width: 480px) {
+  .editorial-site .keepsake { width: 2.75rem; top: -.5rem; right: -.75rem; }
 }

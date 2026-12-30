@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-iconify";
 import Layout from "@/layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
@@ -11,10 +12,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const blogDescription = "Project notes, workshop letters, and small field reports from ShadowNine and Tails.";
 const blogOgImageOrigin = import.meta.env.DEV ? Astro.url.origin : (Astro.site?.origin ?? Astro.url.origin);
 const blogOgImageUrl = new URL(`${base}/og/blog.png`, blogOgImageOrigin).href;
-const featuredPost = posts[0];
-const archivePosts = posts.slice(1);
 const formatDate = (date: Date) =>
-  date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  date.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" });
 ---
 
 <Layout
@@ -27,91 +26,92 @@ const formatDate = (date: Date) =>
   }}
   twitter={{ card: "summary_large_image", title: "Notes", description: blogDescription, image: blogOgImageUrl, imageAlt: "ShadowNine notes shelf images" }}
 >
-  <div class="reading-index wrap">
-    <header class="reading-index-heading">
-      <h1>Notes made to be <em>left on the bench.</em></h1>
-      <div>
-        <p class="reading-deck">Code, games, music, web experiments, friendship, and the ideas worth writing down before they wander off.</p>
-        {archivePosts.length > 0 && (
-          <a class="reading-archive-jump" href="#archive-heading">
-            Browse the archive
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7" /></svg>
-          </a>
-        )}
-      </div>
+  <note-index class="archive">
+    <header class="archive-header">
+      <h1 class="pen-title" id="archive-heading">Field notes</h1>
+      <search hidden>
+        <label>
+          <Icon name="lucide:search" width="19" height="19" aria-hidden="true" />
+          <input type="search" placeholder="Search notes" aria-label="Search notes by title, description or author" autocomplete="off" />
+        </label>
+      </search>
     </header>
-
-    {featuredPost ? (
-      <a class="reading-feature" href={`${base}/blog/${featuredPost.id}`} aria-labelledby="latest-note-title">
-        {featuredPost.data.image && (
-          <div class="reading-cover">
-            <Image
-              src={featuredPost.data.image}
-              alt={featuredPost.data.imageAlt ?? featuredPost.data.title}
-              widths={[480, 768, 1100, 1440].filter((width) => width <= featuredPost.data.image!.width)}
-              sizes="(max-width: 1312px) calc(100vw - clamp(32px, 7vw, 96px)), 1216px"
-              loading="eager"
-              fetchpriority="high"
-              transition:name={`blog-image-${featuredPost.id}`}
-              transition:animate="initial"
-            />
-          </div>
-        )}
-        <div class="reading-feature-copy">
-          <h2 id="latest-note-title" transition:name={`blog-title-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.title}</h2>
-          <div class="reading-meta">
-            <time datetime={featuredPost.data.date.toISOString()} transition:name={`blog-date-${featuredPost.id}`} transition:animate="initial">{formatDate(featuredPost.data.date)}</time>
-            <span>@{featuredPost.data.author}</span>
-          </div>
-          <p transition:name={`blog-description-${featuredPost.id}`} transition:animate="initial">{featuredPost.data.description}</p>
-          <span class="reading-feature-action">
-            Read the latest note
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-          </span>
-        </div>
-      </a>
-    ) : (
-      <p>No notes on the shelf yet.</p>
-    )}
-  </div>
-
-  {archivePosts.length > 0 && (
-    <div class="reading-paper">
-      <section class="reading-archive wrap" aria-labelledby="archive-heading">
-        <div class="reading-archive-heading">
-          <h2 id="archive-heading">Archive</h2>
-          <span>{archivePosts.length} earlier notes</span>
-        </div>
-        <ul class="reading-list">
-          {archivePosts.map((post, index) => (
-            <li class:list={[{ "reading-list-lead": index < 3 }]}>
-              <a class:list={["reading-list-link", { "reading-list-link--illustrated": post.data.image }]} href={`${base}/blog/${post.id}`} aria-labelledby={`archive-title-${post.id}`}>
-                {post.data.image && (
-                  <div class="reading-cover">
-                    <Image
-                      src={post.data.image}
-                      alt={post.data.imageAlt ?? post.data.title}
-                      widths={[320, 480, 720].filter((width) => width <= post.data.image!.width)}
-                      sizes={index < 3 ? `(max-width: 540px) ${index === 0 ? "calc(100vw - 32px)" : "72px"}, (max-width: 860px) 30vw, 384px` : "(max-width: 540px) 72px, 108px"}
-                      transition:name={`blog-image-${post.id}`}
-                      transition:animate="initial"
-                    />
-                  </div>
-                )}
-                <div class="reading-list-copy">
-                  <h3 id={`archive-title-${post.id}`} transition:name={`blog-title-${post.id}`} transition:animate="initial">{post.data.title}</h3>
-                  <p transition:name={`blog-description-${post.id}`} transition:animate="initial">{post.data.description}</p>
-                  <div class="reading-meta">
-                    <time datetime={post.data.date.toISOString()} transition:name={`blog-date-${post.id}`} transition:animate="initial">{formatDate(post.data.date)}</time>
-                    <span>@{post.data.author}</span>
-                  </div>
-                </div>
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  )}
+    <aside class="archive-tools" hidden>
+      <span role="status" aria-atomic="true"></span>
+      <button type="button" class="ink-link" data-clear hidden>Clear search</button>
+      <button type="button" class="ink-link" data-random>
+        <Icon name="lucide:shuffle" width="17" height="17" aria-hidden="true" /> Surprise me
+      </button>
+    </aside>
+    <ol class="archive-entries">
+      {posts.map(({id, data}, index) => (
+        <li>
+          <a href={`${base}/blog/${id}`} aria-labelledby={`note-${id}`}>
+            <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+            {data.image && <Image src={data.image} alt={data.imageAlt ?? data.title}
+              widths={[160, 300, 460]} sizes="(max-width: 600px) 25vw, 148px"
+              loading={index < 4 ? "eager" : "lazy"}
+              transition:name={`blog-image-${id}`} transition:animate="initial" />}
+            <div class="archive-copy">
+              <h2 id={`note-${id}`} transition:name={`blog-title-${id}`} transition:animate="initial">{data.title}</h2>
+              <p>{data.description}</p>
+              <span>@{data.author}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="archive-empty" hidden={posts.length > 0}>{posts.length ? "No notes match this search. Try another word or clear the search." : "No notes on the shelf yet."}</p>
+  </note-index>
 </Layout>
+
+<script>
+  import { matchesNote } from "@/lib/note-search";
+
+  class NoteIndex extends HTMLElement {
+    #listeners?: AbortController;
+    connectedCallback() {
+      const field = this.querySelector("input");
+      const clear = this.querySelector<HTMLButtonElement>("[data-clear]");
+      const random = this.querySelector<HTMLButtonElement>("[data-random]");
+      const count = this.querySelector<HTMLElement>('[role="status"]');
+      const empty = this.querySelector<HTMLElement>(".archive-empty");
+      const entries = Array.from(this.querySelectorAll("li"), row => ({
+        row, text: row.textContent ?? "",
+      }));
+      if (!entries.length || !field || !clear || !count || !random || !empty) return;
+      this.querySelectorAll("search, aside").forEach(el => el.removeAttribute("hidden"));
+      const previous = new URL(location.href).searchParams.get("q") ?? "";
+      field.value = previous;
+      const update = () => {
+        let total = 0;
+        for (const { row, text } of entries) {
+          row.hidden = !matchesNote(text, field.value);
+          if (!row.hidden) total++;
+        }
+        count.textContent = total + (total === 1 ? " note" : " notes");
+        empty.hidden = total !== 0;
+        clear.hidden = !field.value;
+        random.hidden = total < 2;
+      };
+      this.#listeners = new AbortController();
+      const options = { signal: this.#listeners.signal };
+      const save = () => {
+        const url = new URL(location.href);
+        if (field.value) url.searchParams.set("q", field.value);
+        else url.searchParams.delete("q");
+        history.replaceState(history.state, "", url);
+        update();
+      };
+      field.addEventListener("input", save, options);
+      clear.addEventListener("click", () => { field.value = ""; save(); field.focus(); }, options);
+      random.addEventListener("click", () => {
+        const shown = entries.filter(({ row }) => !row.hidden);
+        shown[Math.floor(Math.random() * shown.length)]?.row.querySelector("a")?.click();
+      }, options);
+      update();
+    }
+    disconnectedCallback() { this.#listeners?.abort(); }
+  }
+  if (!customElements.get("note-index")) customElements.define("note-index", NoteIndex);
+</script>

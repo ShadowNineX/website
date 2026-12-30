@@ -1,108 +1,69 @@
 ---
 name: ShadowNine
-description: An illustrated workshop journal with changing scenes, an edition gallery, and warm paper for reading.
+description: A ring-bound field journal on Alex’s workshop desk.
 colors:
-  tails-night: "#101127"
-  tails-night-deep: "#0b1022"
-  tails-panel-solid: "#1b1d3e"
-  tails-paper: "#fffaf0"
-  tails-mist: "#c7c4d9"
-  tails-cyan: "#71e7ec"
-  tails-cyan-deep: "#1aa8b7"
-  tails-violet: "#a78bfa"
-  tails-magenta: "#f083c8"
-  tails-solar: "#ffd166"
-  tails-coral: "#ff8f70"
-  tails-green: "#78e0ae"
-  gta6-night: "#24112e"
-  gta6-night-deep: "#1b0d25"
-  gta6-panel: "#351a3e"
-  gta6-panel-soft: "#49244e"
-  gta6-paper: "#fff5e9"
-  gta6-mist: "#e3cde4"
-  gta6-cyan: "#9de6e2"
-  gta6-cyan-deep: "#32bcb2"
-  gta6-violet: "#c29be7"
-  gta6-magenta: "#ff80bc"
-  gta6-solar: "#ffd18b"
-  gta6-coral: "#ffad91"
-  gta6-green: "#99e1b7"
+  stock: "#fffcf4"
+  ink: "#30261f"
+  faded: "#695443"
+  pen: "#135652"
+  rubric: "#984020"
+  cloth: "#235954"
+  brass: "#c38743"
+  wood: "#382317"
+  shadow-stock: "#20191a"
+  shadow-pen: "#ff8078"
 typography:
   body:
     fontFamily: "Source Sans 3 Local, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
+    lineHeight: 1.6
   display:
     fontFamily: "Newsreader Local, Georgia, serif"
     fontWeight: 650
-    lineHeight: 1
+  hand:
+    fontFamily: "Caveat Local, cursive"
+    fontWeight: 700
+    lineHeight: 1.07
+  brand:
+    fontFamily: "Yellowtail Local, cursive"
+    fontWeight: 400
   signs:
     fontFamily: "Bricolage Grotesque Local, Segoe UI, system-ui, sans-serif"
     fontWeight: 700
-  gta6-display:
-    fontFamily: "Bodoni Moda Local, Georgia, serif"
-    fontSize: "clamp(3.4rem, 5.6vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-  mono:
-    fontFamily: "ui-monospace, monospace"
 rounded:
-  control: "0.85rem"
-  panel: "1.5rem"
-  pill: "999px"
+  tab: "0.58rem"
 spacing:
-  control: "0.5rem 0.65rem"
+  gutter: "clamp(2.5rem, 3.5vw, 3.4rem)"
 components:
-  button-primary:
-    backgroundColor: "{colors.tails-cyan}"
-    textColor: "{colors.tails-night}"
-    rounded: "{rounded.control}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.tails-paper}"
-    rounded: "{rounded.control}"
+  tab:
+    backgroundColor: "{colors.cloth}"
+    textColor: "{colors.stock}"
+    rounded: "{rounded.tab}"
+  link:
+    textColor: "{colors.pen}"
 ---
 
-# Design System: ShadowNine
+# ShadowNine’s workshop journal
 
-## Overview
+Alex’s projects face the latest writing in a ring-bound journal. The desk holds the goggles, tools and tea. An object at the corner of the page opens the current illustration.
 
-ShadowNine is an illustrated developer journal with seventeen editions. Home opens on one large workshop scene and turns into a spread for writing, projects, and the person behind them. Explore gives the directory and music room their own illustrated welcome. Notes uses paper, ink, and cover art as its reading surface.
+## Composition
 
-Tails borrows the lettering of workshop signs, GTA6 Afterglow draws on Ocean Drive at dusk, Shadow looks out from a black hangar into red rain, and Christmas takes its colors from a candlelit window. Each edition has its own artwork, palette and motion cues. Auto resolves the visitor's local date before paint. The preview in the edition picker follows the active scene, and a named edition overrides Auto until the visitor switches back. Yi retains its standalone theme behavior.
+- Home puts a small greeting, Tails and working project links on the left. The latest story, two recent entries and a letter from Tails occupy the right page. Use the actual covers, dates and titles.
+- Notes starts at the archive. Give dates their own margin, keep each entry a single link, and put the search and random pick close to the list. An open article has its own reading measure, progress line and taped print.
+- Explore pairs the profile and project links with a cassette, music links and related writing. The listening shelf opens inline. The wood frame holds the entire original flight clip.
+- Privacy uses a contents list. A small red biplane marks the way home from a missing page. Yi has a separate observation sheet and its own palette.
 
-## Colors
+## Type and materials
 
-Tails values live in `src/styles/global.css`; GTA6 and Christmas override the same roles in `src/styles/themes.css`. `src/styles/seasons.css` owns the rest of the seasonal palettes. Controls use semantic colors, not case-specific paint.
+Use Caveat for short handwritten headings and dates. Reserve Yellowtail for the name. Bricolage Grotesque labels the tabs and projects. Newsreader sets titles and quotations, and Source Sans 3 carries the prose. GTA6 switches story titles to Bodoni Moda.
 
-### Primary
-- **Tails Cyan** (`#71e7ec`) / **Afterglow Teal** (`#9de6e2`): links, primary emphasis, and control states.
-- **Tails Coral** (`#ff8f70`) / **Afterglow Apricot** (`#ffad91`): warm accent and display emphasis.
+The paper grain, fold and cloth edges belong to the book. Give photos a thin white border and a small shadow. Keep tape away from faces. Underline actions in ink. Use dashed rules between entries. Hold the book at a maximum of 67rem so the workshop remains visible on an ultrawide display.
 
-### Secondary
-- **Tails Violet** (`#a78bfa`) / **Afterglow Violet** (`#c29be7`): secondary accent.
-- **Tails Magenta** (`#f083c8`) / **Afterglow Pink** (`#ff80bc`): highlight and selector/scroll accents.
+## Layout and motion
 
-### Neutral
-- Tails `#101127` / GTA6 `#24112e`: page night.
-- Tails `#1b1d3e` / GTA6 `#351a3e`: solid panel.
-- Tails `#fffaf0` / GTA6 `#fff5e9`: warm paper text.
-- Tails `#c7c4d9` / GTA6 `#e3cde4`: mist secondary text.
+At 840px and below, drop the center fold, stack the navigation above the page and bring the latest story directly under the greeting. With scripting off the wordmark centers over the mobile tabs. Keep the content and the full archive in HTML.
 
-## Typography
+Auto resolves the visitor’s local calendar. Each named edition has a print, a matching object on the book, an ink and cloth palette and a motion treatment. Shadow uses black stock with light writing, red accents and rain. Use the tokens in `editorial.css` and the edition overrides in `seasons.css` together.
 
-Newsreader gives the journal and seasonal titles their printed voice. Bricolage Grotesque gives the Tails edition and masthead the weight and irregular curves of workshop signage. Source Sans 3 carries the body and controls. Bodoni Moda is reserved for Ocean Drive display type outside the blog. Keep body and navigation comfortably readable at 320px. Managed pages serve their own font files. Yi keeps its own typography.
-
-## Layout
-
-- **Home:** Let the large edition artwork set the mood. The cover copy sits over a deep, opaque wash on wide screens and above the image on portrait phones. Follow with an illustrated paper spread for the latest note, a two-column ruled project index, and the bench log and companion.
-- **Explore:** Open with a typographic masthead and an asymmetrical edition plate. Keep destinations in a ruled directory, then give music and the flying postcard a separate spread. Music still uses a native disclosure and the original GIF has a reduced-motion still.
-- **Notes:** Give the latest note a cinematic cover and anchor the archive in warm paper. Use an illustrated three-story lead with a compact catalogue below. Articles pair a title and illustration on the cover, then let the prose read flush left. The reading bar tracks the article body and an older note closes the page.
-- **Images:** Describe the active scene below the artwork and keep controls on stable surfaces. Use intentional crops and a grounded light source. Edition images and their captions live in `public/editions/` and `src/config/editions.ts`. The masthead gallery uses a small sprite derived from the same artwork.
-
-## Interaction and material
-
-The masthead pairs three navigational tabs with an illustrated edition popover. Group the choices by calendar behavior and mark the selection in text and color. The native selector is the fallback where the popover API is unavailable.
-
-Home, Explore, and the 404 scene layer canvas effects and subtle parallax over the local illustrations. Use cues from the scene, such as drifting snow at the winter window or light on the summer lake. A visible pause control stops both layers. The scene is static with reduced motion or JavaScript disabled. Stop drawing when the scene leaves the viewport or the tab is hidden.
-
-Use trim rules, type, and whitespace to organize the page. Avoid generic glass panels, glows, overlaid UI, and fake dashboard elements. Keep navigation and the theme selector quiet and predictable. Controls retain native keyboard behavior, clear focus indicators, and visible labels. Each edition uses the same semantic color roles regardless of its palette.
+Keep weather behind the book. In wide layouts pointer and scroll changes move the light on the brass rings. The illustration has gentle parallax. The gallery, print and desk share a pause control state. Reduced motion keeps the static artwork and SVG binding. Return focus to the opener when the enlarged print closes.

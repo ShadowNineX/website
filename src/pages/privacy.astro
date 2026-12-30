@@ -41,7 +41,7 @@ const sections = [
 <Layout title="Privacy" description="Privacy information for ShadowNine's personal website.">
   <article class="policy">
     <header class="policy-header">
-      <h1>A clear window, with <em>no hidden switches.</em></h1>
+      <h1 class="pen-title">Privacy</h1>
       <p>A short note about what this personal site does and does not collect.</p>
       <p class="policy-date">Last updated <time datetime="2026-11-02">{updatedAt}</time></p>
     </header>
@@ -72,73 +72,22 @@ const sections = [
 </Layout>
 
 <style>
-  .policy {
-    width: min(100% - 2rem, 76rem);
-    margin-inline: auto;
-    padding-block: clamp(2.5rem, 7vw, 6rem);
+  .policy { padding: var(--gutter); }
+  .policy-header { margin-bottom: 2rem; }
+  .policy-header h1 { margin-bottom: .6rem; font-size: 3.2rem; }
+  .policy-header p { font-size: 1.12rem; }
+  .policy-header .policy-date { color: var(--faded); font-size: .96rem; }
+  .policy-spread { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: start; gap: 2.5rem; }
+  .policy-index { position: sticky; top: 2rem; }
+  .policy-index h2 { font: 700 1.8rem/1.1 var(--font-hand); }
+  .policy-index a, .policy-contact { display: flex; align-items: center; min-height: 2.75rem; gap: .45rem; color: var(--pen); text-decoration: underline; }
+  .policy-copy section { padding-bottom: 1.6rem; scroll-margin-block: 2rem; }
+  .policy-copy section + section { padding-top: 1.6rem; border-top: 1px dashed var(--rule); }
+  .policy-copy h2 { margin-bottom: .55rem; font: 660 1.8rem/1.1 var(--font-book); }
+  .policy-copy p { font-size: 1.1rem; line-height: 1.65; }
+  @media (max-width: 840px) {
+    .policy-spread { display: block; }
+    .policy-index { position: static; margin-bottom: 2rem; }
   }
-
-  .policy-header { max-width: 53rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
-  .policy-header h1 {
-    margin: 0;
-    font: 600 clamp(2.7rem, 6vw, 5.1rem)/.97 var(--font-book);
-    letter-spacing: -.035em;
-    text-wrap: balance;
-  }
-  .policy-header em { color: var(--solar); font-weight: inherit; }
-  .policy-header p { margin: 1.25rem 0 0; color: var(--mist); font-size: 1.1rem; text-wrap: pretty; }
-  .policy-header .policy-date { margin-top: .5rem; font-size: .9rem; }
-
-  .policy-spread {
-    display: grid;
-    grid-template-columns: minmax(11rem, .34fr) minmax(0, 1fr);
-    gap: clamp(1.7rem, 5vw, 5rem);
-    align-items: start;
-  }
-  .policy-index {
-    position: sticky;
-    top: 8rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line-bright);
-  }
-  .policy-index h2 { margin: 0 0 .45rem; font: 700 1rem/1.3 var(--font-sign, var(--font-sans)); }
-  .policy-index ol { margin: 0; padding: 0; list-style: none; }
-  .policy-index a { display: flex; align-items: center; min-height: 2.75rem; color: var(--mist); text-underline-offset: .22em; }
-  .policy-index a:hover { color: var(--solar); }
-
-  .policy-copy {
-    --policy-ink: #32261f;
-    padding: clamp(1.4rem, 5vw, 4.5rem);
-    border-radius: .65rem;
-    background: #f5e9d8;
-    color: var(--policy-ink);
-  }
-  .policy-copy section { padding-block: 1.4rem; scroll-margin-block-start: 8rem; }
-  .policy-copy section:first-child { padding-top: 0; }
-  .policy-copy section:last-child { padding-bottom: 0; }
-  .policy-copy section + section { border-top: 1px solid #d5c2ad; }
-  .policy-copy h2 {
-    margin: 0 0 .45rem;
-    font: 620 clamp(1.6rem, 3vw, 2.4rem)/1.08 var(--font-book);
-    letter-spacing: -.025em;
-  }
-  .policy-copy p { margin: 0; max-width: 66ch; font-size: 1.05rem; line-height: 1.62; overflow-wrap: anywhere; }
-  .policy-contact {
-    display: inline-flex;
-    gap: .55rem;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: .65rem;
-    color: #683d22;
-    font-weight: 720;
-    text-underline-offset: .22em;
-  }
-  .policy-contact:focus-visible { outline-color: #683d22; }
-
-  @media (max-width: 700px) {
-    .policy-spread { grid-template-columns: minmax(0, 1fr); }
-    .policy-index { position: static; }
-    .policy-index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
-    .policy-copy section { scroll-margin-block-start: 1rem; }
-  }
+  @media (max-height: 440px) { .policy-index { position: static; } }
 </style>

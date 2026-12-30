@@ -1,4 +1,4 @@
-/* Self-hosted Latin variable faces. Original OFL files ship in public/licenses. */
+/* Self-hosted Latin faces. Original license files ship in public/licenses. */
 @font-face {
   font-family: "Source Sans 3 Local";
   src: url("../assets/fonts/source-sans-3-normal.woff2") format("woff2");
@@ -47,23 +47,25 @@
   font-display: swap;
 }
 
-.editorial-site {
+
+@font-face {
+  font-family: "Caveat Local";
+  src: url("../assets/fonts/caveat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Yellowtail Local";
+  src: url("../assets/fonts/yellowtail.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
   --font-sans: "Source Sans 3 Local", "Segoe UI", system-ui, sans-serif;
   --font-book: "Newsreader Local", Georgia, serif;
+  --font-hand: "Caveat Local", cursive;
   --font-sign: "Bricolage Grotesque Local", "Segoe UI", system-ui, sans-serif;
-  --font-display: var(--font-book);
-  --font-mono: ui-monospace, monospace;
+  --font-brand: "Yellowtail Local", cursive;
+  --font-display: var(--font-hand);
   font-optical-sizing: auto;
 }
-
-.editorial-site:is([data-theme="tails"], [data-theme="shadow"]) {
-  --font-display: var(--font-sign);
-}
-
-.editorial-site[data-theme="gta6"] {
-  --font-display: "Bodoni Moda Local", Georgia, serif;
-}
-
-.editorial-site .reading-prose {
-  font-family: var(--font-sans);
-}
+.editorial-site[data-theme="gta6"] { --font-book: "Bodoni Moda Local", Georgia, serif; }

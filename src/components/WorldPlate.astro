@@ -1,12 +1,13 @@
 ---
+import { Icon } from "astro-iconify";
 import { getImage } from "astro:assets";
 import afterglow from "@/assets/themes/gta6-afterglow.png";
 import tornadoHangar from "@/assets/explore/hero-tails.png";
 import tornadoMiami from "@/assets/explore/hero-gta6.png";
 import { editionEntries } from "@/config/editions";
 
-interface Props { class?: string; surface: "home" | "explore"; }
-const { class: className, surface } = Astro.props;
+interface Props { class?: string; surface: "home" | "explore"; enlargement?: boolean; }
+const { class: className, surface, enlargement = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const isExplore = surface === "explore";
 const [miami, hangar] = await Promise.all([
@@ -30,6 +31,7 @@ const plates = editionEntries.map(([id, art]) => {
   return {
     id,
     src: priorArt?.src ?? `${base}/editions/${id}.webp${assetVersion}`,
+    title: art.title,
     caption,
     focus,
     credit: priorArt ? "Existing site artwork" : "Generated illustration for ShadowNine",
@@ -42,13 +44,16 @@ const plateCss = plates.map(({ id, src, focus }) =>
 ---
 <style is:inline set:html={plateCss}></style>
 <figure class:list={["world-plate", className]}>
-  <edition-scene class="world-photo" aria-hidden="true">
-    <canvas></canvas>
+  <edition-scene class="world-photo">
+    <canvas aria-hidden="true"></canvas>
+    {!enlargement && <button class="view-print" type="button" aria-label="Enlarge edition artwork" aria-haspopup="dialog">
+      <Icon name="lucide:expand" width="18" height="18" aria-hidden="true" />
+    </button>}
   </edition-scene>
   <figcaption class="world-credit">
-    {plates.map(({ id, caption, credit }) => (
+    {plates.map(({ id, title, caption, credit }) => (
       <span class="world-caption" data-edition={id}>
-        <span class="world-caption__subject">{caption}</span>
+        <strong>{title}</strong><span>{caption}</span>
         <span class="world-caption__credit">{credit}</span>
       </span>
     ))}
@@ -59,35 +64,33 @@ const plateCss = plates.map(({ id, src, focus }) =>
   import "@/scripts/edition-canvas";
 </script>
 <style is:global>
-  .world-plate { margin: 0; min-width: 0; }
+  .world-plate {
+    width: 94%; margin: 0 auto; padding: .6rem;
+    color: #38291e; background: #fffcf0; box-shadow: .1rem .27rem .5rem #44200645;
+    transform: rotate(.7deg);
+  }
   .world-photo {
-    display: block;
-    position: relative;
-    overflow: hidden;
+    display: block; position: relative; overflow: hidden;
     background: var(--edition-photo) var(--edition-focus, center) / cover no-repeat, var(--panel-solid);
-    min-height: 12rem;
+    aspect-ratio: 1.65;
   }
   .world-photo::before {
-    position: absolute;
-    inset: 0;
-    background: inherit;
+    position: absolute; inset: 0; background: inherit; content: "";
     transform: translate3d(var(--plate-x, 0), var(--plate-y, 0), 0) scale(var(--plate-scale, 1));
-    content: "";
   }
   .world-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .world-caption { display: none; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; }
-  .world-credit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--mist); font-size: .79rem; line-height: 1.45; }
-  .world-caption__subject { max-width: 100%; color: var(--paper); }
-  .world-caption__credit { max-width: 100%; }
-  .world-motion {
-    display: block;
-    min-height: 2.75rem;
-    padding-inline: .25rem;
-    color: var(--cyan);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-    cursor: pointer;
+  .view-print {
+    position: absolute; inset: 0; width: 100%; display: none; align-items: start; justify-content: end;
+    cursor: zoom-in; color: white;
   }
+  .view-print svg { box-sizing: content-box; margin: .45rem; padding: .5rem; background: #160e0acc; border-radius: .2rem; }
+  .view-print:focus-visible { outline: 3px solid white !important; outline-offset: -5px; }
+  main:has(scene-viewer[data-ready]) .view-print { display: flex; }
+  .world-caption { display: none; flex-direction: column; }
+  .world-caption strong { font: 700 1.55rem/1.1 var(--font-hand); }
+  .world-credit { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .25rem; padding: .5rem .3rem .1rem; font-size: .86rem; line-height: 1.4; }
+  .world-caption__credit { color: #675441; font-size: .8rem; }
+  .world-motion { color: #154e51; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
   .world-motion[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .world-photo canvas { visibility: hidden; }

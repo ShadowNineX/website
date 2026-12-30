@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="76" viewBox="0 0 56 76">
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#6b391c"/><stop offset=".18" stop-color="#ba8048"/>
+      <stop offset=".38" stop-color="#ffe4a3"/><stop offset=".59" stop-color="#ddb574"/>
+      <stop offset=".86" stop-color="#925429"/><stop offset="1" stop-color="#55341e"/>
+    </linearGradient>
+    <g id="hole"><circle r="7" fill="#fff5ce" cy="1"/><circle r="6.5" fill="#9e7042"/>
+      <circle r="5.6" cy=".8" fill="#412c20"/></g>
+  </defs>
+  <g transform="translate(0 39)">
+    <use href="#hole" x="10"/><use href="#hole" x="46"/>
+    <path d="M10 2Q28 -3 46 2" stroke="#57361f" opacity=".28" stroke-width="10" stroke-linecap="round"/>
+    <path d="M7.5 0Q7 -8 28 -8T48.5 0Q48 4 44 2Q42 -1 28 -1T12 2Q8 4 7.5 0" fill="url(#brass)" stroke="#5b391c"/>
+    <path d="M11 -2Q14 -5 28 -5T45 -2" stroke="#ffe6aa" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

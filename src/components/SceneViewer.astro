@@ -1,0 +1,72 @@
+---
+import { Icon } from "astro-iconify";
+import WorldPlate from "@/components/WorldPlate.astro";
+import { normalizeRoutePath } from "@/lib/routes";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const explore = normalizeRoutePath(Astro.url.pathname) === normalizeRoutePath(`${base}/linktree`);
+---
+
+<scene-viewer>
+  <button class="keepsake" type="button" aria-label="View edition artwork" title="View edition artwork" aria-haspopup="dialog" disabled></button>
+  <dialog aria-label="Edition artwork">
+    <form method="dialog">
+      <button aria-label="Close artwork"><Icon name="lucide:x" width="20" height="20" aria-hidden="true" /></button>
+    </form>
+    <template>
+      <WorldPlate surface={explore ? "explore" : "home"} enlargement />
+    </template>
+  </dialog>
+</scene-viewer>
+
+<script>
+  class SceneViewer extends HTMLElement {
+    #listeners?: AbortController;
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      const button = this.querySelector("button");
+      const template = this.querySelector("template");
+      if (!dialog?.showModal || !button || !template) return;
+      this.toggleAttribute("data-ready", true);
+      this.#listeners = new AbortController();
+      const options = { signal: this.#listeners.signal };
+      const open = () => {
+        if (!dialog.querySelector("figure")) dialog.append(template.content.cloneNode(true));
+        dialog.showModal();
+      };
+      button.disabled = false;
+      button.addEventListener("click", open, options);
+      this.closest("main")?.addEventListener("click", event => {
+        if (event.target instanceof Element && event.target.closest(".view-print")) open();
+      }, options);
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      }, options);
+      // Release the large canvas backing store as soon as the print is put away.
+      dialog.addEventListener("close", () => {
+        dialog.querySelector("figure")?.remove();
+        dialog.querySelector("style")?.remove();
+      }, options);
+    }
+    disconnectedCallback() { this.#listeners?.abort(); }
+  }
+  if (!customElements.get("scene-viewer")) customElements.define("scene-viewer", SceneViewer);
+</script>
+
+<style>
+  dialog {
+    width: min(94vw, 62rem, 123dvh); max-width: 100%; max-height: 95dvh;
+    margin: auto; overflow: auto; background: transparent; padding: 0;
+  }
+  dialog::backdrop { background: #120e0ad9; }
+  dialog form { position: absolute; z-index: 1; top: .85rem; right: .85rem; }
+  dialog button {
+    display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem;
+    color: white; background: #160e0aeb; border-radius: .2rem; cursor: pointer;
+  }
+  dialog button:focus-visible { outline: 2px solid white !important; outline-offset: -4px; }
+  dialog :global(.world-plate) { transform: none; width: 100%; }
+  dialog :global(.world-credit) { align-items: center; text-align: left; }
+  dialog :global(.world-motion:focus-visible) { outline-color: #6a3316; }
+  :global(html:has(scene-viewer dialog[open])) { overflow: hidden; }
+</style>

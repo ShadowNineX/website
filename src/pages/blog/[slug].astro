@@ -25,7 +25,7 @@ const imageAlt = post.data.imageAlt ?? post.data.title;
 const ogImage = await getSeoImage({ image: postImage, requestUrl: Astro.url, site: Astro.site, width: 1200, height: 630 });
 const ogImageUrl = ogImage?.url;
 const fallbackOgImageUrl = "https://github.com/ShadowNineX.png?size=512";
-const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const formattedDate = post.data.date.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
 ---
 
 <Layout
@@ -42,7 +42,7 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
 >
   <article class="reading-page">
     <progress class="reading-progress" aria-label="Article reading progress" max="100" value="0" hidden></progress>
-    <header class="reading-header wrap">
+    <header class="reading-header">
       <div class="reading-heading">
         <a class="reading-back" href={`${base}/blog`}>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
@@ -56,12 +56,12 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
         </div>
       </div>
       {postImage && (
-        <div class="reading-cover">
+        <div class="reading-cover print">
           <Image
             src={postImage}
             alt={imageAlt}
             widths={[480, 768, 1100, 1536].filter((width) => width <= postImage.width)}
-            sizes="(max-width: 850px) calc(100vw - 32px), (max-width: 1216px) 57vw, 660px"
+            sizes="(max-width: 630px) 75vw, 340px"
             loading="eager"
             fetchpriority="high"
             transition:name={`blog-image-${post.id}`}
@@ -75,17 +75,17 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", { year: "numeri
       <div class="reading-prose"><Content /></div>
     </div>
 
-    <footer class="reading-footer wrap">
+    <footer class="reading-footer">
       {nextPost && (
         <nav class="reading-next" aria-labelledby="reading-next-heading">
-          <h2 id="reading-next-heading">Next on the shelf</h2>
+          <h2 id="reading-next-heading">Next note</h2>
           <a class:list={["reading-next-link", { "reading-next-link--illustrated": nextPost.data.image }]} rel="next" href={`${base}/blog/${nextPost.id}`} aria-labelledby="next-note-title">
             {nextPost.data.image && (
               <div class="reading-cover">
                 <Image
                   src={nextPost.data.image}
                   alt={nextPost.data.imageAlt ?? nextPost.data.title}
-                  width={768}
+                  width={320}
                   transition:name={`blog-image-${nextPost.id}`}
                   transition:animate="initial"
                 />

@@ -15,7 +15,9 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+!.env.*.example
 
 # macOS-specific files
 .DS_Store
@@ -27,6 +29,8 @@ package-lock.json
 # Local build scratch and review evidence
 /artifacts/.codex-build/
 /.100x/
+/mockups/*/.100x/
+/.taste-skill/
 
 # Local design mockups and browser verification artifacts
 .impeccable/build/

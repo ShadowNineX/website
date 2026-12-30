@@ -6,8 +6,8 @@ import { normalizeRoutePath } from "@/lib/routes";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLinks = [
   { href: `${base}/`, label: "Home", icon: "lucide:house" },
-  { href: `${base}/blog`, label: "Notes", icon: "lucide:notebook-tabs" },
-  { href: `${base}/linktree`, label: "Explore", icon: "lucide:orbit" },
+  { href: `${base}/blog`, label: "Notes", icon: "lucide:book-open" },
+  { href: `${base}/linktree`, label: "Explore", icon: "lucide:compass" },
 ];
 const home = normalizeRoutePath(`${base}/`);
 const currentPath = normalizeRoutePath(Astro.url.pathname);
@@ -19,15 +19,15 @@ const isActive = (href: string) => {
 };
 ---
 
-<nav class="site-nav wrap" aria-label="Primary navigation">
+<nav class="site-nav" aria-label="Primary navigation">
   <a class="brand" href={`${base}/`} aria-label="ShadowNine home">
-    <span class="brand-mark" aria-hidden="true">
-      <Icon name="lucide:radio-tower" width="19" height="19" />
-    </span>
-    <span class="brand-copy">
-      <strong>ShadowNine</strong>
-      <span>a warm place for small builds</span>
-    </span>
+    <svg class="brand-mark" viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+      <path fill="#f3a332" d="M37 50C8 52 3 35 6 3c5 11 19 13 24 24l-1-8c11 9 10 21 8 31Z"/>
+      <path fill="#fff1cd" d="M6 3c5 11 19 13 24 24l-9-3 1 6-7-5-3 7-6-4Q4 19 6 3"/>
+      <path fill="#ffb632" stroke="#48200e" stroke-width="2.4" d="M27 51C23 21 54 21 60 5c4 21-1 35-13 42l7-1c-6 7-18 10-27 5Z"/>
+      <path fill="#fff3d4" d="M60 9q2 16-3 25l-5-3-4 5-2-8-7 2 4-6-5 1C46 20 55 18 60 9Z"/>
+    </svg>
+    <strong>ShadowNine</strong>
   </a>
 
   <div class="nav-dial">
@@ -48,5 +48,11 @@ const isActive = (href: string) => {
       }
     </ul>
   </div>
-  <ThemeSwitcher />
+  <div class="desk-controls">
+    <button class="desk-motion" hidden type="button" aria-label="Pause animation">
+      <Icon name="lucide:pause" width="17" height="17" aria-hidden="true" />
+      <Icon name="lucide:play" width="17" height="17" aria-hidden="true" />
+    </button>
+    <ThemeSwitcher />
+  </div>
 </nav>

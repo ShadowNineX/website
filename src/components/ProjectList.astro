@@ -1,0 +1,20 @@
+---
+import { Icon } from "astro-iconify";
+interface Props {
+  items: { name: string; description: string; href: string; language: string; meta: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="build-list">
+  {items.map(({ name, description, href, language, meta }) => (
+    <li>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <strong>{name} <Icon name="lucide:arrow-up-right" width="16" height="16" aria-hidden="true" /></strong>
+        <span>{language}</span>
+      </a>
+      <p>{description}</p>
+      {meta && <small>{meta}</small>}
+    </li>
+  ))}
+</ul>

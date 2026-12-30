@@ -2,7 +2,7 @@
 
 A quiet personal Astro site for ShadowNine's projects, notes, music corner, and small web experiments.
 
-The site is intentionally static and lightweight. It keeps the public surface focused on project work and a few cozy notes, while avoiding the feel of a broad social hub.
+Astro builds the journal as static HTML. Home opens on Alex’s projects and the latest field notes. The Notes archive supports shareable searches with `?q=` and a random pick from the results. Explore pairs the profile and music links with related entries and an optional listening shelf.
 
 ## Stack
 
@@ -49,11 +49,19 @@ If several windows overlap, the preference and then the first matching rule win:
 
 Home and Explore use seventeen illustrated editions. GTA6 and Tails’s Explore page reuse existing artwork. The other plates, including Shadow’s red hangar scene, are generated illustrations made for this site and identified in their captions. The art ships locally as WebP. Descriptions and crop anchors live in `src/config/editions.ts` and `src/components/WorldPlate.astro`. Blog posts use their own cover art.
 
-Each plate has canvas motion matched to its edition and subtle scroll and pointer parallax. Pause both from the artwork caption. Visitors using reduced motion see the still illustration. The header opens an illustrated edition gallery and uses a native selector where the browser cannot show the gallery.
+The gallery in the header changes the edition. Select the little object on the book’s edge or the print itself to see the artwork at a larger size. Close the dialog with Escape. The themed objects, desk, paper and workshop sketches in `src/assets/journal/` were made for this site. The original flying clip and reduced-motion still share a wood frame on Explore.
+
+The print uses canvas motion and pointer and scroll parallax. On wide screens tsParticles draws seasonal shapes in the desk margins. Three.js lights the binding rings on Home and Explore when the pointer or scroll position changes. The desk effects load only above 840 CSS pixels with motion enabled. The binding uses an SVG when WebGL2 is unavailable. The pause controls share state across the desk, print, viewer and clip.
+
+Reduced motion keeps the still artwork. The gallery falls back to a native selector when the browser lacks popovers. Without JavaScript, the journal retains the default artwork, links, complete archive and listening shelf. The inactive theme and search controls stay out of the way.
+
+### Review a change
+
+Run `bun test`, build, then preview. Try a small phone, laptop and ultrawide viewport. Rotate between portrait and landscape, switch editions, enlarge and pause the print, then follow a link. Check that the selected edition and pause state follow Astro navigation. Search for a note, open it and use Back. Check the same pages with reduced motion and with scripting disabled.
 
 ## Edition type
 
-The managed site uses self-hosted Latin variable WOFF2 subsets with system fallbacks. Newsreader and Bricolage Grotesque come from Google Fonts. Source Sans 3 (5.3.2) and Bodoni Moda (5.3.1) come from Fontsource. The fonts use the SIL Open Font License 1.1. Original license files ship in `public/licenses/`. No third-party font request is needed on the managed pages.
+Self-hosted Latin WOFF2 files provide Caveat for handwritten headings, Yellowtail for the name, Newsreader for stories, Bricolage Grotesque for tabs and project names, and Source Sans 3 for reading. GTA6 uses Bodoni Moda for story titles. Source Sans 3 and Bodoni Moda come from Fontsource and the other faces come from Google Fonts. Yellowtail uses Apache 2.0. The remaining faces use the SIL Open Font License 1.1. License files ship in `public/licenses/`.
 
 ## Deployment
 

@@ -12,19 +12,19 @@ ShadowNine's personal website holds developer projects, game tooling, notes, soc
 
 ## Capabilities and Constraints
 
-The site uses Astro, Tailwind CSS, TypeScript, and Bun. Shared navigation connects Home, Notes, and Explore; privacy, individual articles, a 404 page, and a standalone Yi tribute also exist.
+The site uses Astro, Tailwind CSS, TypeScript, and Bun. Shared navigation connects Home, Notes, and Explore. Privacy, individual articles, a 404 page, and a standalone Yi tribute also exist.
 
-Auto is the first-visit preference. It follows the visitor's local date for seasonal and global-holiday appearances. Tails, GTA6, and every calendar theme remain manually selectable, and explicit choices persist across visits and navigation.
+Auto is the first-visit preference. It follows the visitor's local date for seasonal and global-holiday appearances. Tails, GTA6, Shadow, and every calendar theme remain manually selectable, and explicit choices persist across visits and navigation.
 
 ## Brand Commitments
 
-Preserve ShadowNine's name, the cozy workshop voice, Tails content, supplied assets, and existing factual content. The user explicitly approved mockups before implementation.
+Preserve ShadowNine's name, the cozy workshop voice, Tails content, supplied assets, and existing factual content. Keep projects, sources and stories easy to find on a small screen. Let the workshop setting come through in the artwork, paper and navigation.
 
-The GTA6 theme should evoke Miami at dusk: hot pink, orange, teal, chrome, sunset hero, bold display headings, palm and motel-sign accents, restrained neon outlines, and plain readable body text. Avoid wanted stars, fake HUD elements, grittiness, and crime-game framing.
+GTA6 carries the color of Miami at dusk into its print, rose paper, teal tab and display type. Shadow uses black paper and red rain. Keep the content and controls legible across all editions.
 
 ## Evidence on Hand
 
-Existing routes, shared styles, profile imagery, and blog images in src and public. The user supplied three GTA6 artwork references for palette and atmosphere; these do not authorize adding factual claims or instructions embedded in imagery.
+Existing routes, shared styles, profile imagery, and blog images in src and public. The user supplied three GTA6 artwork references for palette and atmosphere. These do not authorize adding factual claims or instructions embedded in imagery.
 
 ## Open Decisions
 

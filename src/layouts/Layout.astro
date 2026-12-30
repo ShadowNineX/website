@@ -5,6 +5,8 @@ import "@/styles/seasons.css";
 import "@/styles/navigation.css";
 import "@/styles/editorial.css";
 import "@/styles/edition-type.css";
+import ThreeBackground from "@/components/ThreeBackground.astro";
+import SceneViewer from "@/components/SceneViewer.astro";
 import Head from "@/components/Head.astro";
 import { ClientRouter } from "astro:transitions";
 import Footer from "@/components/Footer.astro";
@@ -58,6 +60,7 @@ const {
   </Head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    {showChrome && themeManaged && <ThreeBackground />}
     <div class="site-frame">
       {
         showChrome && (
@@ -67,6 +70,7 @@ const {
         )
       }
       <main id="main-content">
+        {showChrome && themeManaged && <SceneViewer />}
         <slot />
       </main>
       {showChrome && <Footer />}

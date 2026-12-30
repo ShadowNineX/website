@@ -1,3 +1,4 @@
+import { playback, toggleMotion, motionPaused } from "@/scripts/playback";
 import {
   editionAtmosphere,
   editionParallaxTarget,
@@ -8,7 +9,6 @@ import {
 } from "@/lib/edition-motion";
 
 const wrap = (value: number) => value - Math.floor(value);
-let motionPaused = false;
 
 class EditionScene extends HTMLElement {
   #cleanup?: () => void;
@@ -169,10 +169,6 @@ class EditionScene extends HTMLElement {
       sync();
     });
     const themes = new MutationObserver(changeTheme);
-    const toggleMotion = () => {
-      motionPaused = !motionPaused;
-      sync();
-    };
     const trackPointer = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const bounds = this.getBoundingClientRect();
@@ -183,6 +179,7 @@ class EditionScene extends HTMLElement {
       pointerX = 0;
       pointerY = 0;
     };
+    playback.addEventListener("change", sync);
     resize.observe(canvas);
     intersection.observe(canvas);
     themes.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
@@ -195,6 +192,7 @@ class EditionScene extends HTMLElement {
 
     this.#cleanup = () => {
       cancelAnimationFrame(frame);
+      playback.removeEventListener("change", sync);
       resize.disconnect();
       intersection.disconnect();
       themes.disconnect();

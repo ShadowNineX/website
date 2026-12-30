@@ -14,54 +14,52 @@ const groups = ["Year-round", "Seasons", "Holidays"] as const;
 ---
 
 <edition-picker style={{ "--scene-sprite-size": `${columns * 100}% ${rows * 100}%` }}>
-<label class="theme-switcher edition-native">
-  <span>Theme</span>
-  <select class="theme-select" data-theme-select disabled>
-    <option value={themeConfig.defaultTheme} data-theme-auto-label selected>Auto</option>
-    {
-      groups.map((group) => (
-        <optgroup label={group}>
-          {themes.filter((theme) => theme.group === group).map((theme) => (
-            <option value={theme.id}>{theme.label}</option>
-          ))}
-        </optgroup>
-      ))
-    }
-  </select>
-</label>
-<button class="edition-trigger" type="button" popovertarget="edition-options" hidden>
-  <span class="edition-swatch" aria-hidden="true"></span>
-  <span class="edition-trigger-copy"><span>Edition</span><strong data-edition-label>Auto</strong></span>
-  <Icon name="lucide:chevrons-up-down" width="15" height="15" aria-hidden="true" />
-</button>
-<section class="edition-picker-panel" id="edition-options" popover aria-labelledby="edition-options-title">
-  <header class="edition-picker-heading">
-    <h2 id="edition-options-title">Choose a scene</h2>
-    <button class="edition-picker-close" type="button" popovertarget="edition-options" popovertargetaction="hide" aria-label="Close editions">
-      <Icon name="lucide:x" width="20" height="20" aria-hidden="true" />
-    </button>
-  </header>
-  <button class="edition-auto" type="button" data-choice="auto" aria-pressed="false">
-    <Icon name="lucide:calendar-days" width="20" height="20" aria-hidden="true" />
-    <span><strong>Auto</strong><small>Follows your local calendar</small></span>
+  <label class="theme-switcher edition-native">
+    <span>Theme</span>
+    <select class="theme-select" data-theme-select disabled>
+      <option value={themeConfig.defaultTheme} data-theme-auto-label selected>Auto</option>
+      {
+        groups.map((group) => (
+          <optgroup label={group}>
+            {themes.filter((theme) => theme.group === group).map((theme) => (
+              <option value={theme.id}>{theme.label}</option>
+            ))}
+          </optgroup>
+        ))
+      }
+    </select>
+  </label>
+  <button class="edition-trigger" type="button" popovertarget="edition-options" hidden>
+    <span class="edition-swatch" aria-hidden="true"></span>
+    <span class="edition-trigger-copy"><span>Edition</span><strong data-edition-label>Auto</strong></span>
+    <Icon name="lucide:chevrons-up-down" width="15" height="15" aria-hidden="true" />
   </button>
-  {groups.map((group) => (
-    <section class="edition-picker-group" aria-label={group}>
-      <h3>{group}</h3>
-      <div class="edition-picker-grid">
-        {themes.filter((theme) => theme.group === group).map((theme) => (
-          <button type="button" class="edition-choice" data-choice={theme.id} aria-pressed="false" style={{ "--scene-position": theme.position }}>
-            <span class="edition-swatch" aria-hidden="true"></span>
-            <span>{theme.label}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  ))}
-</section>
-<span class="sr-only" data-theme-auto-status role="status" aria-atomic="true"></span>
-
-<noscript><span class="theme-switcher__noscript">Automatic and manual theme selection need JavaScript.</span></noscript>
+  <section class="edition-picker-panel" id="edition-options" popover aria-labelledby="edition-options-title">
+    <header class="edition-picker-heading">
+      <h2 id="edition-options-title">Choose a scene</h2>
+      <button class="edition-picker-close" type="button" popovertarget="edition-options" popovertargetaction="hide" aria-label="Close editions">
+        <Icon name="lucide:x" width="20" height="20" aria-hidden="true" />
+      </button>
+    </header>
+    <button class="edition-auto" type="button" data-choice="auto" aria-pressed="false">
+      <Icon name="lucide:calendar-days" width="20" height="20" aria-hidden="true" />
+      <span><strong>Auto</strong><small>Follows your local calendar</small></span>
+    </button>
+    {groups.map((group) => (
+      <section class="edition-picker-group" aria-label={group}>
+        <h3>{group}</h3>
+        <div class="edition-picker-grid">
+          {themes.filter((theme) => theme.group === group).map((theme) => (
+            <button type="button" class="edition-choice" data-choice={theme.id} aria-pressed="false" style={{ "--scene-position": theme.position }}>
+              <span class="edition-swatch" aria-hidden="true"></span>
+              <span>{theme.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+  <span class="sr-only" data-theme-auto-status role="status" aria-atomic="true"></span>
 </edition-picker>
 
 <script>

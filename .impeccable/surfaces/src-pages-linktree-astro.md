@@ -2,13 +2,21 @@
 version: 1
 slug: "src-pages-linktree-astro"
 primary_target: "src/pages/linktree.astro"
-related_targets: []
+related_targets: ["src/styles/linktree.css"]
 ---
 
-# Explore: a personal hangout
-
-Mode: Experience. Keep the four real destinations and both live music providers, the real profile identity, supplied Tornado imagery, and the motion-aware flying sign-off.
+# Explore
 
 ## Direction contract
 
-The desktop journal spread puts a compact identity and landscape artwork opposite the Build, Find me, and Listen directory. On mobile identity leads into the same destinations without an intervening full-screen hero. Links remain immediately available while the optional listening shelf expands inline with the native disclosure. Holiday plates switch with the shared theme; each of the original Tails and GTA6 plates keeps the real Tornado context.
+**Thesis** — Connect personal destinations to stories about code and music.
+
+**Own world** — A page of correspondence opposite the listening shelf.
+
+**Story** — See where to find Alex, follow a related note or open the player images.
+
+**First viewport** — A short directory, the edition print and music links within reach.
+
+**Interaction** — The listening shelf opens inline. The framed flight clip uses a still for reduced motion.
+
+**Quality bar** — All four destinations work even when widgets or JavaScript are unavailable.

@@ -1,28 +1,156 @@
-/* Shared background and colophon. */
-.editorial-site body { background: var(--night-deep); }
-.editorial-site .site-footer {
-  border-top: 1px solid var(--line-bright);
-  background: color-mix(in srgb, var(--panel-solid) 52%, var(--night-deep));
+/* The book is the layout. The desk stays still when the reader scrolls. */
+.editorial-site {
+  --book-width: min(67rem, 100% - clamp(2.5rem, 12vw, 11rem));
+  --gutter: clamp(2.5rem, 3.5vw, 3.4rem);
+  --ink: #30261f;
+  --faded: #695443;
+  --pen: #135652;
+  --rubric: #984020;
+  --rule: #a183594f;
+  --stock: #fffcf4;
+  --cloth: #235954;
+  --tape: #e6ca82aa;
+  --light: linear-gradient(transparent, transparent);
+  --grain: url("../assets/journal/paper.webp") center top / 28rem auto;
+  background: #2f1e15;
+  scrollbar-color: #b39465 #34251e;
 }
 
-.editorial-site .footer-inner {
-  width: min(100% - 2.25rem, 78rem);
-  padding-block: clamp(2rem, 6vw, 4.5rem);
+.editorial-site body { background: transparent; }
+.editorial-site body::before {
+  position: fixed;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(#1b0e0959, transparent 10rem, transparent 70%, #27110e50),
+    var(--light),
+    #382317 url("../assets/journal/bench.webp") center top / 100% 100% no-repeat;
+  filter: var(--desk-filter, none);
+  pointer-events: none;
 }
-.editorial-site .footer-copy strong {
-  display: block;
-  color: var(--paper);
-  font: 650 clamp(1.7rem, 4vw, 2.9rem)/1.05 var(--font-book);
-  letter-spacing: -.025em;
+
+.editorial-site .site-frame { width: var(--book-width); margin-inline: auto; }
+.editorial-site main {
+  position: relative;
+  color-scheme: var(--book-scheme, light);
+  color: var(--ink);
+  background: var(--grain), var(--stock);
+  background-blend-mode: multiply;
+  border-radius: 6px 10px 12px 5px;
+  box-shadow:
+    inset 0 0 24px #a77a3333,
+    0 2px 0 #c6ae83, 1px 4px 0 #f7e3bd, -1px 6px 0 #b8a47f,
+    0 7px 0 #e3cfa3, 0 4px 0 10px var(--cloth), 0 9px 0 10px #20130e,
+    1px 22px 26px 8px #170804ad;
+  overflow-wrap: anywhere;
+  caret-color: var(--pen);
 }
-.editorial-site .footer-nav {
+.editorial-site main :focus-visible { outline-color: var(--rubric); }
+.editorial-site main ::selection { background: #f3c06b; color: #28170d; }
+.editorial-site main a { text-underline-offset: .19em; }
+.editorial-site main a:hover { color: var(--rubric); text-decoration: underline; }
+.editorial-site summary { cursor: pointer; }
+.journal-spread {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .15rem 1rem;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-block: clamp(2rem, 3.3vw, 3rem);
+  column-gap: calc(var(--gutter) * 2.2);
+  padding-inline: var(--gutter);
+  background: linear-gradient(90deg, transparent 45%, #64462012 48%, #5f371e36 49.8%, #3b291c66 50%, #fff8dc29 50.3%, #7451221f 51%, transparent 55%);
 }
-.editorial-site .footer-nav a {
-  border: 0;
-  border-radius: 0;
-  border-bottom: 1px solid var(--line);
-  padding-inline: .2rem;
+.journal-spread::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 28px);
+  background: url("../assets/journal/binding.svg") repeat-y center 10px;
+  pointer-events: none;
+}
+.journal-spread > * { min-width: 0; }
+.pen-title {
+  color: var(--pen);
+  font: 700 clamp(2rem, 2.6vw, 2.45rem)/1.07 var(--font-hand);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  text-wrap: balance;
+}
+.pen-title svg { flex: none; transform: rotate(-9deg); }
+.ink-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  color: var(--pen);
+  font-weight: 680;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.ink-link svg { flex: none; transition: translate .18s ease; }
+.ink-link:hover svg { translate: 3px 0; }
+.print {
+  position: relative;
+  display: block;
+  background: #fffbed;
+  padding: .48rem;
+  box-shadow: .1rem .24rem .46rem #47280845, inset 0 0 6px #9b72351c;
+  transform: rotate(-1.6deg);
+  transition: transform 230ms ease-out, box-shadow 230ms ease-out;
+}
+.print::before {
+  content: "";
+  position: absolute;
+  background: var(--tape);
+  height: 1.65rem;
+  width: min(32%, 7.3rem);
+  top: -.78rem;
+  left: 36%;
+  z-index: 1;
+  transform: rotate(-3deg);
+  clip-path: polygon(0 0,100% 0,98% 20%,100% 41%,98% 69%,100% 92%,99% 100%,0 100%,2% 81%,0 67%,2% 46%,0 29%,2% 15%);
+  pointer-events: none;
+}
+.print img { width: 100%; height: auto; }
+a:hover .print, a:focus-visible .print {
+  transform: rotate(0);
+  box-shadow: 1px 6px 12px #44200645;
+}
+.site-footer {
+  color: #fff4d8;
+  font-size: .92rem;
+  padding: 2.65rem 0 1.75rem;
+  text-shadow: 0 1px 4px #150601, 0 1px 8px #150601;
+}
+.footer-inner, .footer-nav, .footer-nav a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.2rem;
+}
+.footer-inner { justify-content: space-between; }
+.footer-nav a { min-width: 2.75rem; justify-content: center; min-height: 2.75rem; gap: .35rem; font-weight: 650; }
+.footer-meta a, .footer-nav a:hover { text-decoration: underline; }
+.footer-meta { font-size: .82rem; }
+@media (min-aspect-ratio: 2/1) {
+  .editorial-site body::before { background-size: cover, cover, 100% auto; background-position: center; }
+}
+@media (max-width: 1050px) {
+  .editorial-site { --book-width: calc(100% - 4.5rem); --gutter: 2.2rem; }
+}
+@media (max-width: 840px) {
+  .editorial-site { --book-width: min(39rem, 100% - 3.2rem); --gutter: clamp(1.2rem,5vw,2rem); }
+  .editorial-site body::before { background-size: auto, auto, max(100%, 46rem) auto; background-repeat: no-repeat, no-repeat, repeat-y; }
+  .journal-spread { grid-template-columns: minmax(0, 1fr); background: none; padding-block: 1.75rem; row-gap: 2.1rem; }
+  .journal-spread::after { display: none; }
+  .footer-inner { flex-direction: column-reverse; gap: .5rem; text-align: center; }
+  .footer-nav { justify-content: center; gap: 0 .9rem; }
+}
+@media (max-width: 520px) {
+  .editorial-site { --book-width: calc(100% - 2.25rem); }
+  .editorial-site body::before { background-size: auto, auto, 110% auto; }
+  .editorial-site main { box-shadow: inset 0 0 18px #a77a3326, 0 3px #dcc496, 0 7px #c7b797, 0 3px 0 6px var(--cloth), 0 12px 19px #1c0906; }
+  .footer-nav svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a:is(:hover, :focus-visible) .print { transform: rotate(-1.6deg); }
 }
